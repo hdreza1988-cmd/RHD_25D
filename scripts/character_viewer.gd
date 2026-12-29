@@ -32,5 +32,5 @@ func _notification(what: int) -> void:
 
 func rotate_character(horizontal_delta: float) -> void:
 	character_pivot.rotation.y = wrapf(
-		character_pivot.rotation.y - horizontal_delta * rotation_sensitivity, -PI, PI
+		character_pivot.rotation.y + horizontal_delta * rotation_sensitivity, -PI, PI
 	)
