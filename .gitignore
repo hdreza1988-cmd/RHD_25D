@@ -15,3 +15,16 @@ desktop.ini
 *.bak
 *.swp
 *~
+
+# Android build outputs and signing keys
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+
+# Godot generated files
+.godot/
+
+# Temporary plugin binaries
+addons/godot-git-plugin/lib/~*
