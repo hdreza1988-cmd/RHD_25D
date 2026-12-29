@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://cafy45rxkv4iv"]
+
+[ext_resource type="PackedScene" uid="uid://cldgjdmultro7" path="res://scenes/CharacterViewer.tscn" id="1_6jt0u"]
+[ext_resource type="Script" uid="uid://ckn1hiqr8r1dq" path="res://scripts/lobby.gd" id="2_lobby"]
+[ext_resource type="Texture2D" uid="uid://b6vxqfk65iweo" path="res://assets/art/Background.jpg" id="3_qbi84"]
+[ext_resource type="Theme" uid="uid://nv0p40jdecn4" path="res://themes/rhd_theme.tres" id="3_theme"]
+[ext_resource type="StyleBox" path="res://themes/player_status_panel.tres" id="5_1yh37"]
+[ext_resource type="Texture2D" uid="uid://jqk3yu0ebc0e" path="res://assets/ui/icons/campaign.svg" id="5_hwwg2"]
+[ext_resource type="Texture2D" uid="uid://bwomej33348ra" path="res://assets/ui/default_avatar.svg" id="6_jp1kc"]
+[ext_resource type="Texture2D" uid="uid://dkpbo1o313vu6" path="res://assets/ui/icons/profile.svg" id="6_kayix"]
+[ext_resource type="Texture2D" uid="uid://cedco68rcb7aq" path="res://assets/ui/icons/settings.svg" id="7_l31xl"]
+
+[node name="Lobby" type="Control" unique_id=1785850376]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("2_lobby")
+metadata/_edit_horizontal_guides_ = [706.0]
+metadata/_edit_vertical_guides_ = [1254.0]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1365677654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_qbi84")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CharacterViewer" parent="." unique_id=643954853 instance=ExtResource("1_6jt0u")]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 140.0
+offset_right = 484.0
+offset_bottom = 560.0
+
+[node name="MainMenu" type="HBoxContainer" parent="." unique_id=458418189]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -70.0
+offset_right = 386.0
+offset_bottom = -14.0
+grow_vertical = 0
+
+[node name="StageButton" type="Button" parent="MainMenu" unique_id=317276075]
+layout_mode = 2
+icon = ExtResource("5_hwwg2")
+
+[node name="ProfileButton" type="Button" parent="MainMenu" unique_id=1232297156]
+layout_mode = 2
+icon = ExtResource("6_kayix")
+
+[node name="SettingsButton" type="Button" parent="MainMenu" unique_id=2129079436]
+layout_mode = 2
+icon = ExtResource("7_l31xl")
+
+[node name="OperationsPanel" type="PanelContainer" parent="." unique_id=2045334618]
+layout_mode = 0
+offset_left = 954.0
+offset_top = 528.0
+offset_right = 1254.0
+offset_bottom = 706.0
+
+[node name="OperationsContent" type="VBoxContainer" parent="OperationsPanel" unique_id=161619844]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="OperationsPanel/OperationsContent" unique_id=701146645]
+layout_mode = 2
+text = "COMBAT OPERATIONS"
+horizontal_alignment = 1
+
+[node name="DifficultyRow" type="HBoxContainer" parent="OperationsPanel/OperationsContent" unique_id=811640218]
+layout_mode = 2
+alignment = 1
+
+[node name="EasyButton" type="Button" parent="OperationsPanel/OperationsContent/DifficultyRow" unique_id=2000307105]
+layout_mode = 2
+text = "Easy"
+
+[node name="NormalButton" type="Button" parent="OperationsPanel/OperationsContent/DifficultyRow" unique_id=351003057]
+layout_mode = 2
+text = "Normal"
+
+[node name="HardButton" type="Button" parent="OperationsPanel/OperationsContent/DifficultyRow" unique_id=868252498]
+layout_mode = 2
+text = "Hard"
+
+[node name="ActionRow" type="HBoxContainer" parent="OperationsPanel/OperationsContent" unique_id=1276954943]
+layout_mode = 2
+alignment = 1
+
+[node name="DeployButton" type="Button" parent="OperationsPanel/OperationsContent/ActionRow" unique_id=29836727]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Play"
+
+[node name="BrandBlock" type="VBoxContainer" parent="." unique_id=1702764740]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 24.0
+offset_right = 186.0
+offset_bottom = 126.0
+theme_override_constants/separation = 2
+
+[node name="BrandSubtitle" type="Label" parent="BrandBlock" unique_id=644953787]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "TACTICAL ACTION"
+
+[node name="BrandName" type="Label" parent="BrandBlock" unique_id=670048234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "RHD"
+
+[node name="PlayerStatus" type="PanelContainer" parent="." unique_id=2013916626]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -211.0
+offset_top = 26.0
+offset_right = -26.0
+offset_bottom = 94.0
+grow_horizontal = 0
+theme_override_styles/panel = ExtResource("5_1yh37")
+
+[node name="StatusContent" type="HBoxContainer" parent="PlayerStatus" unique_id=2089760010]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerInfo" type="VBoxContainer" parent="PlayerStatus/StatusContent" unique_id=688553784]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = -7
+
+[node name="PlayerName" type="Label" parent="PlayerStatus/StatusContent/PlayerInfo" unique_id=700485785]
+layout_mode = 2
+text = "REZA"
+
+[node name="PlayerLevel" type="Label" parent="PlayerStatus/StatusContent/PlayerInfo" unique_id=1604709048]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "LV. 1"
+
+[node name="Avatar" type="TextureRect" parent="PlayerStatus/StatusContent" unique_id=614766505]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_jp1kc")
+expand_mode = 1
+stretch_mode = 5
