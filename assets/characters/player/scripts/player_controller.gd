@@ -40,3 +40,7 @@ func _physics_process(_delta: float) -> void:
 			aim_direction,
 			is_sprinting
 		)
+
+
+func _on_mobile_controls_joystick_moved(direction: Vector2) -> void:
+	set_joystick_input(direction)

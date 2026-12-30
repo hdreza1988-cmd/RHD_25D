@@ -30,6 +30,19 @@ func _input(event: InputEvent) -> void:
 		if is_dragging and event.index == touch_index:
 			_update_joystick(event.position)
 
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				if not is_dragging and joystick_base.get_global_rect().has_point(event.position):
+					is_dragging = true
+					_update_joystick(event.position)
+			elif is_dragging and touch_index == -1:
+				_reset_joystick()
+
+	elif event is InputEventMouseMotion:
+		if is_dragging and touch_index == -1:
+			_update_joystick(event.position)
+
 
 func _update_joystick(screen_position: Vector2) -> void:
 	var center := joystick_base.global_position + joystick_base.size / 2.0
