@@ -36,9 +36,21 @@ func _run() -> void:
 			skipped += 1
 			continue
 
-		var tex_path := BASE_DIR + String(entry["sprite_sheet"])
+		var rel_path := String(entry.get("sprite_sheet", ""))
+		if not rel_path.begins_with("sprites/overhead_anim/"):
+			push_warning("Skipping non-overhead path: %s (%s)" % [entry["id"], rel_path])
+			skipped += 1
+			continue
+
+		var tex_path := BASE_DIR + rel_path
 		if not ResourceLoader.exists(tex_path):
 			push_warning("Missing PNG: " + tex_path)
+			skipped += 1
+			continue
+
+		var frame_order: Array = entry.get("frame_order", [])
+		if frame_order.is_empty():
+			push_warning("Empty frame_order for clip: " + entry["id"])
 			skipped += 1
 			continue
 
@@ -46,11 +58,16 @@ func _run() -> void:
 		var clip_name: String = entry["id"]
 		var fw: int = int(entry["frame_width"])
 		var fh: int = int(entry["frame_height"])
+		if sheet_tex.get_width() < frame_order.size() * fw or sheet_tex.get_height() < fh:
+			push_warning("Unexpected texture size for %s: %dx%d (expected %dx%d)" % [clip_name, sheet_tex.get_width(), sheet_tex.get_height(), frame_order.size() * fw, fh])
+			skipped += 1
+			continue
+
 		sprite_frames.add_animation(clip_name)
 		sprite_frames.set_animation_speed(clip_name, float(entry.get("fps", 8)))
 		sprite_frames.set_animation_loop(clip_name, bool(entry.get("loop", true)))
 
-		for frame_idx in entry.get("frame_order", []):
+		for frame_idx in frame_order:
 			var atlas := AtlasTexture.new()
 			atlas.atlas = sheet_tex
 			atlas.region = Rect2(int(frame_idx) * fw, 0, fw, fh)

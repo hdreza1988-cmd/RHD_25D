@@ -9,9 +9,9 @@
     "x": 160,
     "y": 160
   },
-  "status": "partial_7_of_8_independent",
-  "independently_drawn_count": 7,
-  "temporary_mirrored_count": 1,
+  "status": "complete_8_of_8_independent",
+  "independently_drawn_count": 8,
+  "temporary_mirrored_count": 0,
   "strip_file": "sprites/overhead/overhead_8dir_strip.png",
   "strip_width": 2560,
   "strip_height": 320,
@@ -187,9 +187,9 @@
     {
       "direction": "south_west",
       "heading": "7:30 (225°)",
-      "source_type": "mirrored_temporary",
-      "qa_status": "review",
-      "qa_note": "Two independent redraw attempts rejected (td_pose_sw_clean pointed South 6:00; td_pose_sw_final snapped to West 9:00). Retaining temporary horizontal mirror of South-East until independent SW (7:30) redraw passes QA.",
+      "source_type": "independent_overhead",
+      "qa_status": "verified",
+      "qa_note": "Independently drawn from original concept art (td_pose_sw_origref). True 90° overhead South-West (7:30): rifle aims diagonally bottom-left with intact cyan-magenta muzzle tip, slate cape trails top-right (1:30). Zero mirroring or rotation.",
       "sprite_sheet": "sprites/overhead/south_west.png",
       "frame_width": 320,
       "frame_height": 320,
@@ -198,15 +198,15 @@
         "y": 160
       },
       "source_pose_size": {
-        "w": 544,
-        "h": 409
+        "w": 805,
+        "h": 762
       },
       "draw_box": {
-        "w": 228,
-        "h": 172
+        "w": 296,
+        "h": 280
       },
-      "file_bytes": 41935,
-      "transparent_pct": 82.5
+      "file_bytes": 63157,
+      "transparent_pct": 74.9
     }
   ]
 }

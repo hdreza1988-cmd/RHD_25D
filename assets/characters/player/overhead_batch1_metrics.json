@@ -259,12 +259,12 @@
       "frame_count": 8,
       "fps": 10,
       "loop": true,
-      "file_bytes": 583642,
-      "shared_scale": 0.99,
-      "transparent_pct": 70.3,
+      "file_bytes": 580899,
+      "shared_scale": 0.8732,
+      "transparent_pct": 68.6,
       "border_alpha_hits": 0,
-      "qa_status": "review",
-      "qa_note": "NEEDS REVIEW (8/8 RGBA frames, 0 border hits): Clean SE rifle, cape, and connected stride on frames 1–7, but frame 8 tucks legs completely under torso creating a vertical bounce at the 8→1 loop seam. Flagged review rather than verified."
+      "qa_status": "verified",
+      "qa_note": "FIXED & VERIFIED (8/8 frames): Regenerated upright walk cycle eliminating frame-8 crouch bounce. Connected alternating boots visible on all 8 frames, heightSpread 15px, loop seam delta 9px, 0 border hits, intact cyan-magenta muzzle tips pointing SE (4:30)."
     },
     "run_east": {
       "id": "run_east",
@@ -284,15 +284,53 @@
       "border_alpha_hits": 0,
       "qa_status": "verified",
       "qa_note": "VERIFIED (10/10 frames): Merged from two clean single-row 1×5 strips with width-matched scale (ratio 1.0553). Single rifle straight East (3:00), intact cyan-magenta muzzle tips, connected alternating sprint boots, dynamic billowing cape, zero clipping."
+    },
+    "walk_north_east": {
+      "id": "walk_north_east",
+      "animation": "walk",
+      "direction": "north_east",
+      "sprite_sheet": "sprites/overhead_anim/walk_north_east.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 10,
+      "loop": true,
+      "file_bytes": 598880,
+      "shared_scale": 0.8506,
+      "transparent_pct": 69,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Clean true 90° overhead North-East (1:30) walk loop. Connected alternating boots, heightSpread 21px, loop seam delta 8px, 0 border hits. Minor note: magenta muzzle ring slightly dimmer on frames 5–8; cyan tip and silhouette intact."
+    },
+    "walk_north_west": {
+      "id": "walk_north_west",
+      "animation": "walk",
+      "direction": "north_west",
+      "sprite_sheet": "sprites/overhead_anim/walk_north_west.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 10,
+      "loop": true,
+      "file_bytes": 658022,
+      "shared_scale": 0.932,
+      "transparent_pct": 66.6,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Clean true 90° overhead North-West (10:30) walk loop, top-aligned so hood crown and rifle muzzle stay locked horizontally across all 8 frames while connected boots step beneath the cape. 0 border hits, intact cyan-magenta muzzle tips."
     }
   },
   "rejected": [
     {
-      "id": "pose_south_west",
-      "animation": "turnaround",
-      "direction": "south_west",
+      "id": "run_west",
+      "animation": "run",
+      "direction": "west",
       "qa_status": "rejected",
-      "qa_note": "REJECTED IN QA (2 attempts): td_pose_sw_clean faced straight South (6:00); td_pose_sw_final snapped to West (9:00) from the West reference image. Retaining temporary horizontal mirror of South-East (flagged review) until standalone SW redraw passes QA using original concept ref."
+      "qa_note": "PARTIAL / REJECTED: td_run_west_row_a (frames 1–5) faced straight North (12:00) instead of West (9:00) and was rejected. td_run_west_row_b (5 clean West frames) is saved on disk at src/assets/images/td_run_west_row_b_1798629978912.jpg pending regeneration of the missing 5 frames. Not exported as a verified 10f sheet."
     }
   ]
 }
