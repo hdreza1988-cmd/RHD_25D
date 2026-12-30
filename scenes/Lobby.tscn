@@ -45,16 +45,22 @@ offset_bottom = -14.0
 grow_vertical = 0
 
 [node name="StageButton" type="Button" parent="MainMenu" unique_id=317276075]
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 icon = ExtResource("5_hwwg2")
+icon_alignment = 1
 
 [node name="ProfileButton" type="Button" parent="MainMenu" unique_id=1232297156]
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 icon = ExtResource("6_kayix")
+icon_alignment = 1
 
 [node name="SettingsButton" type="Button" parent="MainMenu" unique_id=2129079436]
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 icon = ExtResource("7_l31xl")
+icon_alignment = 1
 
 [node name="OperationsPanel" type="PanelContainer" parent="." unique_id=2045334618]
 layout_mode = 1
@@ -120,7 +126,7 @@ text = "TACTICAL ACTION"
 
 [node name="BrandName" type="Label" parent="BrandBlock" unique_id=670048234]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 58
 text = "RHD"
 
 [node name="PlayerStatus" type="PanelContainer" parent="." unique_id=2013916626]
@@ -147,15 +153,16 @@ theme_override_constants/separation = -7
 
 [node name="PlayerName" type="Label" parent="PlayerStatus/StatusContent/PlayerInfo" unique_id=700485785]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "REZA"
 
 [node name="PlayerLevel" type="Label" parent="PlayerStatus/StatusContent/PlayerInfo" unique_id=1604709048]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 15
 text = "LV. 1"
 
 [node name="Avatar" type="TextureRect" parent="PlayerStatus/StatusContent" unique_id=614766505]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 texture = ExtResource("6_jp1kc")
 expand_mode = 1
