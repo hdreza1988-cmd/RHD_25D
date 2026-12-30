@@ -5,7 +5,7 @@
   "character_id": "player",
   "godot_root": "res://assets/characters/player/",
   "reference_image": "/assets/aistudio/Explore_Futuristic_Soldier__Black_Armor__Jet_Pack_Character_Art_eee6aecf.jpg",
-  "generated_at": "2026-12-30T11:38:19.887Z",
+  "generated_at": "2026-12-30T11:51:37.559Z",
   "camera_perspective": "true_90deg_overhead_birds_eye",
   "frame_dimensions": {
     "width": 320,
@@ -34,11 +34,11 @@
   "summary": {
     "total_animation_types": 32,
     "total_direction_slots": 256,
-    "generated_animation_sheets": 23,
-    "verified_animation_sheets": 23,
-    "pending_animation_sheets": 233,
+    "generated_animation_sheets": 24,
+    "verified_animation_sheets": 24,
+    "pending_animation_sheets": 232,
     "generated_turnaround_poses": 8,
-    "total_generated_frames": 206
+    "total_generated_frames": 216
   },
   "turnaround_strip": {
     "sprite_sheet": "sprites/overhead/overhead_8dir_strip.png",
@@ -1365,13 +1365,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "south_west",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (10/10 frames): Independently generated true 90° overhead South-West (7:30) sprint cycle from independent SW pose (no mirroring). Top-aligned hood/cape crest keeps upper body and rifle locked while connected alternating boots pump cleanly beneath. Intact cyan-magenta muzzle tips, 0 border hits, 0 source edge touches.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1391,6 +1393,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_south_west.png",
+      "file_bytes": 644903,
+      "transparent_pct": 76.2,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {

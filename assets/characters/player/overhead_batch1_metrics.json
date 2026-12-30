@@ -436,6 +436,25 @@
       "border_alpha_hits": 0,
       "qa_status": "verified",
       "qa_note": "VERIFIED (10/10 frames): Top-aligned muzzle/hood lock across all 10 frames (heightSpread 26px, seam delta 13px, 0 border hits). Minor dynamic wind note: cape tip curls slightly higher on frames 6–10 during sprint gust."
+    },
+    "run_south_west": {
+      "id": "run_south_west",
+      "animation": "run",
+      "direction": "south_west",
+      "sprite_sheet": "sprites/overhead_anim/run_south_west.png",
+      "sheet_width": 3200,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 10,
+      "fps": 14,
+      "loop": true,
+      "file_bytes": 644903,
+      "shared_scale": 0.8177,
+      "transparent_pct": 76.2,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (10/10 frames): Independently generated true 90° overhead South-West (7:30) sprint cycle from independent SW pose (no mirroring). Top-aligned hood/cape crest keeps upper body and rifle locked while connected alternating boots pump cleanly beneath. Intact cyan-magenta muzzle tips, 0 border hits, 0 source edge touches."
     }
   },
   "rejected": []

@@ -24,7 +24,7 @@ res://assets/characters/player/
     │   ├── west.png
     │   ├── south_west.png            # Independently drawn 7:30 heading (no mirror)
     │   └── overhead_8dir_strip.png   # 2560×320 combined turnaround reference strip
-    └── overhead_anim/                # Batch 1 true 90° overhead sprite strips (23/24 verified)
+    └── overhead_anim/                # Batch 1 true 90° overhead sprite strips (24/24 verified)
         ├── idle_south.png            # 2560×320 (8f @ 6 FPS)  — verified
         ├── idle_south_east.png       # 2560×320 (8f @ 6 FPS)  — verified
         ├── idle_east.png             # 2560×320 (8f @ 6 FPS)  — verified
@@ -47,20 +47,21 @@ res://assets/characters/player/
         ├── run_north_east.png        # 3200×320 (10f @ 14 FPS) — verified
         ├── run_north.png             # 3200×320 (10f @ 14 FPS) — verified
         ├── run_north_west.png        # 3200×320 (10f @ 14 FPS) — verified
-        └── run_west.png              # 3200×320 (10f @ 14 FPS) — verified
+        ├── run_west.png              # 3200×320 (10f @ 14 FPS) — verified
+        └── run_south_west.png        # 3200×320 (10f @ 14 FPS) — verified
 ```
 
 > Legacy 3/4-view archive folders remain separately preserved on disk and are **not** referenced by `manifest.json` v2.0.0 or `build_sprite_frames.gd`.
 
-## Batch 1 Specifications
+## Batch 1 Specifications — COMPLETE (24 / 24 Verified)
 
 | Animation | Frames | Frame Size | Strip Size | FPS | Loop | Verified |
 |---|---:|---:|---:|---:|---|---:|
-| Idle | 8 | 320×320 | 2560×320 | 6 | Yes | 8 / 8 |
-| Walk | 8 | 320×320 | 2560×320 | 10 | Yes | 8 / 8 |
-| Run | 10 | 320×320 | 3200×320 | 14 | Yes | 7 / 8 |
+| Idle | 8 | 320×320 | 2560×320 | 6 | Yes | **8 / 8** |
+| Walk | 8 | 320×320 | 2560×320 | 10 | Yes | **8 / 8** |
+| Run | 10 | 320×320 | 3200×320 | 14 | Yes | **8 / 8** |
 
-**Pending Batch 1 sheet (1 remaining):** `run_south_west` (10f @ 14 FPS; deferred by the 6-image-per-request generation cap).
+**Total verified Batch 1 animated frames:** `208` (`64` Idle + `64` Walk + `80` Run), plus `8` independent turnaround poses = **`216` total RGBA frames**.
 
 ## Camera Perspective, Pivot & Naming
 
@@ -79,5 +80,5 @@ res://assets/characters/player/
 1. Copy the exported `player/` folder into `res://assets/characters/player/`.
 2. Wait for Godot to import the PNGs (`Lossless` compression, `Alpha` enabled).
 3. Open `res://assets/characters/player/scripts/build_sprite_frames.gd` in the Script Editor and press **File → Run** (`Ctrl+Shift+X`).
-4. This generates `res://assets/characters/player/player_sprite_frames.tres` containing **only** entries where `status == "generated"` and `qa_status == "verified"` (currently **23** Batch 1 clips; pending entries are skipped safely).
+4. This generates `res://assets/characters/player/player_sprite_frames.tres` containing **all 24 verified Batch 1 clips** (pending Batch 2–4 entries are skipped safely).
 5. Attach `player_animator.gd` to your player `Node2D`, assign `AnimatedSprite2D` (with `player_sprite_frames.tres`) and `MuzzlePoint`, and drive locomotion via `update_locomotion(velocity, aim_vector, is_sprinting)`.
