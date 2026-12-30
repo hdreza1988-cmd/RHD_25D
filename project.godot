@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="RHD 2.5D"
+config/name="RHD 2D"
 run/main_scene="res://scenes/Lobby.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
