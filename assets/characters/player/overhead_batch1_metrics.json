@@ -132,22 +132,72 @@
       "border_alpha_hits": 0,
       "qa_status": "verified",
       "qa_note": "VERIFIED: Clean 8-frame true 90° overhead East idle breathing loop. Unified silhouette, intact muzzle tips, natural cape ripple, zero border clipping."
-    }
-  },
-  "rejected": [
-    {
+    },
+    "run_north": {
       "id": "run_north",
       "animation": "run",
       "direction": "north",
-      "qa_status": "rejected",
-      "qa_note": "REJECTED IN QA: Source generated dual-weapon artifacts (two barrels/swords) and black cell border grid lines. Not exported. Queued for clean regeneration."
+      "sprite_sheet": "sprites/overhead_anim/run_north.png",
+      "sheet_width": 3200,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 10,
+      "fps": 14,
+      "loop": true,
+      "file_bytes": 406600,
+      "shared_scale": 0.4893,
+      "transparent_pct": 84.4,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "REGENERATED & VERIFIED (10/10 frames): Merged from two clean single-row 1×5 strips. Zero grid borders, zero duplicate weapons, single rifle pointing straight North (12:00) with intact cyan-magenta muzzle tips, dynamic billowing cape, alternating sprint boots."
     },
+    "idle_west": {
+      "id": "idle_west",
+      "animation": "idle",
+      "direction": "west",
+      "sprite_sheet": "sprites/overhead_anim/idle_west.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 6,
+      "loop": true,
+      "file_bytes": 465275,
+      "shared_scale": 0.893,
+      "transparent_pct": 74.1,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Clean true 90° overhead West (9:00) idle breathing loop from 4×2 sheet. Intact cyan-magenta muzzle tips, subtle cape ripple, consistent scale and pivot, zero clipping."
+    },
+    "walk_north": {
+      "id": "walk_north",
+      "animation": "walk",
+      "direction": "north",
+      "sprite_sheet": "sprites/overhead_anim/walk_north.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 10,
+      "loop": true,
+      "file_bytes": 380858,
+      "shared_scale": 0.4639,
+      "transparent_pct": 80.5,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Merged from two clean single-row 1×4 strips. Single rifle straight North (12:00) with intact muzzle tips, connected alternating boots peeking below cape, zero detached limbs or grid lines."
+    }
+  },
+  "rejected": [
     {
       "id": "pose_south_west",
       "animation": "turnaround",
       "direction": "south_west",
       "qa_status": "rejected",
-      "qa_note": "REJECTED IN QA: Source td_pose_sw_clean faced straight South (6:00) instead of South-West (7:30). Retaining temporary mirrored SE pose until independent SW redraw passes QA."
+      "qa_note": "REJECTED IN QA (2 attempts): td_pose_sw_clean faced straight South (6:00); td_pose_sw_final snapped to West (9:00) from the West reference image. Retaining temporary horizontal mirror of South-East (flagged review) until standalone SW redraw passes QA using original concept ref."
     }
   ]
 }

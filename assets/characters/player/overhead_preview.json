@@ -189,7 +189,7 @@
       "heading": "7:30 (225°)",
       "source_type": "mirrored_temporary",
       "qa_status": "review",
-      "qa_note": "Latest redraw attempt (td_pose_sw_clean) pointed straight South instead of South-West (7:30). Rejected; retaining temporary horizontal mirror of South-East until independent SW redraw passes QA.",
+      "qa_note": "Two independent redraw attempts rejected (td_pose_sw_clean pointed South 6:00; td_pose_sw_final snapped to West 9:00). Retaining temporary horizontal mirror of South-East until independent SW (7:30) redraw passes QA.",
       "sprite_sheet": "sprites/overhead/south_west.png",
       "frame_width": 320,
       "frame_height": 320,

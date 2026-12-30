@@ -5,7 +5,7 @@
   "character_id": "player",
   "godot_root": "res://assets/characters/player/",
   "reference_image": "/assets/aistudio/Explore_Futuristic_Soldier__Black_Armor__Jet_Pack_Character_Art_eee6aecf.jpg",
-  "generated_at": "2026-12-30T11:02:21.217Z",
+  "generated_at": "2026-12-30T11:09:31.011Z",
   "camera_perspective": "true_90deg_overhead_birds_eye",
   "frame_dimensions": {
     "width": 320,
@@ -34,11 +34,11 @@
   "summary": {
     "total_animation_types": 32,
     "total_direction_slots": 256,
-    "generated_animation_sheets": 7,
-    "verified_animation_sheets": 7,
-    "pending_animation_sheets": 249,
+    "generated_animation_sheets": 10,
+    "verified_animation_sheets": 10,
+    "pending_animation_sheets": 246,
     "generated_turnaround_poses": 8,
-    "total_generated_frames": 66
+    "total_generated_frames": 92
   },
   "turnaround_strip": {
     "sprite_sheet": "sprites/overhead/overhead_8dir_strip.png",
@@ -189,7 +189,7 @@
       "direction": "south_west",
       "status": "generated",
       "qa_status": "review",
-      "qa_note": "Latest redraw attempt (td_pose_sw_clean) pointed straight South instead of South-West (7:30). Rejected; retaining temporary horizontal mirror of South-East until independent SW redraw passes QA.",
+      "qa_note": "Two independent redraw attempts rejected (td_pose_sw_clean pointed South 6:00; td_pose_sw_final snapped to West 9:00). Retaining temporary horizontal mirror of South-East until independent SW (7:30) redraw passes QA.",
       "frame_width": 320,
       "frame_height": 320,
       "anchor": {
@@ -704,13 +704,15 @@
       "category": "movement",
       "animation": "idle",
       "direction": "west",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Clean true 90° overhead West (9:00) idle breathing loop from 4×2 sheet. Intact cyan-magenta muzzle tips, subtle cape ripple, consistent scale and pivot, zero clipping.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -728,6 +730,10 @@
       "fps": 6,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/idle_west.png",
+      "file_bytes": 465275,
+      "transparent_pct": 74.1,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Subtle breathing shoulder/scarf shift and gentle cape wave."
     },
     {
@@ -902,13 +908,15 @@
       "category": "movement",
       "animation": "walk",
       "direction": "north",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Merged from two clean single-row 1×4 strips. Single rifle straight North (12:00) with intact muzzle tips, connected alternating boots peeking below cape, zero detached limbs or grid lines.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -926,6 +934,10 @@
       "fps": 10,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/walk_north.png",
+      "file_bytes": 380858,
+      "transparent_pct": 80.5,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Overhead alternating shoulder twist, boot peek, steady rifle."
     },
     {
@@ -1170,13 +1182,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "north",
-      "status": "pending",
-      "qa_status": "review",
-      "qa_note": "REJECTED IN QA: Source generated dual-weapon artifacts (two barrels/swords) and black cell border grid lines. Not exported. Queued for clean regeneration.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "REGENERATED & VERIFIED (10/10 frames): Merged from two clean single-row 1×5 strips. Zero grid borders, zero duplicate weapons, single rifle pointing straight North (12:00) with intact cyan-magenta muzzle tips, dynamic billowing cape, alternating sprint boots.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1196,6 +1210,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_north.png",
+      "file_bytes": 406600,
+      "transparent_pct": 84.4,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {
