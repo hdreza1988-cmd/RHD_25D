@@ -5,7 +5,7 @@
   "character_id": "player",
   "godot_root": "res://assets/characters/player/",
   "reference_image": "/assets/aistudio/Explore_Futuristic_Soldier__Black_Armor__Jet_Pack_Character_Art_eee6aecf.jpg",
-  "generated_at": "2026-12-30T11:28:14.072Z",
+  "generated_at": "2026-12-30T11:38:19.887Z",
   "camera_perspective": "true_90deg_overhead_birds_eye",
   "frame_dimensions": {
     "width": 320,
@@ -34,11 +34,11 @@
   "summary": {
     "total_animation_types": 32,
     "total_direction_slots": 256,
-    "generated_animation_sheets": 17,
-    "verified_animation_sheets": 17,
-    "pending_animation_sheets": 239,
+    "generated_animation_sheets": 23,
+    "verified_animation_sheets": 23,
+    "pending_animation_sheets": 233,
     "generated_turnaround_poses": 8,
-    "total_generated_frames": 150
+    "total_generated_frames": 206
   },
   "turnaround_strip": {
     "sprite_sheet": "sprites/overhead/overhead_8dir_strip.png",
@@ -759,13 +759,15 @@
       "category": "movement",
       "animation": "idle",
       "direction": "south_west",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Independently generated true 90° overhead South-West (7:30) idle breathing loop from independent SW pose. HeightSpread 13px, seam delta 7px, 0 border hits, intact cyan-magenta muzzle tips.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -783,6 +785,10 @@
       "fps": 6,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/idle_south_west.png",
+      "file_bytes": 537543,
+      "transparent_pct": 74.4,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Subtle breathing shoulder/scarf shift and gentle cape wave."
     },
     {
@@ -1049,13 +1055,15 @@
       "category": "movement",
       "animation": "walk",
       "direction": "south_west",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (8/8 frames): Independently generated true 90° overhead South-West (7:30) walk cycle. Connected alternating boots visible on all 8 frames, heightSpread 12px, seam delta 12px, 0 border hits, intact muzzle tips.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1073,6 +1081,10 @@
       "fps": 10,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/walk_south_west.png",
+      "file_bytes": 589805,
+      "transparent_pct": 72,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Overhead alternating shoulder twist, boot peek, steady rifle."
     },
     {
@@ -1119,13 +1131,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "south_east",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (10/10 frames): Clean true 90° overhead South-East (4:30) sprint cycle from 5×2 sheet. Connected alternating boots, consistent torso/hood, intact cyan-magenta muzzle tips, 0 border hits.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1145,6 +1159,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_south_east.png",
+      "file_bytes": 720119,
+      "transparent_pct": 70.6,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {
@@ -1191,13 +1209,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "north_east",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (10/10 frames): Extracted rows 0–1 of clean 5×3 NE sprint sheet. Seam delta 1px, intact cyan-magenta muzzle tips pointing NE (1:30), connected alternating boots, 0 border hits.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1217,6 +1237,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_north_east.png",
+      "file_bytes": 770390,
+      "transparent_pct": 68.5,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {
@@ -1263,13 +1287,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "north_west",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED (10/10 frames): Top-aligned muzzle/hood lock across all 10 frames (heightSpread 26px, seam delta 13px, 0 border hits). Minor dynamic wind note: cape tip curls slightly higher on frames 6–10 during sprint gust.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1289,6 +1315,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_north_west.png",
+      "file_bytes": 716799,
+      "transparent_pct": 72,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {
@@ -1296,13 +1326,15 @@
       "category": "movement",
       "animation": "run",
       "direction": "west",
-      "status": "pending",
-      "qa_status": "review",
-      "qa_note": "PARTIAL / REJECTED: td_run_west_row_a (frames 1–5) faced straight North (12:00) instead of West (9:00) and was rejected. td_run_west_row_b (5 clean West frames) is saved on disk at src/assets/images/td_run_west_row_b_1798629978912.jpg pending regeneration of the missing 5 frames. Not exported as a verified 10f sheet.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "FIXED & VERIFIED (10/10 frames): Merged fixed West Row A (5f) + saved West Row B (5f) with width-matched scale (ratio 0.9602). All 10 frames strictly horizontal West (9:00), intact cyan-magenta muzzle tips, dynamic running boots, 0 border hits.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 3200,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -1322,6 +1354,10 @@
       "fps": 14,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/run_west.png",
+      "file_bytes": 685572,
+      "transparent_pct": 72,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Forward lean, brisk knee/boot stride, sweeping cape momentum."
     },
     {
