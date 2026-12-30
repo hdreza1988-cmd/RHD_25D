@@ -88,21 +88,66 @@
       "frame_count": 8,
       "fps": 6,
       "loop": true,
-      "file_bytes": 648505,
-      "shared_scale": 0.8022,
-      "transparent_pct": 64.5,
+      "file_bytes": 408299,
+      "shared_scale": 0.4805,
+      "transparent_pct": 79,
       "border_alpha_hits": 0,
-      "qa_status": "review",
-      "qa_note": "Breathing shoulder/cape loop is smooth and strictly 90° overhead, but the cyan-magenta muzzle tip was clipped off at the bottom row margin during generation. Queued for redraw before final Godot ship."
+      "qa_status": "verified",
+      "qa_note": "REGENERATED & VERIFIED (8/8 frames): Merged from two single-row 1×4 strips with full headroom. Complete hood crown, scarf, slate cape, and cyan-magenta muzzle tip fully uncropped in every 320×320 frame with zero border hits."
+    },
+    "walk_east": {
+      "id": "walk_east",
+      "animation": "walk",
+      "direction": "east",
+      "sprite_sheet": "sprites/overhead_anim/walk_east.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 10,
+      "loop": true,
+      "file_bytes": 440835,
+      "shared_scale": 0.897,
+      "transparent_pct": 75.6,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "FIXED & VERIFIED: Regenerated clean 8-frame true 90° overhead East walk cycle (extracted rows 1–2 from clean 4×3 sheet). Zero detached legs, intact cyan-magenta muzzle tips, smooth cape sway and subtle connected boot stride."
+    },
+    "idle_east": {
+      "id": "idle_east",
+      "animation": "idle",
+      "direction": "east",
+      "sprite_sheet": "sprites/overhead_anim/idle_east.png",
+      "sheet_width": 2560,
+      "sheet_height": 320,
+      "frame_width": 320,
+      "frame_height": 320,
+      "frame_count": 8,
+      "fps": 6,
+      "loop": true,
+      "file_bytes": 427211,
+      "shared_scale": 0.897,
+      "transparent_pct": 76.5,
+      "border_alpha_hits": 0,
+      "qa_status": "verified",
+      "qa_note": "VERIFIED: Clean 8-frame true 90° overhead East idle breathing loop. Unified silhouette, intact muzzle tips, natural cape ripple, zero border clipping."
     }
   },
   "rejected": [
     {
-      "id": "walk_east",
-      "animation": "walk",
-      "direction": "east",
+      "id": "run_north",
+      "animation": "run",
+      "direction": "north",
       "qa_status": "rejected",
-      "qa_note": "REJECTED IN QA: Row 2 frames (5–8) detached legs beneath torso. Not exported as a production PNG strip. Queued for clean regeneration in next Batch 1 round."
+      "qa_note": "REJECTED IN QA: Source generated dual-weapon artifacts (two barrels/swords) and black cell border grid lines. Not exported. Queued for clean regeneration."
+    },
+    {
+      "id": "pose_south_west",
+      "animation": "turnaround",
+      "direction": "south_west",
+      "qa_status": "rejected",
+      "qa_note": "REJECTED IN QA: Source td_pose_sw_clean faced straight South (6:00) instead of South-West (7:30). Retaining temporary mirrored SE pose until independent SW redraw passes QA."
     }
   ]
 }

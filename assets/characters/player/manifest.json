@@ -5,7 +5,7 @@
   "character_id": "player",
   "godot_root": "res://assets/characters/player/",
   "reference_image": "/assets/aistudio/Explore_Futuristic_Soldier__Black_Armor__Jet_Pack_Character_Art_eee6aecf.jpg",
-  "generated_at": "2026-12-30T10:46:14.763Z",
+  "generated_at": "2026-12-30T11:02:21.217Z",
   "camera_perspective": "true_90deg_overhead_birds_eye",
   "frame_dimensions": {
     "width": 320,
@@ -34,11 +34,11 @@
   "summary": {
     "total_animation_types": 32,
     "total_direction_slots": 256,
-    "generated_animation_sheets": 5,
-    "verified_animation_sheets": 4,
-    "pending_animation_sheets": 251,
+    "generated_animation_sheets": 7,
+    "verified_animation_sheets": 7,
+    "pending_animation_sheets": 249,
     "generated_turnaround_poses": 8,
-    "total_generated_frames": 50
+    "total_generated_frames": 66
   },
   "turnaround_strip": {
     "sprite_sheet": "sprites/overhead/overhead_8dir_strip.png",
@@ -116,8 +116,8 @@
     {
       "direction": "north_east",
       "status": "generated",
-      "qa_status": "review",
-      "qa_note": "Generated source tilted down-right instead of up-right. Showing temporary horizontal mirror of North-West for compass check; queued for independent redraw.",
+      "qa_status": "verified",
+      "qa_note": "Independently redrawn true 90° overhead North-East (1:30). Rifle points straight top-right with complete cyan-magenta muzzle tip, slate cape trails bottom-left, zero mirroring.",
       "frame_width": 320,
       "frame_height": 320,
       "anchor": {
@@ -126,10 +126,10 @@
       },
       "sprite_sheet": "sprites/overhead/north_east.png",
       "source_pose_size": {
-        "w": 581,
-        "h": 478
+        "w": 880,
+        "h": 889
       },
-      "transparent_pct": 76.2
+      "transparent_pct": 70
     },
     {
       "direction": "north",
@@ -189,7 +189,7 @@
       "direction": "south_west",
       "status": "generated",
       "qa_status": "review",
-      "qa_note": "Generated source mirrored down-right instead of down-left. Showing temporary horizontal mirror of South-East for compass check; queued for independent redraw.",
+      "qa_note": "Latest redraw attempt (td_pose_sw_clean) pointed straight South instead of South-West (7:30). Rejected; retaining temporary horizontal mirror of South-East until independent SW redraw passes QA.",
       "frame_width": 320,
       "frame_height": 320,
       "anchor": {
@@ -501,8 +501,8 @@
       "animation": "idle",
       "direction": "south",
       "status": "generated",
-      "qa_status": "review",
-      "qa_note": "Breathing shoulder/cape loop is smooth and strictly 90° overhead, but the cyan-magenta muzzle tip was clipped off at the bottom row margin during generation. Queued for redraw before final Godot ship.",
+      "qa_status": "verified",
+      "qa_note": "REGENERATED & VERIFIED (8/8 frames): Merged from two single-row 1×4 strips with full headroom. Complete hood crown, scarf, slate cape, and cyan-magenta muzzle tip fully uncropped in every 320×320 frame with zero border hits.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
@@ -526,8 +526,8 @@
       "fps": 6,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/idle_south.png",
-      "file_bytes": 648505,
-      "transparent_pct": 64.5,
+      "file_bytes": 408299,
+      "transparent_pct": 79,
       "border_alpha_hits": 0,
       "edge_clipped": false,
       "notes": "Subtle breathing shoulder/scarf shift and gentle cape wave."
@@ -568,13 +568,15 @@
       "category": "movement",
       "animation": "idle",
       "direction": "east",
-      "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "VERIFIED: Clean 8-frame true 90° overhead East idle breathing loop. Unified silhouette, intact muzzle tips, natural cape ripple, zero border clipping.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -592,6 +594,10 @@
       "fps": 6,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/idle_east.png",
+      "file_bytes": 427211,
+      "transparent_pct": 76.5,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Subtle breathing shoulder/scarf shift and gentle cape wave."
     },
     {
@@ -828,13 +834,15 @@
       "category": "movement",
       "animation": "walk",
       "direction": "east",
-      "status": "pending",
-      "qa_status": "review",
-      "qa_note": "REJECTED IN QA: Row 2 frames (5–8) detached legs beneath torso. Not exported as a production PNG strip. Queued for clean regeneration in next Batch 1 round.",
+      "status": "generated",
+      "qa_status": "verified",
+      "qa_note": "FIXED & VERIFIED: Regenerated clean 8-frame true 90° overhead East walk cycle (extracted rows 1–2 from clean 4×3 sheet). Zero detached legs, intact cyan-magenta muzzle tips, smooth cape sway and subtle connected boot stride.",
       "batch": 1,
       "frame_count": 8,
       "frame_width": 320,
       "frame_height": 320,
+      "sheet_width": 2560,
+      "sheet_height": 320,
       "anchor": {
         "x": 160,
         "y": 160
@@ -852,6 +860,10 @@
       "fps": 10,
       "loop": true,
       "sprite_sheet": "sprites/overhead_anim/walk_east.png",
+      "file_bytes": 440835,
+      "transparent_pct": 75.6,
+      "border_alpha_hits": 0,
+      "edge_clipped": false,
       "notes": "Overhead alternating shoulder twist, boot peek, steady rifle."
     },
     {
@@ -1159,8 +1171,8 @@
       "animation": "run",
       "direction": "north",
       "status": "pending",
-      "qa_status": "pending",
-      "qa_note": "Queued for Batch 1.",
+      "qa_status": "review",
+      "qa_note": "REJECTED IN QA: Source generated dual-weapon artifacts (two barrels/swords) and black cell border grid lines. Not exported. Queued for clean regeneration.",
       "batch": 1,
       "frame_count": 10,
       "frame_width": 320,

@@ -9,9 +9,9 @@
     "x": 160,
     "y": 160
   },
-  "status": "awaiting_perspective_approval",
-  "independently_drawn_count": 6,
-  "temporary_mirrored_count": 2,
+  "status": "partial_7_of_8_independent",
+  "independently_drawn_count": 7,
+  "temporary_mirrored_count": 1,
   "strip_file": "sprites/overhead/overhead_8dir_strip.png",
   "strip_width": 2560,
   "strip_height": 320,
@@ -91,9 +91,9 @@
     {
       "direction": "north_east",
       "heading": "1:30 (45°)",
-      "source_type": "mirrored_temporary",
-      "qa_status": "review",
-      "qa_note": "Generated source tilted down-right instead of up-right. Showing temporary horizontal mirror of North-West for compass check; queued for independent redraw.",
+      "source_type": "independent_overhead",
+      "qa_status": "verified",
+      "qa_note": "Independently redrawn true 90° overhead North-East (1:30). Rifle points straight top-right with complete cyan-magenta muzzle tip, slate cape trails bottom-left, zero mirroring.",
       "sprite_sheet": "sprites/overhead/north_east.png",
       "frame_width": 320,
       "frame_height": 320,
@@ -102,15 +102,15 @@
         "y": 160
       },
       "source_pose_size": {
-        "w": 581,
-        "h": 478
+        "w": 880,
+        "h": 889
       },
       "draw_box": {
-        "w": 244,
-        "h": 201
+        "drawW": 293,
+        "drawH": 296
       },
-      "file_bytes": 60956,
-      "transparent_pct": 76.2
+      "file_bytes": 65916,
+      "transparent_pct": 70
     },
     {
       "direction": "north",
@@ -189,7 +189,7 @@
       "heading": "7:30 (225°)",
       "source_type": "mirrored_temporary",
       "qa_status": "review",
-      "qa_note": "Generated source mirrored down-right instead of down-left. Showing temporary horizontal mirror of South-East for compass check; queued for independent redraw.",
+      "qa_note": "Latest redraw attempt (td_pose_sw_clean) pointed straight South instead of South-West (7:30). Rejected; retaining temporary horizontal mirror of South-East until independent SW redraw passes QA.",
       "sprite_sheet": "sprites/overhead/south_west.png",
       "frame_width": 320,
       "frame_height": 320,
