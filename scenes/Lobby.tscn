@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cafy45rxkv4iv"]
 
-[ext_resource type="PackedScene" uid="uid://cldgjdmultro7" path="res://scenes/CharacterViewer.tscn" id="1_6jt0u"]
 [ext_resource type="Script" uid="uid://ckn1hiqr8r1dq" path="res://scripts/lobby.gd" id="2_lobby"]
 [ext_resource type="Texture2D" uid="uid://b6vxqfk65iweo" path="res://assets/art/Background.jpg" id="3_qbi84"]
 [ext_resource type="Theme" uid="uid://nv0p40jdecn4" path="res://themes/rhd_theme.tres" id="3_theme"]
@@ -33,20 +32,6 @@ mouse_filter = 2
 texture = ExtResource("3_qbi84")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="CharacterViewer" parent="." unique_id=643954853 instance=ExtResource("1_6jt0u")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -210.0
-offset_right = 210.0
-offset_bottom = 210.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="MainMenu" type="HBoxContainer" parent="." unique_id=458418189]
 layout_mode = 1
