@@ -45,21 +45,21 @@ offset_bottom = -14.0
 grow_vertical = 0
 
 [node name="StageButton" type="Button" parent="MainMenu" unique_id=317276075]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 icon = ExtResource("5_hwwg2")
 icon_alignment = 1
 expand_icon = true
 
 [node name="ProfileButton" type="Button" parent="MainMenu" unique_id=1232297156]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 icon = ExtResource("6_kayix")
 icon_alignment = 1
 expand_icon = true
 
 [node name="SettingsButton" type="Button" parent="MainMenu" unique_id=2129079436]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 icon = ExtResource("7_l31xl")
 icon_alignment = 1
