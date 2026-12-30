@@ -1,85 +1,121 @@
+
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 cd /d "%~dp0"
+
+title RHD PUSH
 
 echo ========================================
 echo                 RHD PUSH
 echo ========================================
+echo.
 
+REM Check Git repository
 git rev-parse --is-inside-work-tree >nul 2>&1
 if errorlevel 1 (
     echo ERROR: This file must be inside your Git repository.
-    pause
-    exit /b 1
+    goto FAIL
 )
 
-for /f %%B in ('git branch --show-current') do set "BRANCH=%%B"
+REM Detect current branch
+for /f "delims=" %%B in ('git branch --show-current 2^>nul') do set "BRANCH=%%B"
+
 if not defined BRANCH (
-    echo ERROR: Could not detect the current Git branch.
-    pause
-    exit /b 1
+    echo ERROR: Could not detect current branch.
+    goto FAIL
 )
 
-echo Current branch: %BRANCH%
+REM Check origin remote
+git remote get-url origin >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Git remote origin is not configured.
+    goto FAIL
+)
+
+echo Repository: %CD%
+echo Branch: %BRANCH%
 echo.
+echo Current changes:
 git status --short
 echo.
 
+REM Detect all uncommitted changes
+set "HAS_CHANGES="
+
 git diff --quiet
-set "TRACKED_CHANGES=%errorlevel%"
+if errorlevel 1 set "HAS_CHANGES=YES"
+
 git diff --cached --quiet
-set "STAGED_CHANGES=%errorlevel%"
+if errorlevel 1 set "HAS_CHANGES=YES"
 
-for /f %%A in ('git ls-files --others --exclude-standard') do set "UNTRACKED=YES"
+for /f "delims=" %%F in ('git ls-files --others --exclude-standard') do set "HAS_CHANGES=YES"
 
-if "%TRACKED_CHANGES%"=="0" if "%STAGED_CHANGES%"=="0" if not defined UNTRACKED (
-    echo No changes to commit or push.
-    pause
-    exit /b 0
-)
+REM Commit only when file changes exist
+if not defined HAS_CHANGES goto PUSH
 
-echo The changes above will be staged, including deleted files.
 echo.
-choice /C YN /M "Continue and prepare these changes for GitHub"
-if errorlevel 2 (
-    echo Cancelled. Nothing was changed.
-    pause
-    exit /b 0
-)
+echo Changes will be staged, including deleted files.
+echo.
+
+choice /C YN /M "Stage changes and create a commit"
+if errorlevel 2 goto PUSH
 
 git add -A
 if errorlevel 1 (
     echo ERROR: git add failed.
-    pause
-    exit /b 1
+    goto FAIL
 )
 
 echo.
-echo Changes staged for this commit:
+echo Files staged for commit:
 git diff --cached --name-status
 echo.
 
+REM Prevent empty commits
+git diff --cached --quiet
+if not errorlevel 1 goto PUSH
+
 set "COMMITMSG="
-set /p "COMMITMSG=Enter commit message (leave blank for 'Update RHD project'): "
+set /p "COMMITMSG=Commit message (blank = Update RHD project): "
+
 if not defined COMMITMSG set "COMMITMSG=Update RHD project"
 
 git commit -m "%COMMITMSG%"
 if errorlevel 1 (
-    echo ERROR: Commit failed. Review the message above.
-    pause
-    exit /b 1
+    echo ERROR: Commit failed.
+    echo Your files remain safe on this computer.
+    goto FAIL
 )
 
 echo.
-echo Pushing branch %BRANCH% to origin...
-git push origin "%BRANCH%"
+echo Commit created successfully.
+
+:PUSH
+echo.
+echo Checking and pushing branch %BRANCH% to GitHub...
+echo.
+
+git push -u origin "%BRANCH%"
+
 if errorlevel 1 (
-    echo ERROR: Push failed. Your commit remains safely on this computer.
-    echo Do not use force push. Review the error before trying again.
-    pause
-    exit /b 1
+    echo.
+    echo ERROR: Push failed.
+    echo Any local commits remain safe.
+    echo Fix the Git or network error and run this script again.
+    echo Do NOT use force push.
+    goto FAIL
 )
 
 echo.
+echo ========================================
 echo SUCCESS: Changes pushed to GitHub.
+echo ========================================
+
 pause
+exit /b 0
+
+:FAIL
+echo.
+echo RHD PUSH did not complete successfully.
+pause
+exit /b 1
