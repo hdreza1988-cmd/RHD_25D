@@ -2,16 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cbjcfwpwfyiik" path="res://assets/characters/player/scripts/player_animator.gd" id="1_3vyb7"]
 [ext_resource type="SpriteFrames" uid="uid://cdp16aj746ik8" path="res://assets/characters/player/player_sprite_frames.tres" id="1_g2els"]
+[ext_resource type="Script" uid="uid://braq8o6mbgodb" path="res://assets/characters/player/scripts/player_controller.gd" id="1_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m7s1g"]
 radius = 12.0
 
 [node name="Player" type="CharacterBody2D" unique_id=40657506]
+script = ExtResource("1_qhqgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1779267603]
 sprite_frames = ExtResource("1_g2els")
 animation = &"walk_west"
-frame_progress = 0.29056445
+frame_progress = 0.45694107
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597670519]
 shape = SubResource("CircleShape2D_m7s1g")
