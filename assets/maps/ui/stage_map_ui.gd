@@ -27,16 +27,35 @@ const ART_FILES: Array[String] = [
 	"volcano_citadel.webp"
 ]
 
+const GLASS_SHADER_PATH := "res://assets/maps/ui/stage_glass_neon.gdshader"
+
 var _cards: Array[Control] = []
 var _art_textures: Array[Texture2D] = []
+
+var _stage_current_texture: Texture2D
+var _stage_locked_texture: Texture2D
+var _stage_unlocked_texture: Texture2D
+var _stage_completed_texture: Texture2D
+var _stage_boss_texture: Texture2D
+var _ring_texture: Texture2D
+var _star_on_texture: Texture2D
+var _star_off_texture: Texture2D
+var _lock_texture: Texture2D
+
+var _glass_material: ShaderMaterial
+
 var _current_index: int = 0
 var _dragging: bool = false
 var _drag_start_x: float = 0.0
 var _drag_last_x: float = 0.0
 var _drag_distance: float = 0.0
+var _drag_consumed: bool = false
+
 var _tween: Tween
 var _time: float = 0.0
 var _current_ring: TextureRect
+var _current_card: Control
+
 var _left_button: Button
 var _right_button: Button
 var _counter_label: Label
@@ -44,17 +63,69 @@ var _counter_label: Label
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_current_index = clampi(current_stage - 1, 0, total_stages - 1)
 
-	_load_art()
+	total_stages = maxi(1, total_stages)
+	unlocked_stage = clampi(unlocked_stage, 1, total_stages)
+	current_stage = clampi(current_stage, 1, total_stages)
+	_current_index = current_stage - 1
+
+	_load_resources()
 	_build_carousel()
 	_create_navigation()
-	resized.connect(_update_card_positions)
 
+	resized.connect(_update_card_positions)
 	call_deferred("_update_card_positions")
 
 
+func _load_resources() -> void:
+	_load_art()
+
+	_stage_current_texture = load(
+		textures_dir.path_join("stage_current.webp")
+	) as Texture2D
+
+	_stage_locked_texture = load(
+		textures_dir.path_join("stage_locked.webp")
+	) as Texture2D
+
+	_stage_unlocked_texture = load(
+		textures_dir.path_join("stage_unlocked.webp")
+	) as Texture2D
+
+	_stage_completed_texture = load(
+		textures_dir.path_join("stage_completed.webp")
+	) as Texture2D
+
+	_stage_boss_texture = load(
+		textures_dir.path_join("stage_boss.webp")
+	) as Texture2D
+
+	_ring_texture = load(
+		textures_dir.path_join("stage_current_ring_anim.webp")
+	) as Texture2D
+
+	_star_on_texture = load(
+		textures_dir.path_join("star_filled.webp")
+	) as Texture2D
+
+	_star_off_texture = load(
+		textures_dir.path_join("star_empty.webp")
+	) as Texture2D
+
+	_lock_texture = load(
+		textures_dir.path_join("lock_icon.webp")
+	) as Texture2D
+
+	var glass_shader := load(GLASS_SHADER_PATH) as Shader
+
+	if glass_shader != null:
+		_glass_material = ShaderMaterial.new()
+		_glass_material.shader = glass_shader
+
+
 func _load_art() -> void:
+	_art_textures.clear()
+
 	for file_name in ART_FILES:
 		var path := art_dir.path_join(file_name)
 		var texture := load(path) as Texture2D
@@ -63,14 +134,18 @@ func _load_art() -> void:
 
 func _build_carousel() -> void:
 	for child in get_children():
-		child.queue_free()
+		if child != _left_button and child != _right_button and child != _counter_label:
+			remove_child(child)
+			child.queue_free()
 
 	_cards.clear()
 	_current_ring = null
+	_current_card = null
 
 	for i in range(total_stages):
 		var stage_number := i + 1
 		var card := _create_card(stage_number)
+
 		add_child(card)
 		_cards.append(card)
 
@@ -87,27 +162,32 @@ func _create_card(stage_number: int) -> Control:
 	var is_completed := stage_stars.has(stage_number) and int(stage_stars[stage_number]) > 0
 	var is_boss := stage_number in boss_stages
 
+	# Card background
 	var panel := Panel.new()
 	panel.position = Vector2.ZERO
 	panel.size = Vector2(card_width, card_height)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.09, 0.12, 0.96)
-	style.border_width_left = 2
-	style.border_width_right = 2
-	style.border_width_top = 2
-	style.border_width_bottom = 2
-	style.border_color = Color(0.15, 0.85, 0.7, 0.9) if is_current else Color(0.25, 0.42, 0.48, 0.9)
-	style.corner_radius_top_left = 18
-	style.corner_radius_top_right = 18
-	style.corner_radius_bottom_left = 18
-	style.corner_radius_bottom_right = 18
-	style.shadow_color = Color(0, 0, 0, 0.45)
-	style.shadow_size = 12
+	style.bg_color = Color(0.025, 0.055, 0.085, 0.96)
+
+	style.set_border_width_all(2)
+
+	if is_current:
+		style.border_color = Color(0.18, 0.95, 0.72, 0.95)
+	elif is_locked:
+		style.border_color = Color(0.25, 0.32, 0.37, 0.8)
+	else:
+		style.border_color = Color(0.15, 0.55, 0.52, 0.85)
+
+	style.set_corner_radius_all(18)
+	style.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+	style.shadow_size = 14
+
 	panel.add_theme_stylebox_override("panel", style)
 	card.add_child(panel)
 
+	# Island artwork
 	var art := TextureRect.new()
 	art.position = Vector2(15, 15)
 	art.size = Vector2(card_width - 30, 190)
@@ -115,12 +195,43 @@ func _create_card(stage_number: int) -> Control:
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var art_index := (stage_number - 1) % _art_textures.size()
 	if not _art_textures.is_empty():
+		var art_index := (stage_number - 1) % _art_textures.size()
 		art.texture = _art_textures[art_index]
+
+		if _glass_material != null:
+			art.material = _glass_material
+
+	if is_locked:
+		art.modulate = Color(0.42, 0.48, 0.52, 1.0)
 
 	card.add_child(art)
 
+	# Stage status icon
+	var status_texture: Texture2D
+
+	if is_locked:
+		status_texture = _stage_locked_texture
+	elif is_current:
+		status_texture = _stage_current_texture
+	elif is_completed:
+		status_texture = _stage_completed_texture
+	elif is_boss:
+		status_texture = _stage_boss_texture
+	else:
+		status_texture = _stage_unlocked_texture
+
+	if status_texture != null:
+		var status_icon := TextureRect.new()
+		status_icon.texture = status_texture
+		status_icon.position = Vector2(card_width - 52, 18)
+		status_icon.size = Vector2(34, 34)
+		status_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		status_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		status_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(status_icon)
+
+	# Stage number
 	var number_label := Label.new()
 	number_label.position = Vector2(15, 215)
 	number_label.size = Vector2(card_width - 30, 38)
@@ -132,6 +243,7 @@ func _create_card(stage_number: int) -> Control:
 	number_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(number_label)
 
+	# Status text
 	var status_label := Label.new()
 	status_label.position = Vector2(15, 258)
 	status_label.size = Vector2(card_width - 30, 28)
@@ -154,18 +266,36 @@ func _create_card(stage_number: int) -> Control:
 
 	card.add_child(status_label)
 
-	var stars_label := Label.new()
-	stars_label.position = Vector2(15, 285)
-	stars_label.size = Vector2(card_width - 30, 25)
-	stars_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stars_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stars_label.add_theme_font_size_override("font_size", 17)
-
+	# Star icons
 	var star_count := clampi(int(stage_stars.get(stage_number, 0)), 0, 3)
-	stars_label.text = "★".repeat(star_count) + "☆".repeat(3 - star_count)
-	stars_label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.25))
-	card.add_child(stars_label)
 
+	for s in range(3):
+		var star := TextureRect.new()
+		star.position = Vector2(card_width / 2.0 - 36 + s * 25, 290)
+		star.size = Vector2(22, 22)
+		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		if s < star_count and _star_on_texture != null:
+			star.texture = _star_on_texture
+		elif _star_off_texture != null:
+			star.texture = _star_off_texture
+
+		card.add_child(star)
+
+	# Lock icon
+	if is_locked and _lock_texture != null:
+		var lock_icon := TextureRect.new()
+		lock_icon.texture = _lock_texture
+		lock_icon.position = Vector2(card_width / 2.0 - 20, 140)
+		lock_icon.size = Vector2(40, 40)
+		lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		lock_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(lock_icon)
+
+	# Boss badge
 	if is_boss:
 		var boss_label := Label.new()
 		boss_label.position = Vector2(15, 5)
@@ -177,6 +307,23 @@ func _create_card(stage_number: int) -> Control:
 		boss_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(boss_label)
 
+	# Current stage animated neon ring
+	if is_current and _ring_texture != null:
+		var ring := TextureRect.new()
+		ring.texture = _ring_texture
+		ring.position = Vector2(-20, -20)
+		ring.size = Vector2(card_width + 40, card_height + 40)
+		ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ring.pivot_offset = ring.size / 2.0
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.z_index = 5
+
+		card.add_child(ring)
+		_current_ring = ring
+		_current_card = card
+
+	# Click area
 	var click_area := Button.new()
 	click_area.position = Vector2.ZERO
 	click_area.size = Vector2(card_width, card_height)
@@ -216,7 +363,7 @@ func _create_navigation() -> void:
 
 
 func _update_navigation() -> void:
-	if _left_button == null:
+	if not is_instance_valid(_left_button):
 		return
 
 	_left_button.disabled = _current_index <= 0
@@ -247,14 +394,12 @@ func _update_card_positions() -> void:
 		var target_alpha := 1.0 if abs(offset) <= 1 else 0.0
 
 		card.visible = abs(offset) <= 2
-
-		if _tween != null and _tween.is_running():
-			_tween.kill()
-
 		card.position = Vector2(target_x, target_y)
 		card.scale = Vector2(target_scale, target_scale)
 		card.modulate.a = target_alpha
 		card.z_index = 100 - abs(offset)
+
+	_update_navigation()
 
 
 func _animate_to_current() -> void:
@@ -321,6 +466,7 @@ func _input(event: InputEvent) -> void:
 				_drag_start_x = event.global_position.x
 				_drag_last_x = event.global_position.x
 				_drag_distance = 0.0
+				_drag_consumed = false
 			elif not event.pressed and _dragging:
 				_finish_drag()
 
@@ -333,6 +479,7 @@ func _input(event: InputEvent) -> void:
 			_drag_start_x = event.position.x
 			_drag_last_x = event.position.x
 			_drag_distance = 0.0
+			_drag_consumed = false
 		elif not event.pressed and _dragging:
 			_finish_drag()
 
@@ -341,27 +488,32 @@ func _input(event: InputEvent) -> void:
 
 
 func _handle_drag(pointer_x: float) -> void:
-	var delta_x := pointer_x - _drag_last_x
 	_drag_last_x = pointer_x
-	_drag_distance += delta_x
+	_drag_distance = pointer_x - _drag_start_x
 
-	if abs(_drag_distance) > 12.0:
-		if delta_x < 0.0:
+	if abs(_drag_distance) >= 45.0:
+		_drag_consumed = true
+		if _drag_distance < 0.0:
 			next_stage()
-		elif delta_x > 0.0:
+		else:
 			previous_stage()
 
 
 func _finish_drag() -> void:
 	_dragging = false
 	_drag_distance = 0.0
+	_drag_consumed = false
 
 
 func _process(delta: float) -> void:
 	_time += delta
 
-	if _current_ring != null:
+	if is_instance_valid(_current_ring):
 		_current_ring.rotation = _time * 1.1
+
+	if is_instance_valid(_current_card):
+		var pulse := 1.0 + sin(_time * 2.2) * 0.012
+		_current_card.scale = Vector2.ONE * pulse
 
 
 func set_progress(new_unlocked: int, new_current: int, new_stars: Dictionary) -> void:
@@ -370,9 +522,5 @@ func set_progress(new_unlocked: int, new_current: int, new_stars: Dictionary) ->
 	stage_stars = new_stars
 	_current_index = current_stage - 1
 
-	for card in _cards:
-		card.queue_free()
-
-	_cards.clear()
 	_build_carousel()
-	_animate_to_current()
+	_update_card_positions()
