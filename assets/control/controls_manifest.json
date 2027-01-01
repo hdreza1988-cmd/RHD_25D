@@ -1,0 +1,110 @@
+{
+  "engine": "Godot 4",
+  "type": "mobile_hud_controls_animated",
+  "styleFamily": "cyber_glass_fantasy",
+  "resolution": 256,
+  "format": "webp",
+  "outlineScale": 0.5,
+  "animatedSheetFrames": 8,
+  "animatedSheetFrameSize": 256,
+  "styles": {
+    "joystick": "scifi_neon",
+    "fireButton": "plasma_ring",
+    "reloadButton": "arc_reactor"
+  },
+  "theme": {
+    "surfaceColor": "#162C47",
+    "surfaceSecondary": "#2C5A85",
+    "outlineColor": "#0A1626",
+    "joystickAccent": "#7DD3FC",
+    "fireAccent": "#FB7185",
+    "reloadAccent": "#5EEAD4",
+    "iconColor": "#F0F9FF",
+    "outlineScale": 0.5,
+    "glowEnabled": true,
+    "showLabels": false
+  },
+  "assets": [
+    {
+      "id": "joystick_base",
+      "file": "textures/joystick_base.webp",
+      "bytes": 35058
+    },
+    {
+      "id": "joystick_ring_anim",
+      "file": "textures/joystick_ring_anim.webp",
+      "bytes": 24794
+    },
+    {
+      "id": "joystick_knob",
+      "file": "textures/joystick_knob.webp",
+      "bytes": 30894
+    },
+    {
+      "id": "joystick_knob_active",
+      "file": "textures/joystick_knob_active.webp",
+      "bytes": 29810
+    },
+    {
+      "id": "btn_fire_normal",
+      "file": "textures/btn_fire_normal.webp",
+      "bytes": 32896
+    },
+    {
+      "id": "btn_fire_pressed",
+      "file": "textures/btn_fire_pressed.webp",
+      "bytes": 31640
+    },
+    {
+      "id": "btn_fire_ring_anim",
+      "file": "textures/btn_fire_ring_anim.webp",
+      "bytes": 25430
+    },
+    {
+      "id": "btn_reload_normal",
+      "file": "textures/btn_reload_normal.webp",
+      "bytes": 35436
+    },
+    {
+      "id": "btn_reload_pressed",
+      "file": "textures/btn_reload_pressed.webp",
+      "bytes": 33720
+    },
+    {
+      "id": "btn_reload_ring",
+      "file": "textures/btn_reload_ring.webp",
+      "bytes": 24418
+    },
+    {
+      "id": "joystick_base_sheet",
+      "file": "anim_sheets/joystick_base_anim_8f.webp",
+      "bytes": 236766
+    },
+    {
+      "id": "btn_fire_sheet",
+      "file": "anim_sheets/btn_fire_anim_8f.webp",
+      "bytes": 258380
+    },
+    {
+      "id": "btn_reload_sheet",
+      "file": "anim_sheets/btn_reload_anim_8f.webp",
+      "bytes": 239996
+    }
+  ],
+  "godotIntegration": {
+    "script": "mobile_hud_controls.gd",
+    "defaultTexturesPath": "res://assets/ui/mobile_controls/textures",
+    "signals": [
+      "joystick_changed",
+      "fire_pressed",
+      "fire_released",
+      "reload_pressed"
+    ],
+    "playerMethods": [
+      "set_joystick_vector",
+      "press_fire",
+      "release_fire",
+      "trigger_reload"
+    ]
+  }
+}
