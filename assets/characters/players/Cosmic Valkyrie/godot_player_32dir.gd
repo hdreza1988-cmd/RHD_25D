@@ -3,6 +3,7 @@ extends CharacterBody2D
 # پوشه را در res://assets/characters/celestial/ قرار دهید.
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var mobile_controls: Control = $MobileControlsLayer/MobileControls
 
 @export var loadout_path := "res://assets/characters/celestial/loadout.json"
 @export var tex_idle: Texture2D # sheets/celestial_idle_32dir_128px.webp (36x32)
@@ -276,10 +277,14 @@ func _step_combat_timers(delta: float) -> void:
 		_try_fire()
 
 func _ready() -> void:
+	mobile_controls.movement_changed.connect(set_joystick_vector)
+	mobile_controls.fire_pressed.connect(press_fire)
+	mobile_controls.fire_released.connect(release_fire)
+	mobile_controls.reload_pressed.connect(trigger_reload)
 	anim_data = {
-  "idle": { "tex": tex_idle, "cols": 36, "fps": 36.0 },
-  "walk": { "tex": tex_walk, "cols": 40, "fps": 44.0 },
-  "shoot": { "tex": tex_shoot, "cols": 32, "fps": 48.0 },
+  	"idle": { "tex": tex_idle, "cols": 36, "fps": 36.0 },
+  	"walk": { "tex": tex_walk, "cols": 40, "fps": 44.0 },
+  	"shoot": { "tex": tex_shoot, "cols": 32, "fps": 48.0 },
   "reload": { "tex": tex_reload, "cols": 48, "fps": 44.0 },
   "hit": { "tex": tex_hit, "cols": 28, "fps": 44.0 },
   "death": { "tex": tex_death, "cols": 40, "fps": 40.0 },
