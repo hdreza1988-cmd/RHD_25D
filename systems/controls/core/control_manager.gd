@@ -2,11 +2,7 @@
 extends Node
 class_name ControlManager
 
-var character_interface: CharacterInputInterface
-
-
-func _ready() -> void:
-	character_interface = CharacterInputInterface.new()
+var character_interface: CharacterInputInterface = CharacterInputInterface.new()
 
 
 func bind_character(character: Node) -> void:
