@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dlgxrv8dep8xc" path="res://assets/characters/players/Cosmic Valkyrie/sheets/celestial_reload_32dir_128px.webp" id="5_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://dhb6wtbwb8ogu" path="res://assets/characters/players/Cosmic Valkyrie/sheets/celestial_hit_32dir_128px.webp" id="6_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://dpif8gqao1vyu" path="res://assets/characters/players/Cosmic Valkyrie/sheets/celestial_death_32dir_128px.webp" id="7_3v2ag"]
-[ext_resource type="PackedScene" uid="uid://dofcf0d52unp2" path="res://scenes/ui/MobileControls.tscn" id="8_smehm"]
+[ext_resource type="Script" uid="uid://dbjdr0nugj2o7" path="res://assets/control/mobile_hud_controls.gd" id="8_smehm"]
 
 [node name="Player" type="CharacterBody2D" unique_id=951504339]
 script = ExtResource("1_3vyb7")
@@ -24,5 +24,5 @@ auto_build_mobile_hud = false
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=41851766]
 
 [node name="MobileControlsLayer" type="CanvasLayer" parent="." unique_id=1204436802]
-
-[node name="MobileControls" parent="MobileControlsLayer" unique_id=338962355 instance=ExtResource("8_smehm")]
+script = ExtResource("8_smehm")
+player_node = NodePath("..")

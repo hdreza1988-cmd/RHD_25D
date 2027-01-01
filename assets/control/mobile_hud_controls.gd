@@ -12,7 +12,7 @@ signal fire_pressed
 signal fire_released
 signal reload_pressed
 
-@export var textures_dir: String = "res://assets/ui/mobile_controls/textures"
+@export var textures_dir: String = "res://assets/control/textures"
 @export var player_node: NodePath
 @export var joystick_size: float = 172.0
 @export var fire_button_size: float = 116.0
