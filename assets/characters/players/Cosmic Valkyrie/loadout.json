@@ -1,0 +1,1387 @@
+{
+  "meta": {
+    "app": "Top-Down Cartoon Studio — Character Godot Bundle",
+    "id": "celestial",
+    "name": "والکری کیهانی",
+    "cellSize": 128,
+    "directionMode": "32-dir",
+    "imageFormat": "webp",
+    "spriteFramesRes": "res://assets/characters/celestial/sprite_frames.tres",
+    "weaponCount": 20,
+    "equipmentCount": 30,
+    "iconSize": 128
+  },
+  "character": {
+    "id": "celestial",
+    "name": "والکری کیهانی",
+    "weaponStyle": "star_rifle",
+    "headStyle": "valkyrie",
+    "backStyle": "wings",
+    "colors": {
+      "suit": "#486CE0",
+      "trim": "#F7C95B",
+      "skin": "#FCD6BC",
+      "weaponBody": "#36466E",
+      "weaponTrim": "#F7C95B",
+      "energy": "#56EAFF"
+    },
+    "sheets": [
+      {
+        "id": "idle",
+        "file": "sheets/celestial_idle_32dir_128px.webp",
+        "frameCount": 36,
+        "fps": 36,
+        "loop": true
+      },
+      {
+        "id": "walk",
+        "file": "sheets/celestial_walk_32dir_128px.webp",
+        "frameCount": 40,
+        "fps": 44,
+        "loop": true
+      },
+      {
+        "id": "shoot",
+        "file": "sheets/celestial_shoot_32dir_128px.webp",
+        "frameCount": 32,
+        "fps": 48,
+        "loop": true
+      },
+      {
+        "id": "reload",
+        "file": "sheets/celestial_reload_32dir_128px.webp",
+        "frameCount": 48,
+        "fps": 44,
+        "loop": true
+      },
+      {
+        "id": "hit",
+        "file": "sheets/celestial_hit_32dir_128px.webp",
+        "frameCount": 28,
+        "fps": 44,
+        "loop": true
+      },
+      {
+        "id": "death",
+        "file": "sheets/celestial_death_32dir_128px.webp",
+        "frameCount": 40,
+        "fps": 40,
+        "loop": false
+      }
+    ]
+  },
+  "weapons": [
+    {
+      "id": "celestial_01",
+      "name": "تفنگ ستاره‌ای والکری",
+      "shape": "star_rifle",
+      "mod": "wings",
+      "shotStyle": "star_nova",
+      "shotLabel": "شلیک ستاره‌ای",
+      "colors": {
+        "body": "#374978",
+        "trim": "#F7CC66",
+        "energy": "#59EAFF"
+      },
+      "icon": "weapons/celestial_01.webp",
+      "stats": {
+        "damage": 33,
+        "fireRate": 4.1,
+        "reloadTime": 0.74,
+        "magazineSize": 17,
+        "bulletSpeed": 630,
+        "critChance": 18,
+        "rangeSec": 1.35,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "crit",
+        "specialLabelFa": "کارباین کیهانی خوش‌دست و دقیق",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_02",
+      "name": "دوتفنگ پالس سرافیم",
+      "shape": "twin_blaster",
+      "mod": "halo",
+      "shotStyle": "twin_parallel",
+      "shotLabel": "دوتایی موازی",
+      "colors": {
+        "body": "#45589E",
+        "trim": "#FFE28A",
+        "energy": "#7BF2FF"
+      },
+      "icon": "weapons/celestial_02.webp",
+      "stats": {
+        "damage": 46,
+        "fireRate": 3.4,
+        "reloadTime": 0.88,
+        "magazineSize": 14,
+        "bulletSpeed": 620,
+        "critChance": 8,
+        "rangeSec": 1.25,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "shock",
+        "specialLabelFa": "دوتایی موازی با تخلیه پلاسما",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_03",
+      "name": "تفنگ ققنوس کیهانی",
+      "shape": "phoenix",
+      "mod": "wings",
+      "shotStyle": "flame_wave",
+      "shotLabel": "آتش‌پاش گرم",
+      "colors": {
+        "body": "#3D528C",
+        "trim": "#FFD46B",
+        "energy": "#6BFFF4"
+      },
+      "icon": "weapons/celestial_03.webp",
+      "stats": {
+        "damage": 42,
+        "fireRate": 3.5,
+        "reloadTime": 1.01,
+        "magazineSize": 15,
+        "bulletSpeed": 490,
+        "critChance": 19,
+        "rangeSec": 1.05,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "burn",
+        "specialLabelFa": "شعله ماندگار و آسیب سوختگی",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_04",
+      "name": "رولور شهاب‌سنگ",
+      "shape": "revolver",
+      "mod": "orb",
+      "shotStyle": "single_bolt",
+      "shotLabel": "تک‌تیر تیز",
+      "colors": {
+        "body": "#3E3675",
+        "trim": "#F5C45E",
+        "energy": "#FF8BE8"
+      },
+      "icon": "weapons/celestial_04.webp",
+      "stats": {
+        "damage": 45,
+        "fireRate": 2.4,
+        "reloadTime": 1.01,
+        "magazineSize": 4,
+        "bulletSpeed": 680,
+        "critChance": 31,
+        "rangeSec": 1.3,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "crit",
+        "specialLabelFa": "تک‌ضربه کالیبر بالا و مرگبار",
+        "powerRating": 76
+      }
+    },
+    {
+      "id": "celestial_05",
+      "name": "تفنگ منشوری کهکشان",
+      "shape": "prism",
+      "mod": "wings",
+      "shotStyle": "triple_fan",
+      "shotLabel": "رگبار سه‌لول",
+      "colors": {
+        "body": "#2D487A",
+        "trim": "#8CE8FF",
+        "energy": "#FFE875"
+      },
+      "icon": "weapons/celestial_05.webp",
+      "stats": {
+        "damage": 37,
+        "fireRate": 3.1,
+        "reloadTime": 0.69,
+        "magazineSize": 13,
+        "bulletSpeed": 610,
+        "critChance": 17,
+        "rangeSec": 1.19,
+        "pellets": 3,
+        "pierceCount": 0,
+        "special": "vampiric",
+        "specialLabelFa": "بازتاب نور و بازیابی سلامتی",
+        "powerRating": 85
+      }
+    },
+    {
+      "id": "celestial_06",
+      "name": "اسنایپر لیزری آفتاب",
+      "shape": "sniper",
+      "mod": "scope",
+      "shotStyle": "piercing_beam",
+      "shotLabel": "لیزر نافذ",
+      "colors": {
+        "body": "#2B3759",
+        "trim": "#EAC05C",
+        "energy": "#4DF3FF"
+      },
+      "icon": "weapons/celestial_06.webp",
+      "stats": {
+        "damage": 68,
+        "fireRate": 1.2,
+        "reloadTime": 1.65,
+        "magazineSize": 5,
+        "bulletSpeed": 1050,
+        "critChance": 39,
+        "rangeSec": 1.62,
+        "pellets": 1,
+        "pierceCount": 2,
+        "special": "piercing",
+        "specialLabelFa": "نفوذ زره · شانس کریتیکال بالا",
+        "powerRating": 64
+      }
+    },
+    {
+      "id": "celestial_07",
+      "name": "مسلسل شفق قطبی",
+      "shape": "smg",
+      "mod": "wings",
+      "shotStyle": "crescent_slash",
+      "shotLabel": "موج پلاسمایی",
+      "colors": {
+        "body": "#29546E",
+        "trim": "#B3FAFF",
+        "energy": "#64FFC2"
+      },
+      "icon": "weapons/celestial_07.webp",
+      "stats": {
+        "damage": 18,
+        "fireRate": 7.2,
+        "reloadTime": 0.69,
+        "magazineSize": 27,
+        "bulletSpeed": 620,
+        "critChance": 15,
+        "rangeSec": 1.15,
+        "pellets": 1,
+        "pierceCount": 1,
+        "special": "crit",
+        "specialLabelFa": "ریلود برق‌آسا و شلیک سریع",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_08",
+      "name": "گاتلینگ نورانی ثریا",
+      "shape": "gatling",
+      "mod": "halo",
+      "shotStyle": "triple_fan",
+      "shotLabel": "رگبار سه‌لول",
+      "colors": {
+        "body": "#3D4E7A",
+        "trim": "#F8D47A",
+        "energy": "#66E8FF"
+      },
+      "icon": "weapons/celestial_08.webp",
+      "stats": {
+        "damage": 17,
+        "fireRate": 6.1,
+        "reloadTime": 1.68,
+        "magazineSize": 37,
+        "bulletSpeed": 610,
+        "critChance": 5,
+        "rangeSec": 1.06,
+        "pellets": 3,
+        "pierceCount": 0,
+        "special": "knockback",
+        "specialLabelFa": "رگبار بی‌وقفه با خشاب عظیم",
+        "powerRating": 80
+      }
+    },
+    {
+      "id": "celestial_09",
+      "name": "شات‌گان سحابی سفید",
+      "shape": "shotgun",
+      "mod": "wings",
+      "shotStyle": "flame_wave",
+      "shotLabel": "آتش‌پاش گرم",
+      "colors": {
+        "body": "#4C3D7A",
+        "trim": "#F5C98E",
+        "energy": "#FF85C8"
+      },
+      "icon": "weapons/celestial_09.webp",
+      "stats": {
+        "damage": 59,
+        "fireRate": 1.6,
+        "reloadTime": 1.12,
+        "magazineSize": 4,
+        "bulletSpeed": 480,
+        "critChance": 11,
+        "rangeSec": 0.95,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "knockback",
+        "specialLabelFa": "پخش ساچمه سنگین و پس‌زننده",
+        "powerRating": 64
+      }
+    },
+    {
+      "id": "celestial_10",
+      "name": "ریل‌گان وگا",
+      "shape": "railgun",
+      "mod": "scope",
+      "shotStyle": "piercing_beam",
+      "shotLabel": "لیزر نافذ",
+      "colors": {
+        "body": "#2B4063",
+        "trim": "#75E5FF",
+        "energy": "#E0FCFF"
+      },
+      "icon": "weapons/celestial_10.webp",
+      "stats": {
+        "damage": 75,
+        "fireRate": 1.1,
+        "reloadTime": 1.52,
+        "magazineSize": 4,
+        "bulletSpeed": 1080,
+        "critChance": 23,
+        "rangeSec": 1.51,
+        "pellets": 1,
+        "pierceCount": 3,
+        "special": "piercing",
+        "specialLabelFa": "پرتو الکترومغناطیس نافذ (۳ هدف)",
+        "powerRating": 60
+      }
+    },
+    {
+      "id": "celestial_11",
+      "name": "تفنگ تسلای آسمان",
+      "shape": "tesla_gun",
+      "mod": "halo",
+      "shotStyle": "homing_spark",
+      "shotLabel": "تیر هدایت‌شونده",
+      "colors": {
+        "body": "#364A82",
+        "trim": "#FAD16E",
+        "energy": "#69FFF0"
+      },
+      "icon": "weapons/celestial_11.webp",
+      "stats": {
+        "damage": 30,
+        "fireRate": 4.9,
+        "reloadTime": 1.19,
+        "magazineSize": 20,
+        "bulletSpeed": 590,
+        "critChance": 17,
+        "rangeSec": 1.25,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "shock",
+        "specialLabelFa": "رعد زنجیره‌ای به دشمن مجاور",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_12",
+      "name": "پلاسما کارباین سحر",
+      "shape": "plasma",
+      "mod": "orb",
+      "shotStyle": "single_bolt",
+      "shotLabel": "تک‌تیر تیز",
+      "colors": {
+        "body": "#3E5B96",
+        "trim": "#FFC875",
+        "energy": "#FFA6E8"
+      },
+      "icon": "weapons/celestial_12.webp",
+      "stats": {
+        "damage": 33,
+        "fireRate": 4.4,
+        "reloadTime": 0.86,
+        "magazineSize": 17,
+        "bulletSpeed": 620,
+        "critChance": 16,
+        "rangeSec": 1.3,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "shock",
+        "specialLabelFa": "پلاسمای پایدار با بار الکتریکی",
+        "powerRating": 99
+      }
+    },
+    {
+      "id": "celestial_13",
+      "name": "تفنگ کریستال ماه",
+      "shape": "crystal",
+      "mod": "halo",
+      "shotStyle": "bubble_orb",
+      "shotLabel": "گوی جادویی",
+      "colors": {
+        "body": "#373D73",
+        "trim": "#DDE8FF",
+        "energy": "#9BF2FF"
+      },
+      "icon": "weapons/celestial_13.webp",
+      "stats": {
+        "damage": 42,
+        "fireRate": 3.1,
+        "reloadTime": 0.85,
+        "magazineSize": 13,
+        "bulletSpeed": 500,
+        "critChance": 20,
+        "rangeSec": 1.69,
+        "pellets": 1,
+        "pierceCount": 1,
+        "special": "piercing",
+        "specialLabelFa": "تراشه بلورین برنده و دقیق",
+        "powerRating": 94
+      }
+    },
+    {
+      "id": "celestial_14",
+      "name": "تفنگ یخی پرستاره",
+      "shape": "frost_cannon",
+      "mod": "wings",
+      "shotStyle": "shuriken_spin",
+      "shotLabel": "تیر چرخان",
+      "colors": {
+        "body": "#2E4D7A",
+        "trim": "#C9F2FF",
+        "energy": "#6EE8FF"
+      },
+      "icon": "weapons/celestial_14.webp",
+      "stats": {
+        "damage": 37,
+        "fireRate": 3.1,
+        "reloadTime": 1.18,
+        "magazineSize": 10,
+        "bulletSpeed": 540,
+        "critChance": 22,
+        "rangeSec": 1.3,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "frost",
+        "specialLabelFa": "انجماد و کاهش ۴۲٪ سرعت دشمن",
+        "powerRating": 82
+      }
+    },
+    {
+      "id": "celestial_15",
+      "name": "تفنگ اژدهای آسمانی",
+      "shape": "dragon",
+      "mod": "wings",
+      "shotStyle": "flame_wave",
+      "shotLabel": "آتش‌پاش گرم",
+      "colors": {
+        "body": "#30497A",
+        "trim": "#A3F0FF",
+        "energy": "#4CE8FF"
+      },
+      "icon": "weapons/celestial_15.webp",
+      "stats": {
+        "damage": 45,
+        "fireRate": 2.6,
+        "reloadTime": 1.06,
+        "magazineSize": 7,
+        "bulletSpeed": 470,
+        "critChance": 13,
+        "rangeSec": 1.05,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "burn",
+        "specialLabelFa": "نفس آتشین سنگین و سوزان",
+        "powerRating": 77
+      }
+    },
+    {
+      "id": "celestial_16",
+      "name": "توپ اکسیر ستاره",
+      "shape": "alchemist",
+      "mod": "orb",
+      "shotStyle": "bubble_orb",
+      "shotLabel": "گوی جادویی",
+      "colors": {
+        "body": "#463E7A",
+        "trim": "#FCE08B",
+        "energy": "#88FFD4"
+      },
+      "icon": "weapons/celestial_16.webp",
+      "stats": {
+        "damage": 46,
+        "fireRate": 2.4,
+        "reloadTime": 1.28,
+        "magazineSize": 12,
+        "bulletSpeed": 360,
+        "critChance": 20,
+        "rangeSec": 1.9,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "vampiric",
+        "specialLabelFa": "جذب جان و انفجار کیمیایی",
+        "powerRating": 80
+      }
+    },
+    {
+      "id": "celestial_17",
+      "name": "کارباین ماه نقره‌ای",
+      "shape": "star_rifle",
+      "mod": "scope",
+      "shotStyle": "crescent_slash",
+      "shotLabel": "موج پلاسمایی",
+      "colors": {
+        "body": "#3E4963",
+        "trim": "#E5ECF7",
+        "energy": "#B4B8FF"
+      },
+      "icon": "weapons/celestial_17.webp",
+      "stats": {
+        "damage": 35,
+        "fireRate": 3.8,
+        "reloadTime": 0.79,
+        "magazineSize": 14,
+        "bulletSpeed": 720,
+        "critChance": 21,
+        "rangeSec": 1.51,
+        "pellets": 1,
+        "pierceCount": 1,
+        "special": "crit",
+        "specialLabelFa": "کارباین کیهانی خوش‌دست و دقیق",
+        "powerRating": 97
+      }
+    },
+    {
+      "id": "celestial_18",
+      "name": "بلستر منشوری وستا",
+      "shape": "prism",
+      "mod": "halo",
+      "shotStyle": "star_nova",
+      "shotLabel": "شلیک ستاره‌ای",
+      "colors": {
+        "body": "#2A3A6E",
+        "trim": "#FFCD61",
+        "energy": "#59FFEA"
+      },
+      "icon": "weapons/celestial_18.webp",
+      "stats": {
+        "damage": 35,
+        "fireRate": 3.8,
+        "reloadTime": 0.85,
+        "magazineSize": 13,
+        "bulletSpeed": 610,
+        "critChance": 23,
+        "rangeSec": 1.35,
+        "pellets": 1,
+        "pierceCount": 0,
+        "special": "vampiric",
+        "specialLabelFa": "بازتاب نور و بازیابی سلامتی",
+        "powerRating": 97
+      }
+    },
+    {
+      "id": "celestial_19",
+      "name": "رولور طلایی نگهبان",
+      "shape": "revolver",
+      "mod": "wings",
+      "shotStyle": "twin_parallel",
+      "shotLabel": "دوتایی موازی",
+      "colors": {
+        "body": "#485A94",
+        "trim": "#FFF0A8",
+        "energy": "#63E2FF"
+      },
+      "icon": "weapons/celestial_19.webp",
+      "stats": {
+        "damage": 52,
+        "fireRate": 2.5,
+        "reloadTime": 0.89,
+        "magazineSize": 4,
+        "bulletSpeed": 680,
+        "critChance": 28,
+        "rangeSec": 1.3,
+        "pellets": 2,
+        "pierceCount": 0,
+        "special": "crit",
+        "specialLabelFa": "تک‌ضربه کالیبر بالا و مرگبار",
+        "powerRating": 87
+      }
+    },
+    {
+      "id": "celestial_20",
+      "name": "مسلسل امپراتوری",
+      "shape": "smg",
+      "mod": "halo",
+      "shotStyle": "triple_fan",
+      "shotLabel": "رگبار سه‌لول",
+      "colors": {
+        "body": "#382B6B",
+        "trim": "#FFD95A",
+        "energy": "#6EFFFF"
+      },
+      "icon": "weapons/celestial_20.webp",
+      "stats": {
+        "damage": 18,
+        "fireRate": 5.2,
+        "reloadTime": 0.7,
+        "magazineSize": 28,
+        "bulletSpeed": 620,
+        "critChance": 13,
+        "rangeSec": 1.01,
+        "pellets": 3,
+        "pierceCount": 0,
+        "special": "crit",
+        "specialLabelFa": "ریلود برق‌آسا و شلیک سریع",
+        "powerRating": 78
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "celestial_hat_1",
+      "slot": "hat",
+      "rarity": "common",
+      "name": "کلاهخود پایه والکری",
+      "styleLabel": "سربند سفید ساده",
+      "colors": {
+        "primary": "#F5F7FE",
+        "secondary": "#C8D3E6",
+        "accent": "#68BBE3"
+      },
+      "icon": "equipment/celestial_hat_1.webp",
+      "stats": {
+        "armor": 3,
+        "maxHpBonus": 5,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 2,
+        "special": "none",
+        "specialValue": 0,
+        "specialLabelFa": "استقامت استاندارد پایه",
+        "powerRating": 18
+      }
+    },
+    {
+      "id": "celestial_hat_2",
+      "slot": "hat",
+      "rarity": "uncommon",
+      "name": "تاج شفق سبز والکری",
+      "styleLabel": "باله زمردی تقویت‌شده",
+      "colors": {
+        "primary": "#E2F7EC",
+        "secondary": "#27A876",
+        "accent": "#4FF7B0"
+      },
+      "icon": "equipment/celestial_hat_2.webp",
+      "stats": {
+        "armor": 5,
+        "maxHpBonus": 8,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 2,
+        "critBonusPct": 7,
+        "special": "crit_boost",
+        "specialValue": 4,
+        "specialLabelFa": "تمرکز مرگبار (+4٪ کریت)",
+        "powerRating": 33
+      }
+    },
+    {
+      "id": "celestial_hat_3",
+      "slot": "hat",
+      "rarity": "rare",
+      "name": "خود یاقوتی آسترال",
+      "styleLabel": "فلز لاجوردی جلاخورده",
+      "colors": {
+        "primary": "#2D58B8",
+        "secondary": "#9CEBFF",
+        "accent": "#4CE8FF"
+      },
+      "icon": "equipment/celestial_hat_3.webp",
+      "stats": {
+        "armor": 6,
+        "maxHpBonus": 11,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 3,
+        "reloadSpeedPct": 2,
+        "critBonusPct": 5,
+        "special": "shield_regen",
+        "specialValue": 1.3,
+        "specialLabelFa": "بازیابی 1.3 جان در ثانیه",
+        "powerRating": 40
+      }
+    },
+    {
+      "id": "celestial_hat_4",
+      "slot": "hat",
+      "rarity": "epic",
+      "name": "تاج بنفش کهکشان",
+      "styleLabel": "هاله آمتیست درخشان",
+      "colors": {
+        "primary": "#5B399E",
+        "secondary": "#E0B4FF",
+        "accent": "#D67BFF"
+      },
+      "icon": "equipment/celestial_hat_4.webp",
+      "stats": {
+        "armor": 10,
+        "maxHpBonus": 15,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 5,
+        "reloadSpeedPct": 3,
+        "critBonusPct": 6,
+        "special": "blast_guard",
+        "specialValue": 17,
+        "specialLabelFa": "کاهش 17٪ آسیب انفجاری",
+        "powerRating": 58
+      }
+    },
+    {
+      "id": "celestial_hat_5",
+      "slot": "hat",
+      "rarity": "legendary",
+      "name": "تاج زرین آفتاب",
+      "styleLabel": "طلاکوب بالدار سرافیم",
+      "colors": {
+        "primary": "#FFF2C9",
+        "secondary": "#F5B841",
+        "accent": "#FFE066"
+      },
+      "icon": "equipment/celestial_hat_5.webp",
+      "stats": {
+        "armor": 12,
+        "maxHpBonus": 18,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 5,
+        "reloadSpeedPct": 4,
+        "critBonusPct": 18,
+        "special": "crit_boost",
+        "specialValue": 10,
+        "specialLabelFa": "تمرکز مرگبار (+10٪ کریت)",
+        "powerRating": 85
+      }
+    },
+    {
+      "id": "celestial_hat_6",
+      "slot": "hat",
+      "rarity": "mythic",
+      "name": "دیهیم اسطوره‌ای سرافیم",
+      "styleLabel": "کریستال سرخ‌کیهانی",
+      "colors": {
+        "primary": "#8F214C",
+        "secondary": "#FFD670",
+        "accent": "#5CEBFF"
+      },
+      "icon": "equipment/celestial_hat_6.webp",
+      "stats": {
+        "armor": 14,
+        "maxHpBonus": 24,
+        "moveSpeedPct": 2,
+        "attackPowerPct": 7,
+        "reloadSpeedPct": 5,
+        "critBonusPct": 10,
+        "special": "blast_guard",
+        "specialValue": 25,
+        "specialLabelFa": "کاهش 25٪ آسیب انفجاری",
+        "powerRating": 91
+      }
+    },
+    {
+      "id": "celestial_shirt_1",
+      "slot": "shirt",
+      "rarity": "common",
+      "name": "زره پایه والکری",
+      "styleLabel": "تن‌پوش کلاسیک آبی",
+      "colors": {
+        "primary": "#3E5FE0",
+        "secondary": "#D4DCEB",
+        "accent": "#56EAFF"
+      },
+      "icon": "equipment/celestial_shirt_1.webp",
+      "stats": {
+        "armor": 6,
+        "maxHpBonus": 7,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 0,
+        "critBonusPct": 0,
+        "special": "none",
+        "specialValue": 0,
+        "specialLabelFa": "استقامت استاندارد پایه",
+        "powerRating": 18
+      }
+    },
+    {
+      "id": "celestial_shirt_2",
+      "slot": "shirt",
+      "rarity": "uncommon",
+      "name": "پیراهن شفق زمردی",
+      "styleLabel": "یقه سبز یشمی",
+      "colors": {
+        "primary": "#258768",
+        "secondary": "#A3F7CE",
+        "accent": "#64FFC2"
+      },
+      "icon": "equipment/celestial_shirt_2.webp",
+      "stats": {
+        "armor": 7,
+        "maxHpBonus": 12,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 1,
+        "special": "blast_guard",
+        "specialValue": 9,
+        "specialLabelFa": "کاهش 9٪ آسیب انفجاری",
+        "powerRating": 27
+      }
+    },
+    {
+      "id": "celestial_shirt_3",
+      "slot": "shirt",
+      "rarity": "rare",
+      "name": "زره صفیر آسمان",
+      "styleLabel": "صفحه‌بندی آبی کیهانی",
+      "colors": {
+        "primary": "#2957AD",
+        "secondary": "#7EE8FF",
+        "accent": "#E0FCFF"
+      },
+      "icon": "equipment/celestial_shirt_3.webp",
+      "stats": {
+        "armor": 11,
+        "maxHpBonus": 17,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 1,
+        "special": "shield_regen",
+        "specialValue": 1.3,
+        "specialLabelFa": "بازیابی 1.3 جان در ثانیه",
+        "powerRating": 42
+      }
+    },
+    {
+      "id": "celestial_shirt_4",
+      "slot": "shirt",
+      "rarity": "epic",
+      "name": "ردای ارغوانی ثریا",
+      "styleLabel": "بندهای جادویی بنفش",
+      "colors": {
+        "primary": "#633BB5",
+        "secondary": "#E6B8FF",
+        "accent": "#FF85E0"
+      },
+      "icon": "equipment/celestial_shirt_4.webp",
+      "stats": {
+        "armor": 13,
+        "maxHpBonus": 22,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 3,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 1,
+        "special": "blast_guard",
+        "specialValue": 17,
+        "specialLabelFa": "کاهش 17٪ آسیب انفجاری",
+        "powerRating": 54
+      }
+    },
+    {
+      "id": "celestial_shirt_5",
+      "slot": "shirt",
+      "rarity": "legendary",
+      "name": "زره طلایی خورشید",
+      "styleLabel": "حمایل سلطنتی سرافیم",
+      "colors": {
+        "primary": "#C47B1A",
+        "secondary": "#FFE37A",
+        "accent": "#FFF6B8"
+      },
+      "icon": "equipment/celestial_shirt_5.webp",
+      "stats": {
+        "armor": 17,
+        "maxHpBonus": 30,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 4,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 1,
+        "special": "shield_regen",
+        "specialValue": 2.2,
+        "specialLabelFa": "بازیابی 2.2 جان در ثانیه",
+        "powerRating": 71
+      }
+    },
+    {
+      "id": "celestial_shirt_6",
+      "slot": "shirt",
+      "rarity": "mythic",
+      "name": "زره اسطوره‌ای ابرنواختر",
+      "styleLabel": "ستاره‌نشان یاقوت سرخ",
+      "colors": {
+        "primary": "#A31F52",
+        "secondary": "#FFD978",
+        "accent": "#5CEBFF"
+      },
+      "icon": "equipment/celestial_shirt_6.webp",
+      "stats": {
+        "armor": 23,
+        "maxHpBonus": 38,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 5,
+        "reloadSpeedPct": 2,
+        "critBonusPct": 2,
+        "special": "shield_regen",
+        "specialValue": 2.6,
+        "specialLabelFa": "بازیابی 2.6 جان در ثانیه",
+        "powerRating": 94
+      }
+    },
+    {
+      "id": "celestial_gloves_1",
+      "slot": "gloves",
+      "rarity": "common",
+      "name": "دستکش پایه والکری",
+      "styleLabel": "پنجه‌بند ساده",
+      "colors": {
+        "primary": "#D8E0EF",
+        "secondary": "#3E5FE0",
+        "accent": "#75C9FF"
+      },
+      "icon": "equipment/celestial_gloves_1.webp",
+      "stats": {
+        "armor": 2,
+        "maxHpBonus": 2,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 4,
+        "critBonusPct": 2,
+        "special": "none",
+        "specialValue": 0,
+        "specialLabelFa": "استقامت استاندارد پایه",
+        "powerRating": 18
+      }
+    },
+    {
+      "id": "celestial_gloves_2",
+      "slot": "gloves",
+      "rarity": "uncommon",
+      "name": "دستکش سبز شفق",
+      "styleLabel": "مچ‌بند یشمی مقاوم",
+      "colors": {
+        "primary": "#36A87A",
+        "secondary": "#1D5944",
+        "accent": "#8CFFD1"
+      },
+      "icon": "equipment/celestial_gloves_2.webp",
+      "stats": {
+        "armor": 3,
+        "maxHpBonus": 5,
+        "moveSpeedPct": 0,
+        "attackPowerPct": 5,
+        "reloadSpeedPct": 5,
+        "critBonusPct": 3,
+        "special": "vampiric_aura",
+        "specialValue": 4,
+        "specialLabelFa": "جذب 4 جان با هر شکست",
+        "powerRating": 30
+      }
+    },
+    {
+      "id": "celestial_gloves_3",
+      "slot": "gloves",
+      "rarity": "rare",
+      "name": "دستکش صفیر ستاره",
+      "styleLabel": "نگین‌آذین آبی درخشان",
+      "colors": {
+        "primary": "#3A7FF0",
+        "secondary": "#B3EEFF",
+        "accent": "#FFFFFF"
+      },
+      "icon": "equipment/celestial_gloves_3.webp",
+      "stats": {
+        "armor": 5,
+        "maxHpBonus": 5,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 5,
+        "reloadSpeedPct": 8,
+        "critBonusPct": 9,
+        "special": "crit_boost",
+        "specialValue": 6,
+        "specialLabelFa": "تمرکز مرگبار (+6٪ کریت)",
+        "powerRating": 49
+      }
+    },
+    {
+      "id": "celestial_gloves_4",
+      "slot": "gloves",
+      "rarity": "epic",
+      "name": "پنجه‌بند آمتیست",
+      "styleLabel": "پنجه جادویی ارغوانی",
+      "colors": {
+        "primary": "#9656E8",
+        "secondary": "#45267A",
+        "accent": "#F09EFF"
+      },
+      "icon": "equipment/celestial_gloves_4.webp",
+      "stats": {
+        "armor": 5,
+        "maxHpBonus": 7,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 8,
+        "reloadSpeedPct": 9,
+        "critBonusPct": 13,
+        "special": "crit_boost",
+        "specialValue": 8,
+        "specialLabelFa": "تمرکز مرگبار (+8٪ کریت)",
+        "powerRating": 66
+      }
+    },
+    {
+      "id": "celestial_gloves_5",
+      "slot": "gloves",
+      "rarity": "legendary",
+      "name": "دستکش طلایی سرافیم",
+      "styleLabel": "زرکوب درخشان",
+      "colors": {
+        "primary": "#F7C245",
+        "secondary": "#8A4E11",
+        "accent": "#FFF2A6"
+      },
+      "icon": "equipment/celestial_gloves_5.webp",
+      "stats": {
+        "armor": 8,
+        "maxHpBonus": 9,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 9,
+        "reloadSpeedPct": 14,
+        "critBonusPct": 16,
+        "special": "crit_boost",
+        "specialValue": 10,
+        "specialLabelFa": "تمرکز مرگبار (+10٪ کریت)",
+        "powerRating": 87
+      }
+    },
+    {
+      "id": "celestial_gloves_6",
+      "slot": "gloves",
+      "rarity": "mythic",
+      "name": "دستکش اسطوره‌ای ثریا",
+      "styleLabel": "تراش کیهانی سرخ‌فام",
+      "colors": {
+        "primary": "#E02868",
+        "secondary": "#FFE082",
+        "accent": "#64FFF4"
+      },
+      "icon": "equipment/celestial_gloves_6.webp",
+      "stats": {
+        "armor": 9,
+        "maxHpBonus": 12,
+        "moveSpeedPct": 1,
+        "attackPowerPct": 12,
+        "reloadSpeedPct": 17,
+        "critBonusPct": 8,
+        "special": "shield_regen",
+        "specialValue": 2.6,
+        "specialLabelFa": "بازیابی 2.6 جان در ثانیه",
+        "powerRating": 92
+      }
+    },
+    {
+      "id": "celestial_pants_1",
+      "slot": "pants",
+      "rarity": "common",
+      "name": "شلوار پایه والکری",
+      "styleLabel": "پارچه‌ای سرمه‌ای",
+      "colors": {
+        "primary": "#2E438F",
+        "secondary": "#B8C4DB",
+        "accent": "#56EAFF"
+      },
+      "icon": "equipment/celestial_pants_1.webp",
+      "stats": {
+        "armor": 4,
+        "maxHpBonus": 6,
+        "moveSpeedPct": 2,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 2,
+        "critBonusPct": 1,
+        "special": "none",
+        "specialValue": 0,
+        "specialLabelFa": "استقامت استاندارد پایه",
+        "powerRating": 18
+      }
+    },
+    {
+      "id": "celestial_pants_2",
+      "slot": "pants",
+      "rarity": "uncommon",
+      "name": "شلوار چالاک شفق",
+      "styleLabel": "نوار جانبی زمردی",
+      "colors": {
+        "primary": "#215E4D",
+        "secondary": "#70E6B0",
+        "accent": "#8CFFD1"
+      },
+      "icon": "equipment/celestial_pants_2.webp",
+      "stats": {
+        "armor": 6,
+        "maxHpBonus": 9,
+        "moveSpeedPct": 3,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 3,
+        "critBonusPct": 1,
+        "special": "shield_regen",
+        "specialValue": 0.9,
+        "specialLabelFa": "بازیابی 0.9 جان در ثانیه",
+        "powerRating": 29
+      }
+    },
+    {
+      "id": "celestial_pants_3",
+      "slot": "pants",
+      "rarity": "rare",
+      "name": "ران‌پوش صفیر آسمان",
+      "styleLabel": "ساق‌بند آبی فولادی",
+      "colors": {
+        "primary": "#214585",
+        "secondary": "#7CE4FF",
+        "accent": "#E0FCFF"
+      },
+      "icon": "equipment/celestial_pants_3.webp",
+      "stats": {
+        "armor": 8,
+        "maxHpBonus": 14,
+        "moveSpeedPct": 3,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 4,
+        "critBonusPct": 1,
+        "special": "shield_regen",
+        "specialValue": 1.3,
+        "specialLabelFa": "بازیابی 1.3 جان در ثانیه",
+        "powerRating": 42
+      }
+    },
+    {
+      "id": "celestial_pants_4",
+      "slot": "pants",
+      "rarity": "epic",
+      "name": "شلوار سحرآمیز ثریا",
+      "styleLabel": "حاشیه ارغوانی درخشان",
+      "colors": {
+        "primary": "#492B80",
+        "secondary": "#D99EFF",
+        "accent": "#FF85E0"
+      },
+      "icon": "equipment/celestial_pants_4.webp",
+      "stats": {
+        "armor": 11,
+        "maxHpBonus": 16,
+        "moveSpeedPct": 5,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 5,
+        "critBonusPct": 2,
+        "special": "swift_dodge",
+        "specialValue": 11,
+        "specialLabelFa": "شانس جاخالی 11٪",
+        "powerRating": 57
+      }
+    },
+    {
+      "id": "celestial_pants_5",
+      "slot": "pants",
+      "rarity": "legendary",
+      "name": "شلوار زرین خورشید",
+      "styleLabel": "تزئین طلای ۲۴ عیار",
+      "colors": {
+        "primary": "#6E4618",
+        "secondary": "#FFE075",
+        "accent": "#FFF4B8"
+      },
+      "icon": "equipment/celestial_pants_5.webp",
+      "stats": {
+        "armor": 13,
+        "maxHpBonus": 23,
+        "moveSpeedPct": 6,
+        "attackPowerPct": 3,
+        "reloadSpeedPct": 6,
+        "critBonusPct": 2,
+        "special": "blast_guard",
+        "specialValue": 21,
+        "specialLabelFa": "کاهش 21٪ آسیب انفجاری",
+        "powerRating": 73
+      }
+    },
+    {
+      "id": "celestial_pants_6",
+      "slot": "pants",
+      "rarity": "mythic",
+      "name": "شلوار اسطوره‌ای کیهان",
+      "styleLabel": "نشان یاقوت سرخ‌نور",
+      "colors": {
+        "primary": "#691538",
+        "secondary": "#FFD978",
+        "accent": "#64FFF4"
+      },
+      "icon": "equipment/celestial_pants_6.webp",
+      "stats": {
+        "armor": 16,
+        "maxHpBonus": 28,
+        "moveSpeedPct": 7,
+        "attackPowerPct": 4,
+        "reloadSpeedPct": 8,
+        "critBonusPct": 3,
+        "special": "blast_guard",
+        "specialValue": 25,
+        "specialLabelFa": "کاهش 25٪ آسیب انفجاری",
+        "powerRating": 91
+      }
+    },
+    {
+      "id": "celestial_shoes_1",
+      "slot": "shoes",
+      "rarity": "common",
+      "name": "کفش پایه والکری",
+      "styleLabel": "پوتین سبک سرمه‌ای",
+      "colors": {
+        "primary": "#2A3352",
+        "secondary": "#B8C4DB",
+        "accent": "#56EAFF"
+      },
+      "icon": "equipment/celestial_shoes_1.webp",
+      "stats": {
+        "armor": 2,
+        "maxHpBonus": 3,
+        "moveSpeedPct": 4,
+        "attackPowerPct": 0,
+        "reloadSpeedPct": 1,
+        "critBonusPct": 1,
+        "special": "none",
+        "specialValue": 0,
+        "specialLabelFa": "استقامت استاندارد پایه",
+        "powerRating": 18
+      }
+    },
+    {
+      "id": "celestial_shoes_2",
+      "slot": "shoes",
+      "rarity": "uncommon",
+      "name": "چکمه یشمی شفق",
+      "styleLabel": "تسمه سبز تقویتی",
+      "colors": {
+        "primary": "#215242",
+        "secondary": "#63E8A4",
+        "accent": "#8CFFD1"
+      },
+      "icon": "equipment/celestial_shoes_2.webp",
+      "stats": {
+        "armor": 3,
+        "maxHpBonus": 5,
+        "moveSpeedPct": 5,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 2,
+        "critBonusPct": 1,
+        "special": "vampiric_aura",
+        "specialValue": 4,
+        "specialLabelFa": "جذب 4 جان با هر شکست",
+        "powerRating": 23
+      }
+    },
+    {
+      "id": "celestial_shoes_3",
+      "slot": "shoes",
+      "rarity": "rare",
+      "name": "پوتین بالدار صفیر",
+      "styleLabel": "بالچه نقره‌ای آبی",
+      "colors": {
+        "primary": "#244A8A",
+        "secondary": "#8AE8FF",
+        "accent": "#FFFFFF"
+      },
+      "icon": "equipment/celestial_shoes_3.webp",
+      "stats": {
+        "armor": 4,
+        "maxHpBonus": 5,
+        "moveSpeedPct": 7,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 3,
+        "critBonusPct": 1,
+        "special": "swift_dodge",
+        "specialValue": 8,
+        "specialLabelFa": "شانس جاخالی 8٪",
+        "powerRating": 32
+      }
+    },
+    {
+      "id": "celestial_shoes_4",
+      "slot": "shoes",
+      "rarity": "epic",
+      "name": "پوتین بنفش کهکشان",
+      "styleLabel": "درخشش جادویی پاشنه",
+      "colors": {
+        "primary": "#432578",
+        "secondary": "#DFB2FF",
+        "accent": "#FF85E0"
+      },
+      "icon": "equipment/celestial_shoes_4.webp",
+      "stats": {
+        "armor": 6,
+        "maxHpBonus": 7,
+        "moveSpeedPct": 10,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 4,
+        "critBonusPct": 2,
+        "special": "swift_dodge",
+        "specialValue": 11,
+        "specialLabelFa": "شانس جاخالی 11٪",
+        "powerRating": 46
+      }
+    },
+    {
+      "id": "celestial_shoes_5",
+      "slot": "shoes",
+      "rarity": "legendary",
+      "name": "چکمه زرین سرافیم",
+      "styleLabel": "سگک طلایی درخشان",
+      "colors": {
+        "primary": "#784A14",
+        "secondary": "#FFE075",
+        "accent": "#FFF6B8"
+      },
+      "icon": "equipment/celestial_shoes_5.webp",
+      "stats": {
+        "armor": 7,
+        "maxHpBonus": 11,
+        "moveSpeedPct": 11,
+        "attackPowerPct": 1,
+        "reloadSpeedPct": 5,
+        "critBonusPct": 3,
+        "special": "vampiric_aura",
+        "specialValue": 11,
+        "specialLabelFa": "جذب 11 جان با هر شکست",
+        "powerRating": 58
+      }
+    },
+    {
+      "id": "celestial_shoes_6",
+      "slot": "shoes",
+      "rarity": "mythic",
+      "name": "پوتین اسطوره‌ای ستاره",
+      "styleLabel": "تراش کیهانی بالدار",
+      "colors": {
+        "primary": "#6E143A",
+        "secondary": "#FFE082",
+        "accent": "#64FFF4"
+      },
+      "icon": "equipment/celestial_shoes_6.webp",
+      "stats": {
+        "armor": 9,
+        "maxHpBonus": 15,
+        "moveSpeedPct": 15,
+        "attackPowerPct": 2,
+        "reloadSpeedPct": 6,
+        "critBonusPct": 4,
+        "special": "shield_regen",
+        "specialValue": 2.6,
+        "specialLabelFa": "بازیابی 2.6 جان در ثانیه",
+        "powerRating": 77
+      }
+    }
+  ]
+}
