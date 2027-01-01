@@ -5,13 +5,13 @@ class_name StageMapUI
 
 signal stage_selected(stage_number: int)
 
-@export var textures_dir: String = "res://assets/ui/stages/textures"
-@export var total_stages: int = 5
+@export var textures_dir: String = "res://assets/maps/ui/textures/"
+@export var total_stages: int = 15
 @export var unlocked_stage: int = 4
-@export var current_stage: int = 4
+@export var current_stage: int = 1
 @export var stage_stars: Dictionary = { 1: 3, 2: 2, 3: 3 }
 @export var boss_stages: Array[int] = [5, 10, 15]
-@export var layout_mode: String = "slider_3d" # slider_3d | winding_path | grid_cards | horizontal_carousel
+@export var stage_layout_mode: String = "slider_3d" # slider_3d | winding_path | grid_cards | horizontal_carousel
 
 var _tex_unlocked: Texture2D
 var _tex_current: Texture2D
@@ -50,7 +50,7 @@ func _build_stage_map() -> void:
 
 	var positions: Array[Vector2] = _compute_positions()
 	# ترسیم مسیر ارتباطی بین استیج‌ها
-	if layout_mode == "winding_path":
+	if stage_layout_mode == "winding_path":
 		for i in range(positions.size() - 1):
 			var active := (i + 1) < unlocked_stage
 			var dot_tex := _tex_dot_on if active else _tex_dot_off
@@ -132,13 +132,13 @@ func _build_stage_map() -> void:
 
 func _compute_positions() -> Array[Vector2]:
 	var pts: Array[Vector2] = []
-	if layout_mode == "grid_cards":
+	if stage_layout_mode == "grid_cards":
 		var cols := 5
 		for i in range(total_stages):
 			var col := i % cols
-			var row := i / cols
+			var row := floori(float(i) / cols)
 			pts.append(Vector2(110 + col * 140, 110 + row * 150))
-	elif layout_mode == "horizontal_carousel":
+	elif stage_layout_mode == "horizontal_carousel":
 		for i in range(total_stages):
 			pts.append(Vector2(100 + i * 135, 160))
 	else:
