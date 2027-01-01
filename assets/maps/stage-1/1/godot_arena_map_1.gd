@@ -3,8 +3,8 @@ extends Node2D
 # تایل‌های GPU-بهینه 1024×1024 با فرمت WEBP + برخورد کامل ساحل جزیره‌ها، نرده پل‌ها و دریاچه‌ها!
 # پوشه tiles، فایل JSON و شیدر water_animated.gdshader را در res://assets/maps/arena_map_1/ قرار دهید.
 
-@export var map_folder := "res://assets/maps/arena_map_1"
-@export var map_data_path := "res://assets/maps/arena_map_1/arena_map_1_tiled_1024_9000x6000_data.json"
+@export var map_folder := "res://assets/maps/stage-1/1/tiles"
+@export var map_data_path := "res://assets/maps/stage-1/1/arena_map_1_tiled_1024_9000x6000_data.json"
 @export var target_camera: Camera2D
 @export var stream_margin := 700.0
 @export var prefetch_margin := 1400.0
