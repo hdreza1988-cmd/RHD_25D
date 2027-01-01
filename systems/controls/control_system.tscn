@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dee7fl62xm8er"]
+
+[ext_resource type="Script" uid="uid://15hjivp54t4r" path="res://systems/controls/core/control_manager.gd" id="1_hk6lo"]
+[ext_resource type="Script" uid="uid://dk1o1yeyic52x" path="res://systems/controls/skins/default/default_control_skin.gd" id="2_msc5c"]
+
+[node name="ControlSystem" type="Node" unique_id=1395221892]
+script = ExtResource("1_hk6lo")
+
+[node name="DefaultControlSkin" type="Node" parent="." unique_id=2015352090]
+script = ExtResource("2_msc5c")
+
+[node name="HUDLayer" type="CanvasLayer" parent="DefaultControlSkin" unique_id=1111670312]
+layer = 20
+
+[node name="ControlsRoot" type="Control" parent="DefaultControlSkin/HUDLayer" unique_id=1782923989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
