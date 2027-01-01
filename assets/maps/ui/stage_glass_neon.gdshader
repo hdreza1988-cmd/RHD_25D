@@ -1,8 +1,8 @@
 shader_type canvas_item;
 // شیدر Glassmorphism نئونی متحرک برای نودهای استیج در Godot 4 (سازگار با Compatibility Renderer)
 
-uniform vec4 neon_primary : source_color = vec4(0.180, 0.902, 0.651, 1.0);
-uniform vec4 neon_secondary : source_color = vec4(0.976, 0.451, 0.086, 1.0);
+uniform vec4 neon_primary : source_color = vec4(1.000, 0.420, 0.208, 1.0);
+uniform vec4 neon_secondary : source_color = vec4(1.000, 0.122, 0.353, 1.0);
 uniform float sheen_speed : hint_range(0.1, 3.0) = 0.7;
 uniform float sheen_strength : hint_range(0.0, 0.6) = 0.25;
 uniform float rim_glow : hint_range(0.0, 1.0) = 0.35;
