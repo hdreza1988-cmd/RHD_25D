@@ -2,13 +2,13 @@
 ================================================
 
 ۱. پوشه‌های stage_art/، textures/ و anim_sheets/ را داخل پروژه Godot کپی کنید:
-   res://assets/ui/stages/stage_art/
-   res://assets/ui/stages/textures/
-   res://assets/ui/stages/anim_sheets/
+   res://assets/maps/ui/stages/stage_art/
+   res://assets/maps/ui/stages/textures/
+   res://assets/maps/ui/stages/anim_sheets/
 
 ۲. فایل stage_map_ui.gd و stages_data.json را کنار آن‌ها قرار دهید:
-   res://assets/ui/stages/stage_map_ui.gd
-   res://assets/ui/stages/stages_data.json
+   res://assets/maps/ui/stages/stage_map_ui.gd
+   res://assets/maps/ui/stages/stages_data.json
 
 ۳. در صحنه منوی مراحل (StageSelect)، یک نود Control (یا درون ScrollContainer) بسازید و
    اسکریپت stage_map_ui.gd را به آن Attach کنید. سپس به سیگنال stage_selected متصل شوید.

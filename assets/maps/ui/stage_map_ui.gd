@@ -5,7 +5,7 @@ class_name StageMapUI
 
 signal stage_selected(stage_number: int)
 
-@export var textures_dir: String = "res://assets/ui/stages/textures"
+@export var textures_dir: String = "res://assets/maps/ui/textures"
 @export var total_stages: int = 5
 @export var unlocked_stage: int = 4
 @export var current_stage: int = 4

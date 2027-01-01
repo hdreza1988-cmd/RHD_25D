@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://e2vkuixstvqw" path="res://scripts/stage_select.gd" id="1"]
 [ext_resource type="Theme" uid="uid://nv0p40jdecn4" path="res://themes/rhd_theme.tres" id="2"]
-[ext_resource type="Script" uid="uid://bgkjjrg0c7v43" path="res://assets/maps/ui/stage_map_ui.gd" id="3_eeirb"]
+[ext_resource type="Script" uid="uid://b42hgkbk3vpmd" path="res://assets/maps/ui/stage_map_ui.gd" id="3_eeirb"]
 
 [node name="StageSelect" type="Control" unique_id=1376953175]
 layout_mode = 3
@@ -56,3 +56,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_eeirb")
+textures_dir = null
+art_dir = null
+total_stages = null
+unlocked_stage = null
+current_stage = null
+stage_stars = null
+boss_stages = null
+card_width = null
+card_height = null
+card_spacing = null
+side_scale = null
+animation_duration = null
