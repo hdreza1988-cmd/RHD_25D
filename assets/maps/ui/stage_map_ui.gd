@@ -1,175 +1,378 @@
+
 extends Control
 class_name StageMapUI
-## اسکریپت آماده نمایش و انتخاب استیج‌ها در Godot 4
-## مدل انتخابی: cyber_glass_orb | چیدمان: slider_3d | اندازه تکسچر: 512px
 
 signal stage_selected(stage_number: int)
 
 @export var textures_dir: String = "res://assets/maps/ui/textures/"
+@export var art_dir: String = "res://assets/maps/ui/stage_art/"
 @export var total_stages: int = 15
-@export var unlocked_stage: int = 4
+@export var unlocked_stage: int = 1
 @export var current_stage: int = 1
-@export var stage_stars: Dictionary = { 1: 3, 2: 2, 3: 3 }
+@export var stage_stars: Dictionary = {}
 @export var boss_stages: Array[int] = [5, 10, 15]
-@export var stage_layout_mode: String = "slider_3d" # slider_3d | winding_path | grid_cards | horizontal_carousel
 
-var _tex_unlocked: Texture2D
-var _tex_current: Texture2D
-var _tex_current_ring: Texture2D
-var _tex_completed: Texture2D
-var _tex_locked: Texture2D
-var _tex_boss: Texture2D
-var _tex_star_on: Texture2D
-var _tex_star_off: Texture2D
-var _tex_dot_on: Texture2D
-var _tex_dot_off: Texture2D
+@export var card_width: float = 250.0
+@export var card_height: float = 320.0
+@export var card_spacing: float = 270.0
+@export var side_scale: float = 0.72
+@export var animation_duration: float = 0.28
 
-var _current_ring_node: TextureRect
-var _current_btn_node: Control
+const ART_FILES: Array[String] = [
+	"forest_island.webp",
+	"desert_oasis.webp",
+	"cyber_nexus.webp",
+	"sakura_shrine.webp",
+	"frost_palace.webp",
+	"volcano_citadel.webp"
+]
+
+var _cards: Array[Control] = []
+var _art_textures: Array[Texture2D] = []
+var _current_index: int = 0
+var _dragging: bool = false
+var _drag_start_x: float = 0.0
+var _drag_last_x: float = 0.0
+var _drag_distance: float = 0.0
+var _tween: Tween
 var _time: float = 0.0
+var _current_ring: TextureRect
+var _left_button: Button
+var _right_button: Button
+var _counter_label: Label
+
 
 func _ready() -> void:
-	_load_textures()
-	_build_stage_map()
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_current_index = clampi(current_stage - 1, 0, total_stages - 1)
 
-func _load_textures() -> void:
-	_tex_unlocked = load("%s/stage_unlocked.webp" % textures_dir)
-	_tex_current = load("%s/stage_current.webp" % textures_dir)
-	_tex_current_ring = load("%s/stage_current_ring_anim.webp" % textures_dir)
-	_tex_completed = load("%s/stage_completed.webp" % textures_dir)
-	_tex_locked = load("%s/stage_locked.webp" % textures_dir)
-	_tex_boss = load("%s/stage_boss.webp" % textures_dir)
-	_tex_star_on = load("%s/star_filled.webp" % textures_dir)
-	_tex_star_off = load("%s/star_empty.webp" % textures_dir)
-	_tex_dot_on = load("%s/path_dot_active.webp" % textures_dir)
-	_tex_dot_off = load("%s/path_dot_locked.webp" % textures_dir)
+	_load_art()
+	_build_carousel()
+	_create_navigation()
+	resized.connect(_update_card_positions)
 
-func _build_stage_map() -> void:
+	call_deferred("_update_card_positions")
+
+
+func _load_art() -> void:
+	for file_name in ART_FILES:
+		var path := art_dir.path_join(file_name)
+		var texture := load(path) as Texture2D
+		_art_textures.append(texture)
+
+
+func _build_carousel() -> void:
 	for child in get_children():
 		child.queue_free()
 
-	var positions: Array[Vector2] = _compute_positions()
-	# ترسیم مسیر ارتباطی بین استیج‌ها
-	if stage_layout_mode == "winding_path":
-		for i in range(positions.size() - 1):
-			var active := (i + 1) < unlocked_stage
-			var dot_tex := _tex_dot_on if active else _tex_dot_off
-			for step in range(1, 5):
-				var t := float(step) / 5.0
-				var pos := positions[i].lerp(positions[i + 1], t)
-				var dot := TextureRect.new()
-				dot.texture = dot_tex
-				dot.custom_minimum_size = Vector2(20, 20)
-				dot.size = Vector2(20, 20)
-				dot.position = pos - Vector2(10, 10)
-				dot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				add_child(dot)
+	_cards.clear()
+	_current_ring = null
 
-	# ساخت دکمه‌های استیج
 	for i in range(total_stages):
-		var stage_num := i + 1
-		var is_boss := stage_num in boss_stages
-		var is_locked := stage_num > unlocked_stage
-		var is_current := stage_num == current_stage
-		var is_done := stage_stars.has(stage_num) and int(stage_stars[stage_num]) > 0
+		var stage_number := i + 1
+		var card := _create_card(stage_number)
+		add_child(card)
+		_cards.append(card)
 
-		var container := Control.new()
-		container.size = Vector2(108, 108)
-		container.position = positions[i] - Vector2(54, 54)
-		container.pivot_offset = Vector2(54, 54)
-		add_child(container)
 
-		if is_current and _tex_current_ring != null:
-			_current_ring_node = TextureRect.new()
-			_current_ring_node.texture = _tex_current_ring
-			_current_ring_node.size = Vector2(124, 124)
-			_current_ring_node.position = Vector2(-8, -8)
-			_current_ring_node.pivot_offset = Vector2(62, 62)
-			_current_ring_node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			_current_ring_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			container.add_child(_current_ring_node)
-			_current_btn_node = container
+func _create_card(stage_number: int) -> Control:
+	var card := Control.new()
+	card.custom_minimum_size = Vector2(card_width, card_height)
+	card.size = Vector2(card_width, card_height)
+	card.pivot_offset = Vector2(card_width / 2.0, card_height / 2.0)
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 
-		var btn := TextureButton.new()
-		btn.size = Vector2(108, 108)
-		btn.ignore_texture_size = true
-		btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		if is_locked:
-			btn.texture_normal = _tex_locked
-		elif is_boss and _tex_boss != null:
-			btn.texture_normal = _tex_boss
-		elif is_current:
-			btn.texture_normal = _tex_current
-		elif is_done:
-			btn.texture_normal = _tex_completed
-		else:
-			btn.texture_normal = _tex_unlocked
+	var is_locked := stage_number > unlocked_stage
+	var is_current := stage_number == current_stage
+	var is_completed := stage_stars.has(stage_number) and int(stage_stars[stage_number]) > 0
+	var is_boss := stage_number in boss_stages
 
-		btn.pressed.connect(func(): _on_stage_pressed(stage_num, is_locked, container))
-		container.add_child(btn)
+	var panel := Panel.new()
+	panel.position = Vector2.ZERO
+	panel.size = Vector2(card_width, card_height)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-		if not is_locked:
-			var lbl := Label.new()
-			lbl.text = str(stage_num)
-			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			lbl.size = Vector2(108, 92)
-			lbl.add_theme_font_size_override("font_size", 28)
-			lbl.add_theme_color_override("font_color", Color.WHITE)
-			lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			container.add_child(lbl)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.035, 0.09, 0.12, 0.96)
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_width_top = 2
+	style.border_width_bottom = 2
+	style.border_color = Color(0.15, 0.85, 0.7, 0.9) if is_current else Color(0.25, 0.42, 0.48, 0.9)
+	style.corner_radius_top_left = 18
+	style.corner_radius_top_right = 18
+	style.corner_radius_bottom_left = 18
+	style.corner_radius_bottom_right = 18
+	style.shadow_color = Color(0, 0, 0, 0.45)
+	style.shadow_size = 12
+	panel.add_theme_stylebox_override("panel", style)
+	card.add_child(panel)
 
-			var star_count := int(stage_stars.get(stage_num, 0))
-			for s in range(3):
-				var star_rect := TextureRect.new()
-				star_rect.texture = _tex_star_on if s < star_count else _tex_star_off
-				star_rect.size = Vector2(22, 22)
-				star_rect.position = Vector2(20 + s * 23, 80 if s != 1 else 76)
-				star_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				star_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				container.add_child(star_rect)
+	var art := TextureRect.new()
+	art.position = Vector2(15, 15)
+	art.size = Vector2(card_width - 30, 190)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func _compute_positions() -> Array[Vector2]:
-	var pts: Array[Vector2] = []
-	if stage_layout_mode == "grid_cards":
-		var cols := 5
-		for i in range(total_stages):
-			var col := i % cols
-			var row := floori(float(i) / cols)
-			pts.append(Vector2(110 + col * 140, 110 + row * 150))
-	elif stage_layout_mode == "horizontal_carousel":
-		for i in range(total_stages):
-			pts.append(Vector2(100 + i * 135, 160))
+	var art_index := (stage_number - 1) % _art_textures.size()
+	if not _art_textures.is_empty():
+		art.texture = _art_textures[art_index]
+
+	card.add_child(art)
+
+	var number_label := Label.new()
+	number_label.position = Vector2(15, 215)
+	number_label.size = Vector2(card_width - 30, 38)
+	number_label.text = "STAGE %02d" % stage_number
+	number_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	number_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	number_label.add_theme_font_size_override("font_size", 25)
+	number_label.add_theme_color_override("font_color", Color.WHITE)
+	number_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(number_label)
+
+	var status_label := Label.new()
+	status_label.position = Vector2(15, 258)
+	status_label.size = Vector2(card_width - 30, 28)
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	if is_locked:
+		status_label.text = "LOCKED"
+		status_label.add_theme_color_override("font_color", Color(0.65, 0.7, 0.72))
+	elif is_completed:
+		status_label.text = "COMPLETED"
+		status_label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.25))
+	elif is_current:
+		status_label.text = "CURRENT STAGE"
+		status_label.add_theme_color_override("font_color", Color(0.2, 1.0, 0.72))
 	else:
-		for i in range(total_stages):
-			var x := 180.0 + sin(float(i) * 0.95) * 140.0
-			var y := 100.0 + float(i) * 118.0
-			pts.append(Vector2(x, y))
-	return pts
+		status_label.text = "UNLOCKED"
+		status_label.add_theme_color_override("font_color", Color(0.4, 0.9, 0.7))
+
+	card.add_child(status_label)
+
+	var stars_label := Label.new()
+	stars_label.position = Vector2(15, 285)
+	stars_label.size = Vector2(card_width - 30, 25)
+	stars_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stars_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stars_label.add_theme_font_size_override("font_size", 17)
+
+	var star_count := clampi(int(stage_stars.get(stage_number, 0)), 0, 3)
+	stars_label.text = "★".repeat(star_count) + "☆".repeat(3 - star_count)
+	stars_label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.25))
+	card.add_child(stars_label)
+
+	if is_boss:
+		var boss_label := Label.new()
+		boss_label.position = Vector2(15, 5)
+		boss_label.size = Vector2(card_width - 30, 25)
+		boss_label.text = "BOSS STAGE"
+		boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		boss_label.add_theme_font_size_override("font_size", 14)
+		boss_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.2))
+		boss_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(boss_label)
+
+	var click_area := Button.new()
+	click_area.position = Vector2.ZERO
+	click_area.size = Vector2(card_width, card_height)
+	click_area.flat = true
+	click_area.focus_mode = Control.FOCUS_NONE
+	click_area.mouse_filter = Control.MOUSE_FILTER_PASS
+	click_area.modulate = Color(1, 1, 1, 0.01)
+	click_area.pressed.connect(_on_card_pressed.bind(stage_number))
+	card.add_child(click_area)
+
+	return card
+
+
+func _create_navigation() -> void:
+	_left_button = Button.new()
+	_left_button.text = "‹"
+	_left_button.position = Vector2(25, 0)
+	_left_button.size = Vector2(65, 65)
+	_left_button.add_theme_font_size_override("font_size", 42)
+	_left_button.pressed.connect(previous_stage)
+	add_child(_left_button)
+
+	_right_button = Button.new()
+	_right_button.text = "›"
+	_right_button.size = Vector2(65, 65)
+	_right_button.add_theme_font_size_override("font_size", 42)
+	_right_button.pressed.connect(next_stage)
+	add_child(_right_button)
+
+	_counter_label = Label.new()
+	_counter_label.size = Vector2(180, 35)
+	_counter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_counter_label.add_theme_font_size_override("font_size", 20)
+	add_child(_counter_label)
+
+	_update_navigation()
+
+
+func _update_navigation() -> void:
+	if _left_button == null:
+		return
+
+	_left_button.disabled = _current_index <= 0
+	_right_button.disabled = _current_index >= total_stages - 1
+
+	_left_button.position = Vector2(25, size.y / 2.0 - 32)
+	_right_button.position = Vector2(size.x - 90, size.y / 2.0 - 32)
+
+	_counter_label.position = Vector2(size.x / 2.0 - 90, size.y - 65)
+	_counter_label.text = "%02d / %02d" % [_current_index + 1, total_stages]
+
+
+func _update_card_positions() -> void:
+	if _cards.is_empty():
+		return
+
+	var center_x := size.x / 2.0
+	var center_y := size.y / 2.0
+
+	for i in range(_cards.size()):
+		var offset := i - _current_index
+		var card := _cards[i]
+
+		var target_x := center_x + float(offset) * card_spacing - card_width / 2.0
+		var target_y := center_y - card_height / 2.0
+
+		var target_scale := 1.0 if offset == 0 else side_scale
+		var target_alpha := 1.0 if abs(offset) <= 1 else 0.0
+
+		card.visible = abs(offset) <= 2
+
+		if _tween != null and _tween.is_running():
+			_tween.kill()
+
+		card.position = Vector2(target_x, target_y)
+		card.scale = Vector2(target_scale, target_scale)
+		card.modulate.a = target_alpha
+		card.z_index = 100 - abs(offset)
+
+
+func _animate_to_current() -> void:
+	if _tween != null and _tween.is_running():
+		_tween.kill()
+
+	_tween = create_tween()
+	_tween.set_parallel(true)
+
+	var center_x := size.x / 2.0
+	var center_y := size.y / 2.0
+
+	for i in range(_cards.size()):
+		var offset := i - _current_index
+		var card := _cards[i]
+
+		card.visible = abs(offset) <= 2
+
+		var target_x := center_x + float(offset) * card_spacing - card_width / 2.0
+		var target_y := center_y - card_height / 2.0
+		var target_scale := 1.0 if offset == 0 else side_scale
+		var target_alpha := 1.0 if abs(offset) <= 1 else 0.0
+
+		card.z_index = 100 - abs(offset)
+
+		_tween.tween_property(card, "position", Vector2(target_x, target_y), animation_duration)
+		_tween.tween_property(card, "scale", Vector2(target_scale, target_scale), animation_duration)
+		_tween.tween_property(card, "modulate:a", target_alpha, animation_duration)
+
+	_update_navigation()
+
+
+func previous_stage() -> void:
+	if _current_index > 0:
+		_current_index -= 1
+		_animate_to_current()
+
+
+func next_stage() -> void:
+	if _current_index < total_stages - 1:
+		_current_index += 1
+		_animate_to_current()
+
+
+func _on_card_pressed(stage_number: int) -> void:
+	var target_index := stage_number - 1
+
+	if target_index != _current_index:
+		_current_index = target_index
+		_animate_to_current()
+		return
+
+	if stage_number > unlocked_stage:
+		return
+
+	stage_selected.emit(stage_number)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed and get_global_rect().has_point(event.global_position):
+				_dragging = true
+				_drag_start_x = event.global_position.x
+				_drag_last_x = event.global_position.x
+				_drag_distance = 0.0
+			elif not event.pressed and _dragging:
+				_finish_drag()
+
+	elif event is InputEventMouseMotion and _dragging:
+		_handle_drag(event.global_position.x)
+
+	elif event is InputEventScreenTouch:
+		if event.pressed and get_global_rect().has_point(event.position):
+			_dragging = true
+			_drag_start_x = event.position.x
+			_drag_last_x = event.position.x
+			_drag_distance = 0.0
+		elif not event.pressed and _dragging:
+			_finish_drag()
+
+	elif event is InputEventScreenDrag and _dragging:
+		_handle_drag(event.position.x)
+
+
+func _handle_drag(pointer_x: float) -> void:
+	var delta_x := pointer_x - _drag_last_x
+	_drag_last_x = pointer_x
+	_drag_distance += delta_x
+
+	if abs(_drag_distance) > 12.0:
+		if delta_x < 0.0:
+			next_stage()
+		elif delta_x > 0.0:
+			previous_stage()
+
+
+func _finish_drag() -> void:
+	_dragging = false
+	_drag_distance = 0.0
+
 
 func _process(delta: float) -> void:
 	_time += delta
-	if _current_ring_node != null:
-		_current_ring_node.rotation = _time * 1.15
-	if _current_btn_node != null:
-		var s := 1.0 + sin(_time * 2.6) * 0.04
-		_current_btn_node.scale = Vector2(s, s)
 
-func _on_stage_pressed(stage_num: int, is_locked: bool, node: Control) -> void:
-	var tw := create_tween()
-	if is_locked:
-		var ox := node.position.x
-		tw.tween_property(node, "position:x", ox - 6, 0.05)
-		tw.tween_property(node, "position:x", ox + 6, 0.05)
-		tw.tween_property(node, "position:x", ox, 0.05)
-		return
-	tw.tween_property(node, "scale", Vector2(0.92, 0.92), 0.06)
-	tw.tween_property(node, "scale", Vector2.ONE, 0.1)
-	stage_selected.emit(stage_num)
+	if _current_ring != null:
+		_current_ring.rotation = _time * 1.1
+
 
 func set_progress(new_unlocked: int, new_current: int, new_stars: Dictionary) -> void:
-	unlocked_stage = new_unlocked
-	current_stage = new_current
+	unlocked_stage = clampi(new_unlocked, 1, total_stages)
+	current_stage = clampi(new_current, 1, total_stages)
 	stage_stars = new_stars
-	_build_stage_map()
+	_current_index = current_stage - 1
+
+	for card in _cards:
+		card.queue_free()
+
+	_cards.clear()
+	_build_carousel()
+	_animate_to_current()
