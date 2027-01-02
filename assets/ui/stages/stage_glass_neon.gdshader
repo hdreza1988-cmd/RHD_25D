@@ -1,11 +1,11 @@
 shader_type canvas_item;
 // شیدر Glassmorphism نئونی متحرک برای اسلایدر ۳بعدی استیج‌ها و مراحل در Godot 4
 
-uniform vec4 neon_primary : source_color = vec4(0.000, 0.941, 1.000, 1.0);
-uniform vec4 neon_secondary : source_color = vec4(1.000, 0.165, 0.522, 1.0);
+uniform vec4 neon_primary : source_color = vec4(0.180, 0.902, 0.651, 1.0);
+uniform vec4 neon_secondary : source_color = vec4(0.976, 0.451, 0.086, 1.0);
 uniform float sheen_speed : hint_range(0.1, 3.0) = 0.7;
-uniform float sheen_strength : hint_range(0.0, 0.6) = 0.23;
-uniform float rim_glow : hint_range(0.0, 1.0) = 0.30;
+uniform float sheen_strength : hint_range(0.0, 0.6) = 0.45;
+uniform float rim_glow : hint_range(0.0, 1.0) = 0.55;
 uniform float scanline_strength : hint_range(0.0, 0.25) = 0.06;
 
 void fragment() {

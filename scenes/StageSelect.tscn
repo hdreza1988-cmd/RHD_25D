@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://dlxpt6jmrojf2"]
 
-[ext_resource type="Script" uid="uid://beicne0u8hkdn" path="res://scripts/stage_select.gd" id="1_eeirb"]
-[ext_resource type="Script" uid="uid://cibhmbvhehdqm" path="res://assets/ui/stages/stage_map_ui.gd" id="2_1tbhu"]
-[ext_resource type="Script" uid="uid://idtyqgg04f37" path="res://assets/ui/stages/stage_levels_ui.gd" id="3_svcss"]
+[ext_resource type="Script" uid="uid://p0xibbs0hllh" path="res://assets/ui/stages/stage_map_ui.gd" id="1_k456m"]
+[ext_resource type="Script" uid="uid://d0gqxf1q5knp4" path="res://assets/ui/stages/stage_levels_ui.gd" id="2_eeirb"]
 
 [node name="StageSelect" type="Control" unique_id=1128660080]
 layout_mode = 3
@@ -11,22 +10,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_eeirb")
 
-[node name="StageMapNode" type="Control" parent="." unique_id=1477020078]
+[node name="StageMapUI" type="Control" parent="." unique_id=1851226503]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_1tbhu")
+script = ExtResource("1_k456m")
 
-[node name="StageLevelsNode" type="Control" parent="." unique_id=1765529521]
+[node name="StageLevelsUI" type="Control" parent="." unique_id=1253027301]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_svcss")
+script = ExtResource("2_eeirb")
