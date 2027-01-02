@@ -1,11 +1,12 @@
 shader_type canvas_item;
-// شیدر Glassmorphism نئونی متحرک برای نودهای استیج در Godot 4 (سازگار با Compatibility Renderer)
+// شیدر Glassmorphism نئونی متحرک برای اسلایدر ۳بعدی استیج‌ها و مراحل در Godot 4
 
-uniform vec4 neon_primary : source_color = vec4(1.000, 0.420, 0.208, 1.0);
-uniform vec4 neon_secondary : source_color = vec4(1.000, 0.122, 0.353, 1.0);
+uniform vec4 neon_primary : source_color = vec4(0.000, 0.941, 1.000, 1.0);
+uniform vec4 neon_secondary : source_color = vec4(1.000, 0.165, 0.522, 1.0);
 uniform float sheen_speed : hint_range(0.1, 3.0) = 0.7;
-uniform float sheen_strength : hint_range(0.0, 0.6) = 0.25;
-uniform float rim_glow : hint_range(0.0, 1.0) = 0.35;
+uniform float sheen_strength : hint_range(0.0, 0.6) = 0.23;
+uniform float rim_glow : hint_range(0.0, 1.0) = 0.30;
+uniform float scanline_strength : hint_range(0.0, 0.25) = 0.06;
 
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);
@@ -24,6 +25,8 @@ void fragment() {
 		float diag = (p.x * 0.85 + p.y * 0.52) - sweep_pos;
 		float beam = exp(-diag * diag * 26.0) * sheen_strength;
 
-		COLOR = vec4(tex.rgb + neon * edge * rim_glow * 0.5 + vec3(beam), tex.a);
+		float scan = sin(UV.y * 160.0) * 0.5 + 0.5;
+		vec3 out_rgb = tex.rgb + neon * edge * rim_glow * 0.55 + vec3(beam) - vec3(scan * scanline_strength);
+		COLOR = vec4(out_rgb, tex.a);
 	}
 }

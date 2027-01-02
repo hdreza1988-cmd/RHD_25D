@@ -1,30 +1,15 @@
-راهنمای استفاده از پکیج نمایش استیج‌ها در Godot 4
-================================================
+اسکلت داینامیک اسلایدر ۳بعدی استیج‌ها و مراحل در Godot 4
+========================================================
 
-۱. پوشه‌های stage_art/، textures/ و anim_sheets/ را داخل پروژه Godot کپی کنید:
-   res://assets/ui/stages/stage_art/
-   res://assets/ui/stages/textures/
-   res://assets/ui/stages/anim_sheets/
+این پکیج دقیقاً بر اساس انتخاب‌های ظاهری شما ساخته شده و هیچ محدودیت ثابتی روی تعداد استیج یا تعداد مراحل ندارد:
+- چیدمان استیج‌ها: اسلایدر ۳بعدی (Coverflow)
+- چیدمان مراحل داخلی: اسلایدر ۳بعدی (Coverflow)
+- قالب قاب استیج: poster_card (slate_card)
+- شکل نشان مرحله: shield
+- اندازه کارت استیج / مرحله: 82px / 82px
+- فاصله اسلایدر: 90px | مقیاس کنار: 0.62 | زاویه ۳D: 0°
+- فرمت تکسچر: 512x512 (WEBP شفاف)
 
-۲. فایل stage_map_ui.gd و stages_data.json را کنار آن‌ها قرار دهید:
-   res://assets/ui/stages/stage_map_ui.gd
-   res://assets/ui/stages/stages_data.json
-
-۳. در صحنه منوی مراحل (StageSelect)، یک نود Control (یا درون ScrollContainer) بسازید و
-   اسکریپت stage_map_ui.gd را به آن Attach کنید. سپس به سیگنال stage_selected متصل شوید.
-
-۴. فایل‌های همراه پکیج:
-   - ۶ تصویر هنری جزایر شناور فانتزی (پوشه stage_art/) برش‌خورده و آماده برای قاب‌ها
-   - تصاویر شفاف تمام وضعیت‌های استیج (باز، فعال، تکمیل‌شده، قفل‌شده، باس)
-   - حلقه نئونی چرخان جداگانه stage_current_ring_anim.webp برای انیمیشن روان ۶۰ فریم
-   - شیت ۸ فریمی anim_sheets/stage_current_anim_8f.webp برای AnimatedSprite2D
-   - آیکون‌های ستاره پر/خالی، قفل و نقطه‌های مسیر
-   - شیدر stage_glass_neon.gdshader (سازگار با Compatibility Renderer)
-
-مشخصات خروجی فعلی:
-- اندازه تصویر: 512x512 (WEBP شفاف)
-- مدل نود: crystal_shield
-- چیدمان پیش‌فرض: slider_3d
-- مدل مسیر: neon_dots
-- تعداد استیج‌ها: 15
-- ضخامت حاشیه: 0.5 (ثابت)
+۱. پوشه خروجی را داخل res://assets/ui/stages/ کپی کنید.
+۲. از متد set_stages(stages_array) در StageMapUI و set_levels(title, levels_array) در StageLevelsUI برای تزریق هر تعداد استیج و مرحله استفاده کنید.
+۳. راهنمای کامل در فایل GODOT_STAGE_AND_LEVELS_GUIDE.md موجود است.

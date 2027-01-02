@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راهنمای کامل نصب و اتصال قالب استیج‌ها و مراحل در Godot 4</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #192340;
+      --border: #28365c;
+      --text: #eef2ff;
+      --muted: #a5b4d4;
+      --accent: #00e5ff;
+      --accent-2: #ff4d8d;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --code-bg: #090d18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #182246 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.85;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Bidirectional isolation for inline English paths & identifiers */
+    .ltr-inline, code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      background: rgba(0, 229, 255, 0.1);
+      color: #7eeeff;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 6px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(255, 77, 141, 0.12)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #09101d;
+      background: linear-gradient(90deg, var(--accent), #67f3d0);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .toc a:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .toc small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.16);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #d9f9ff;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-right: 22px;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      font-size: 14px;
+      border: 1px solid;
+    }
+
+    .callout-info {
+      background: rgba(0, 229, 255, 0.08);
+      border-color: rgba(0, 229, 255, 0.32);
+      color: #d8f8ff;
+    }
+
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fef3c7;
+    }
+
+    .callout-ok {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
+    }
+
+    .code-wrap {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      border: 1px solid #263252;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #10172a;
+      border-bottom: 1px solid #212c4a;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    .copy-btn {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(0, 229, 255, 0.14);
+      color: #7eeeff;
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 6px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(0, 229, 255, 0.25);
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      tab-size: 4;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 12px 0 4px;
+    }
+
+    .spec-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .spec-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+      .section, .hero, .toc a {
+        background: #ffffff;
+        border-color: #d1d5db;
+        color: #111827;
+        box-shadow: none;
+      }
+      pre, .code-wrap {
+        background: #f8fafc;
+        color: #0f172a;
+        border-color: #cbd5e1;
+      }
+      .copy-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="hero-badge">Godot 4 · اسکلت داینامیک اسلایدر ۳بعدی</span>
+      <h1>راهنمای کامل نصب، تغییر تعداد و اتصال قالب استیج‌ها به بازی</h1>
+      <p>
+        این راهنما بر اساس تنظیمات فعلی شما در استودیو تولید شده و به‌صورت مرحله‌به‌مرحله توضیح می‌دهد چطور قالب را داخل پروژه Godot 4 نصب کنید، چطور در آینده استیج یا مرحله کم و زیاد کنید، و چطور آن را به سیستم پیشرفت و صحنه بازی متصل نمایید.
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">قالب قاب استیج</div>
+          <div class="spec-val"><span class="ltr-inline">poster_card</span></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">شکل نشان مرحله</div>
+          <div class="spec-val"><span class="ltr-inline">shield</span></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">اندازه کارت استیج / مرحله</div>
+          <div class="spec-val"><span class="ltr-inline">82px / 82px</span></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">تنظیمات اسلایدر ۳D</div>
+          <div class="spec-val"><span class="ltr-inline">90px · 0.62x · 0.38s</span></div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">فرمت و رزولوشن خروجی</div>
+          <div class="spec-val"><span class="ltr-inline">512px (WEBP)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <a href="#install">
+        ۱. نصب قالب در پروژه Godot 4
+        <small>محل کپی فایل‌ها، ساخت صحنه و تنظیم Export</small>
+      </a>
+      <a href="#dynamic">
+        ۲. کم و زیاد کردن استیج یا مرحله
+        <small>افزودن مرحله/استیج جدید بدون تغییر کدهای UI</small>
+      </a>
+      <a href="#connect">
+        ۳. اتصال کامل قالب به بازی
+        <small>سیگنال‌ها، ProgressManager و ثبت برد بازیکن</small>
+      </a>
+    </nav>
+
+    <!-- SECTION 1: INSTALL -->
+    <section id="install" class="section">
+      <h2><span class="step-num">۱</span> راهنمای کامل نصب قالب توی پروژه گودوت ۴</h2>
+
+      <h3>گام ۱-۱: کپی کردن فایل‌های خروجی داخل پروژه</h3>
+      <p>
+        فایل ZIP دانلودشده از استودیو را باز کنید و تمام محتویات آن را دقیقاً در مسیر <span class="ltr-inline">res://assets/ui/stages/</span> داخل پوشه پروژه Godot خود قرار دهید تا ساختار زیر شکل بگیرد:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>Project Folder Structure (LTR)</span>
+          <button class="copy-btn" type="button" onclick="copyCodeBlock(this)">کپی مسیر</button>
+        </div>
+<pre>res://
+└── assets/
+    └── ui/
+        └── stages/
+            ├── textures/                  # تکسچرهای stage_*، level_*، ستاره‌ها و قفل
+            ├── stage_art/                 # تصاویر هنری استیج‌ها
+            ├── anim_sheets/               # اسپرایت‌شیت ۸ فریم انیمیشن
+            ├── stages_data.json           # دیتای نمونه استیج‌ها و مراحل
+            ├── stage_map_ui.gd            # اسکریپت اسلایدر ۳بعدی استیج‌ها (StageMapUI)
+            ├── stage_levels_ui.gd         # اسکریپت اسلایدر ۳بعدی مراحل (StageLevelsUI)
+            └── stage_glass_neon.gdshader  # شیدر درخشش و بازتاب شیشه‌ای</pre>
+      </div>
+
+      <h3>گام ۱-۲: ساخت صحنه منوی مراحل (<span class="ltr-inline">StageSelect.tscn</span>)</h3>
+      <p>
+        تمام کارت‌ها، دکمه‌های قبلی/بعدی، نقاط صفحه‌بندی، ستاره‌ها و عنوان‌ها <strong>به‌صورت خودکار توسط اسکریپت ساخته می‌شوند</strong>. شما فقط باید این ۳ نود ساده را در صحنه بسازید:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>Scene Tree: res://scenes/StageSelect.tscn</span>
+        </div>
+<pre>StageSelect (Control)           # Layout: Full Rect | اسکریپت اتصال بازی (stage_select.gd)
+├── StageMapNode (Control)      # Layout: Full Rect | Script: res://assets/ui/stages/stage_map_ui.gd
+└── StageLevelsNode (Control)   # Layout: Full Rect | Script: res://assets/ui/stages/stage_levels_ui.gd</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>نکته مهم:</strong> نود <span class="ltr-inline">StageMapNode</span> نیازی به <span class="ltr-inline">ScrollContainer</span> ندارد؛ چون اسلایدر ۳بعدی تمام صفحه را پر می‌کند و خودش لمس و درگ ماوس را مدیریت می‌کند.
+      </div>
+
+      <h3>گام ۱-۳: تنظیمات مهم <span class="ltr-inline">Inspector</span> و <span class="ltr-inline">Export</span></h3>
+      <ul>
+        <li>
+          اگر از فایل <span class="ltr-inline">stages_data.json</span> برای خواندن اطلاعات استفاده می‌کنید، در زمان ساخت خروجی موبایل یا ویندوز به مسیر <span class="ltr-inline">Project → Export → Resources</span> بروید و در فیلد <span class="ltr-inline">Filters to export non-resource files/folders</span> عبارت <code>*.json</code> را وارد کنید تا فایل JSON حذف نشود.
+        </li>
+        <li>
+          تمام تنظیمات ظاهری استودیو مثل <code>frame_style</code>، <code>card_size</code>، <code>level_card_size</code>، <code>slider_spacing</code>، <code>side_scale</code>، <code>visible_sides</code>، <code>anim_duration</code> و <code>text_color</code> به شکل <span class="ltr-inline">@export</span> در Inspector نودها قرار دارند و هر زمان بخواهید مستقیم در گودوت قابل تغییر هستند.
+        </li>
+        <li>
+          اگر قبلاً نسخه قدیمی‌تری داخل پروژه ریخته بودید، پس از جایگزینی فایل‌های جدید حتماً یک‌بار از منوی بالای گودوت گزینه <span class="ltr-inline">Project → Reload Current Project</span> را بزنید.
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2: ADDING OR REMOVING STAGES & LEVELS -->
+    <section id="dynamic" class="section">
+      <h2><span class="step-num">۲</span> اگر استیج یا مرحله‌ای کم یا زیاد شد چیکار کنیم؟</h2>
+
+      <div class="callout callout-ok">
+        <strong>قانون طلایی این اسکلت:</strong> در کدهای <span class="ltr-inline">stage_map_ui.gd</span> و <span class="ltr-inline">stage_levels_ui.gd</span> هیچ عدد ثابتی (مثل ۱۵ استیج یا ۱۵ مرحله) وجود ندارد! هر آرایه‌ای که به آن‌ها بدهید، اسلایدر خودکار به همان تعداد کارت می‌سازد و دکمه‌ها و نوار شماره پایین را تنظیم می‌کند.
+      </div>
+
+      <h3>روش اول (پیشنهادی برای بازی واقعی): تغییر آرایه دیتا در کد بازی</h3>
+      <p>
+        شما یک لیست مرکزی از استیج‌ها و مراحل بازی (مثلاً در <span class="ltr-inline">ProgressManager.gd</span> یا یک فایل Resource) دارید. هر زمان استیج یا مرحله جدید اضافه یا حذف کردید:
+      </p>
+      <ol>
+        <li><strong>اضافه یا کم کردن استیج:</strong> فقط یک آیتم به لیست استیج‌های خود اضافه (یا از آن حذف) کنید و دوباره تابع <code>stage_map.set_stages(stages_list)</code> را صدا بزنید. اگر استیج جدید تصویر پس‌زمینه جدیدی دارد، مسیر تکسچر آن را در کلید <code>"art_texture"</code> بگذارید.</li>
+        <li><strong>اضافه یا کم کردن مرحله داخل یک استیج:</strong> مثلاً استیج ۱ را از ۱۵ مرحله به ۲۰ مرحله برسانید یا استیج ۳ را ۸ مرحله‌ای کنید. کافیست آرایه مراحل همان استیج را با تعداد جدید بسازید و به <code>stage_levels.set_levels(title, levels_list)</code> بدهید.</li>
+        <li><strong>تغییر مراحل باس (Boss):</strong> برای هر مرحله یا استیج که باس است، کافیست در دیکشنری آن کلید <code>"is_boss": true</code> قرار دهید تا تاج و قاب مخصوص باس برای آن نمایش داده شود (هیچ محدودیتی روی شماره‌های ۵، ۱۰، ۱۵ نیست).</li>
+      </ol>
+
+      <h3>جدول فیلدهای ورودی متد <span class="ltr-inline">set_stages</span> و <span class="ltr-inline">set_levels</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>نام کلید (Dictionary Key)</th>
+            <th>نوع مقدار</th>
+            <th>توضیح و کاربرد</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>"id"</code></td>
+            <td><span class="ltr-inline">String / int</span></td>
+            <td>شناسه یکتای استیج یا مرحله (هنگام کلیک در سیگنال برگردانده می‌شود)</td>
+          </tr>
+          <tr>
+            <td><code>"number"</code></td>
+            <td><span class="ltr-inline">int</span></td>
+            <td>عددی که روی قاب استیج یا نشان مرحله چاپ می‌شود</td>
+          </tr>
+          <tr>
+            <td><code>"title"</code></td>
+            <td><span class="ltr-inline">String</span></td>
+            <td>عنوان نمایشی استیج یا مرحله زیر کارت</td>
+          </tr>
+          <tr>
+            <td><code>"state"</code></td>
+            <td><span class="ltr-inline">String</span></td>
+            <td>یکی از ۴ مقدار: <code>"locked"</code> (قفل)، <code>"unlocked"</code> (باز)، <code>"current"</code> (فعال با حلقه چرخان)، <code>"completed"</code> (تکمیل‌شده)</td>
+          </tr>
+          <tr>
+            <td><code>"stars"</code></td>
+            <td><span class="ltr-inline">int (0..3)</span></td>
+            <td>تعداد ستاره‌های طلایی ثبت‌شده زیر کارت</td>
+          </tr>
+          <tr>
+            <td><code>"is_boss"</code></td>
+            <td><span class="ltr-inline">bool</span></td>
+            <td>در صورت <code>true</code> بودن، قاب باس و تاج ویژه نمایش داده می‌شود</td>
+          </tr>
+          <tr>
+            <td><code>"art_texture"</code></td>
+            <td><span class="ltr-inline">String</span></td>
+            <td>(فقط برای استیج‌ها) مسیر تصویر هنری مثل <code>"res://assets/ui/stages/stage_art/forest_island.webp"</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>روش دوم: ویرایش فایل <span class="ltr-inline">stages_data.json</span></h3>
+      <p>
+        اگر فعلاً نمی‌خواهید لیست مراحل را در GDScript بنویسید و با همان فایل JSON خروجی کار می‌کنید، کافیست آرایه <code>"stages"</code> یا <code>"levels"</code> را داخل <span class="ltr-inline">res://assets/ui/stages/stages_data.json</span> کم و زیاد کنید. فقط مطمئن شوید روی نود <span class="ltr-inline">StageMapNode</span> گزینه <code>auto_load_json_on_ready = true</code> باشد.
+      </p>
+    </section>
+
+    <!-- SECTION 3: CONNECTING TO THE GAME -->
+    <section id="connect" class="section">
+      <h2><span class="step-num">۳</span> نحوه اتصال قالب به بازی داخل Godot 4</h2>
+
+      <h3>گام ۳-۱: ساخت اسکریپت مدیریت کل بازی (<span class="ltr-inline">ProgressManager.gd</span>)</h3>
+      <p>
+        این اسکریپت را بسازید و از مسیر <span class="ltr-inline">Project → Project Settings → Globals (Autoload)</span> با نام دقیق <code>ProgressManager</code> اضافه کنید. هر زمان استیج یا مرحله جدید خواستید، فقط آرایه <code>game_catalog</code> را ویرایش کنید:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>res://autoload/ProgressManager.gd</span>
+          <button class="copy-btn" type="button" onclick="copyCodeBlock(this)">کپی کد</button>
+        </div>
+<pre>extends Node
+## ثبت در Autoload با نام: ProgressManager
+
+const SAVE_PATH := "user://game_progress.json"
+
+var unlocked_stage_index: int = 0
+var current_stage_index: int = 0
+
+# اطلاعات مرحله‌ای که بازیکن الان در حال بازی کردن آن است
+var active_stage_id: String = ""
+var active_level_number: int = 1
+var active_level_is_boss: bool = false
+
+# ذخیره وضعیت مراحل با کلید "stage_id:level_number"
+var level_progress: Dictionary = {}
+
+# لیست استیج‌های بازی — هر وقت استیج یا مرحله کم/زیاد شد فقط همینجا را تغییر دهید
+var game_catalog: Array = [
+	{
+		"id": "forest",
+		"number": 1,
+		"title": "جنگل زمردی",
+		"art": "res://assets/ui/stages/stage_art/forest_island.webp",
+		"levels_count": 15,
+		"boss_levels": [5, 10, 15],
+	},
+	{
+		"id": "desert",
+		"number": 2,
+		"title": "واحه طلایی",
+		"art": "res://assets/ui/stages/stage_art/desert_oasis.webp",
+		"levels_count": 15,
+		"boss_levels": [5, 10, 15],
+	},
+]
+
+func _ready() -> void:
+	load_progress()
+
+func _lvl_key(stage_id: String, level_num: int) -> String:
+	return "%s:%d" % [stage_id, level_num]
+
+func build_stages_for_ui() -> Array:
+	var list: Array = []
+	for i in range(game_catalog.size()):
+		var st: Dictionary = game_catalog[i]
+		var state := "locked"
+		if i == current_stage_index and i &lt;= unlocked_stage_index:
+			state = "current"
+		elif i &lt; unlocked_stage_index:
+			state = "completed"
+		elif i == unlocked_stage_index:
+			state = "unlocked"
+
+		list.append({
+			"id": st["id"],
+			"number": st["number"],
+			"title": st["title"],
+			"state": state,
+			"stars": 3 if state == "completed" else 0,
+			"is_boss": false,
+			"art_texture": st.get("art", ""),
+		})
+	return list
+
+func build_levels_for_ui(stage_id: String) -> Array:
+	var stage_def := _find_stage(stage_id)
+	if stage_def.is_empty():
+		return []
+
+	var count := int(stage_def.get("levels_count", 15))
+	var bosses: Array = stage_def.get("boss_levels", [])
+	var highest_unlocked := _get_highest_unlocked_level(stage_id, count)
+	var list: Array = []
+
+	for lvl_num in range(1, count + 1):
+		var key := _lvl_key(stage_id, lvl_num)
+		var entry: Dictionary = level_progress.get(key, {})
+		var stars := int(entry.get("stars", 0))
+		var is_unlocked := (lvl_num &lt;= highest_unlocked) or bool(entry.get("unlocked", false))
+
+		var state := "locked"
+		if is_unlocked:
+			if stars > 0:
+				state = "completed"
+			elif lvl_num == highest_unlocked:
+				state = "current"
+			else:
+				state = "unlocked"
+
+		list.append({
+			"id": lvl_num,
+			"number": lvl_num,
+			"title": "مرحله %d" % lvl_num,
+			"state": state,
+			"stars": stars,
+			"is_boss": lvl_num in bosses,
+		})
+	return list
+
+func complete_active_level(earned_stars: int) -> void:
+	if active_stage_id == "":
+		return
+	var stage_def := _find_stage(active_stage_id)
+	var total_levels := int(stage_def.get("levels_count", 15))
+	var key := _lvl_key(active_stage_id, active_level_number)
+	var prev_stars := int(level_progress.get(key, {}).get("stars", 0))
+
+	level_progress[key] = {
+		"unlocked": true,
+		"stars": maxi(prev_stars, clampi(earned_stars, 1, 3)),
+	}
+
+	if active_level_number &lt; total_levels:
+		var next_key := _lvl_key(active_stage_id, active_level_number + 1)
+		var next_entry: Dictionary = level_progress.get(next_key, {"unlocked": true, "stars": 0})
+		next_entry["unlocked"] = true
+		level_progress[next_key] = next_entry
+	else:
+		# پایان آخرین مرحله این استیج -> باز کردن استیج بعدی در صورت وجود
+		var idx := _find_stage_index(active_stage_id)
+		if idx >= 0 and idx + 1 &lt; game_catalog.size():
+			unlocked_stage_index = maxi(unlocked_stage_index, idx + 1)
+			current_stage_index = unlocked_stage_index
+			var next_stage_id := str(game_catalog[unlocked_stage_index]["id"])
+			level_progress[_lvl_key(next_stage_id, 1)] = {"unlocked": true, "stars": 0}
+
+	save_progress()
+
+func _get_highest_unlocked_level(stage_id: String, total_levels: int) -> int:
+	var stage_idx := _find_stage_index(stage_id)
+	if stage_idx > unlocked_stage_index:
+		return 0
+	var highest := 1
+	for l in range(1, total_levels + 1):
+		var entry: Dictionary = level_progress.get(_lvl_key(stage_id, l), {})
+		if bool(entry.get("unlocked", false)):
+			highest = maxi(highest, l)
+	return highest
+
+func _find_stage_index(stage_id: String) -> int:
+	for i in range(game_catalog.size()):
+		if str(game_catalog[i]["id"]) == stage_id:
+			return i
+	return -1
+
+func _find_stage(stage_id: String) -> Dictionary:
+	var idx := _find_stage_index(stage_id)
+	return game_catalog[idx] if idx >= 0 else {}
+
+func save_progress() -> void:
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({
+			"unlocked_stage_index": unlocked_stage_index,
+			"current_stage_index": current_stage_index,
+			"level_progress": level_progress,
+		}, "	"))
+
+func load_progress() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		if not game_catalog.is_empty():
+			var first_id := str(game_catalog[0]["id"])
+			level_progress[_lvl_key(first_id, 1)] = {"unlocked": true, "stars": 0}
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if parsed is Dictionary:
+		unlocked_stage_index = int(parsed.get("unlocked_stage_index", 0))
+		current_stage_index = int(parsed.get("current_stage_index", 0))
+		level_progress = parsed.get("level_progress", {})</pre>
+      </div>
+
+      <h3>گام ۳-۲: اتصال صحنه <span class="ltr-inline">StageSelect.tscn</span> به گیم‌پلی (<span class="ltr-inline">stage_select.gd</span>)</h3>
+      <p>
+        این اسکریپت را به نود ریشه <span class="ltr-inline">StageSelect</span> وصل کنید تا کلیک روی هر استیج لیست مراحل داخلی آن را باز کند و کلیک روی هر مرحله وارد صحنه بازی شود:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>res://scenes/stage_select.gd</span>
+          <button class="copy-btn" type="button" onclick="copyCodeBlock(this)">کپی کد</button>
+        </div>
+<pre>extends Control
+
+@onready var stage_map := $StageMapNode
+@onready var stage_levels := $StageLevelsNode
+
+var _selected_stage_id: String = ""
+
+func _ready() -> void:
+	# جلوگیری از بارگذاری دیتای نمونه JSON چون از ProgressManager دیتا می‌گیریم
+	stage_map.auto_load_json_on_ready = false
+
+	# پر کردن اسلایدر ۳بعدی استیج‌ها
+	var stages_list := ProgressManager.build_stages_for_ui()
+	stage_map.set_stages(stages_list, ProgressManager.current_stage_index)
+
+	# اتصال سیگنال انتخاب استیج و انتخاب مرحله
+	stage_map.stage_selected.connect(_on_stage_selected)
+	stage_levels.level_selected.connect(_on_level_selected)
+
+func _on_stage_selected(stage_id: Variant, stage_data: Dictionary) -> void:
+	_selected_stage_id = str(stage_id)
+	var stage_title := str(stage_data.get("title", "استیج"))
+	var levels_list := ProgressManager.build_levels_for_ui(_selected_stage_id)
+	stage_levels.set_levels(stage_title, levels_list)
+
+func _on_level_selected(level_id: Variant, level_data: Dictionary) -> void:
+	ProgressManager.active_stage_id = _selected_stage_id
+	ProgressManager.active_level_number = int(level_id)
+	ProgressManager.active_level_is_boss = bool(level_data.get("is_boss", false))
+
+	# انتقال به صحنه اصلی بازی خودتان (مسیر را مطابق پروژه خودتان تغییر دهید)
+	get_tree().change_scene_to_file("res://scenes/GameArena.tscn")</pre>
+      </div>
+
+      <h3>گام ۳-۳: استفاده داخل صحنه گیم‌پلی (<span class="ltr-inline">GameArena.gd</span>)</h3>
+      <p>
+        داخل صحنه بازی خودتان خیلی راحت می‌توانید تشخیص دهید بازیکن وارد کدام استیج/مرحله شده و وقتی برنده شد پیشرفتش را ثبت کنید:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>res://scenes/GameArena.gd</span>
+          <button class="copy-btn" type="button" onclick="copyCodeBlock(this)">کپی کد</button>
+        </div>
+<pre>extends Node2D
+
+func _ready() -> void:
+	var stage_id := ProgressManager.active_stage_id
+	var level_num := ProgressManager.active_level_number
+	var is_boss := ProgressManager.active_level_is_boss
+
+	# اینجا نقشه و موج دشمنان را بر اساس stage_id و level_num لود کنید
+	if is_boss:
+		spawn_boss_wave(stage_id, level_num)
+	else:
+		spawn_normal_wave(stage_id, level_num)
+
+func _on_player_won(stars_earned: int) -> void:
+	# ثبت ستاره‌ها، باز کردن مرحله یا استیج بعدی و بازگشت به منو
+	ProgressManager.complete_active_level(stars_earned)
+	get_tree().change_scene_to_file("res://scenes/StageSelect.tscn")</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>خلاصه عیب‌یابی سریع:</strong> اگر در صحنه استیج‌ها کارتی ندیدید، چک کنید مسیر <code>textures_dir</code> در Inspector با پوشه واقعی تکسچرها (<code>res://assets/ui/stages/textures</code>) یکی باشد و نوع خروجی تکسچرها (<code>.webp</code>) با فایل‌های داخل پوشه مطابقت داشته باشد.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copyCodeBlock(btn) {
+      var wrap = btn.closest('.code-wrap');
+      if (!wrap) return;
+      var pre = wrap.querySelector('pre');
+      if (!pre) return;
+      var text = pre.innerText || pre.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'کپی شد ✓';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

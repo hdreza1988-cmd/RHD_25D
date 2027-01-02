@@ -1,2627 +1,1927 @@
 {
   "engine": "Godot 4",
-  "type": "stage_select_ui_illustrated",
-  "frameStyle": "royal_shield",
-  "nodeStyle": "crystal_shield",
+  "type": "dynamic_3d_slider_skeleton",
+  "frameStyle": "poster_card",
+  "nodeStyle": "slate_card",
   "layoutMode": "slider_3d",
-  "pathStyle": "neon_dots",
+  "levelsLayoutMode": "slider_3d",
+  "bossRule": "every_5",
   "exportedStages": [
-	1,
-	2,
-	3,
-	4,
-	5,
-	6,
-	7,
-	8,
-	9,
-	10,
-	11,
-	12,
-	13,
-	14,
-	15
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
   ],
   "resolution": 512,
   "format": "webp",
-  "outlineScale": 0.5,
   "theme": {
-	"currentAccent": "#FF6B35",
-	"unlockedAccent": "#F59E0B",
-	"completedAccent": "#FACC15",
-	"bossAccent": "#FF1F5A",
-	"lockedAccent": "#57534E",
-	"baseColor": "#231215",
-	"starColor": "#FFE066",
-	"textColor": "#F8FAFC",
-	"showStars": true,
-	"showNumber": true,
-	"showBossBadge": true,
-	"showPath": true,
-	"outlineScale": 0.5
+    "currentAccent": "#00F0FF",
+    "unlockedAccent": "#38BDF8",
+    "completedAccent": "#10B981",
+    "bossAccent": "#FF2A85",
+    "lockedAccent": "#64748B",
+    "baseColor": "#131A2E",
+    "starColor": "#FFE600",
+    "textColor": "#F8FAFC",
+    "showStars": true,
+    "showNumber": true,
+    "showBossBadge": true,
+    "showCompletedBadge": true,
+    "showTitle": true,
+    "showScanlines": true,
+    "showReticle": true,
+    "showPath": true,
+    "cardSize": 82,
+    "borderWidth": 1,
+    "cornerRadius": 10,
+    "glowIntensity": 55,
+    "glassOpacity": 50,
+    "artZoom": 1.2,
+    "numberSize": 13,
+    "numberPosition": "bottom",
+    "starSize": 12,
+    "levelShape": "shield",
+    "levelCardSize": 82,
+    "sliderSpacing": 90,
+    "sliderTiltDeg": 0,
+    "sliderSideScale": 0.62,
+    "sliderVisibleSides": 3,
+    "sliderAnimMs": 375,
+    "outlineScale": 0.5
   },
   "stages": [
-	{
-	  "stage": 1,
-	  "id": "stage_1",
-	  "titleFa": "استیج ۱: جنگل‌های سرسبز",
-	  "shortTitleFa": "استیج ۱ · جنگلی",
-	  "biome": "enchanted_forest",
-	  "color": "#2ECC71",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
-	  "pathPoint": {
-		"x": 180,
-		"y": 100
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_1",
-		  "level": 1,
-		  "globalIndex": 1,
-		  "nameFa": "چهارراه بیشه زمرد",
-		  "biome": "enchanted_forest",
-		  "layout": "four_quad_cross",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_2",
-		  "level": 2,
-		  "globalIndex": 2,
-		  "nameFa": "دو قاره جنگل کهن",
-		  "biome": "enchanted_forest",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_3",
-		  "level": 3,
-		  "globalIndex": 3,
-		  "nameFa": "جزایر پلکانی بلوط",
-		  "biome": "enchanted_forest",
-		  "layout": "three_step_chain",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_4",
-		  "level": 4,
-		  "globalIndex": 4,
-		  "nameFa": "دژ سبز مرکزی",
-		  "biome": "enchanted_forest",
-		  "layout": "central_citadel_ring",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_5",
-		  "level": 5,
-		  "globalIndex": 5,
-		  "nameFa": "مجمع‌الجزایر تالاب سبز",
-		  "biome": "enchanted_forest",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_6",
-		  "level": 6,
-		  "globalIndex": 6,
-		  "nameFa": "تنگه چنار و نهر",
-		  "biome": "enchanted_forest",
-		  "layout": "hourglass_strait",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_7",
-		  "level": 7,
-		  "globalIndex": 7,
-		  "nameFa": "هلالی سرخس و خزه",
-		  "biome": "enchanted_forest",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_8",
-		  "level": 8,
-		  "globalIndex": 8,
-		  "nameFa": "چهار اقلیم جنگل‌بانان",
-		  "biome": "enchanted_forest",
-		  "layout": "diamond_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_9",
-		  "level": 9,
-		  "globalIndex": 9,
-		  "nameFa": "محوطه‌های پنهان انبوه",
-		  "biome": "enchanted_forest",
-		  "layout": "forest_clearings_4",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_10",
-		  "level": 10,
-		  "globalIndex": 10,
-		  "nameFa": "گذرگاه شش جزیره",
-		  "biome": "enchanted_forest",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_11",
-		  "level": 11,
-		  "globalIndex": 11,
-		  "nameFa": "سه‌شاخه بیشه شبنم",
-		  "biome": "enchanted_forest",
-		  "layout": "split_trident",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_12",
-		  "level": 12,
-		  "globalIndex": 12,
-		  "nameFa": "دو سنگر ریشه طلایی",
-		  "biome": "enchanted_forest",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_13",
-		  "level": 13,
-		  "globalIndex": 13,
-		  "nameFa": "هفت جزیره پری‌ها",
-		  "biome": "enchanted_forest",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_14",
-		  "level": 14,
-		  "globalIndex": 14,
-		  "nameFa": "سواحل مارپیچ رود سبز",
-		  "biome": "enchanted_forest",
-		  "layout": "serpent_bank_islands",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_15",
-		  "level": 15,
-		  "globalIndex": 15,
-		  "nameFa": "معبد چهارراه جنگل",
-		  "biome": "enchanted_forest",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 2,
-	  "id": "stage_2",
-	  "titleFa": "استیج ۲: بیابان و واحه‌ها",
-	  "shortTitleFa": "استیج ۲ · بیابانی",
-	  "biome": "desert_oasis",
-	  "color": "#F59E0B",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
-	  "pathPoint": {
-		"x": 294,
-		"y": 218
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_16",
-		  "level": 1,
-		  "globalIndex": 16,
-		  "nameFa": "چهار فلات شن طلایی",
-		  "biome": "desert_oasis",
-		  "layout": "central_citadel_ring",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_17",
-		  "level": 2,
-		  "globalIndex": 17,
-		  "nameFa": "دو سوی دره کویر",
-		  "biome": "desert_oasis",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_18",
-		  "level": 3,
-		  "globalIndex": 18,
-		  "nameFa": "واحه‌های پلکانی نخل",
-		  "biome": "desert_oasis",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_19",
-		  "level": 4,
-		  "globalIndex": 19,
-		  "nameFa": "دژ وسط ریگزار",
-		  "biome": "desert_oasis",
-		  "layout": "crescent_atoll",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_20",
-		  "level": 5,
-		  "globalIndex": 20,
-		  "nameFa": "جزایر سراب فیروزه",
-		  "biome": "desert_oasis",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_21",
-		  "level": 6,
-		  "globalIndex": 21,
-		  "nameFa": "تنگه آفتاب و صخره",
-		  "biome": "desert_oasis",
-		  "layout": "forest_clearings_4",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_22",
-		  "level": 7,
-		  "globalIndex": 22,
-		  "nameFa": "هلالی کاروان‌سرا",
-		  "biome": "desert_oasis",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_23",
-		  "level": 8,
-		  "globalIndex": 23,
-		  "nameFa": "چهار قطب ماسه‌ای",
-		  "biome": "desert_oasis",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_24",
-		  "level": 9,
-		  "globalIndex": 24,
-		  "nameFa": "چهار محوطه تپه‌های سرخ",
-		  "biome": "desert_oasis",
-		  "layout": "dual_bastions_center",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_25",
-		  "level": 10,
-		  "globalIndex": 25,
-		  "nameFa": "گذرگاه شش صخره شنی",
-		  "biome": "desert_oasis",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_26",
-		  "level": 11,
-		  "globalIndex": 26,
-		  "nameFa": "سه‌راه نخلستان کهن",
-		  "biome": "desert_oasis",
-		  "layout": "serpent_bank_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_27",
-		  "level": 12,
-		  "globalIndex": 27,
-		  "nameFa": "دو سنگر دره عمیق",
-		  "biome": "desert_oasis",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_28",
-		  "level": 13,
-		  "globalIndex": 28,
-		  "nameFa": "هفت واحه آبگیر بیابان",
-		  "biome": "desert_oasis",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_29",
-		  "level": 14,
-		  "globalIndex": 29,
-		  "nameFa": "رودخانه مارپیچ نخل",
-		  "biome": "desert_oasis",
-		  "layout": "twin_halves",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_30",
-		  "level": 15,
-		  "globalIndex": 30,
-		  "nameFa": "میدان امپراطور شن",
-		  "biome": "desert_oasis",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 3,
-	  "id": "stage_3",
-	  "titleFa": "استیج ۳: کلان‌شهر و دژهای کهن",
-	  "shortTitleFa": "استیج ۳ · شهری",
-	  "biome": "haunted_ruins",
-	  "color": "#64748B",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
-	  "pathPoint": {
-		"x": 312,
-		"y": 336
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_31",
-		  "level": 1,
-		  "globalIndex": 31,
-		  "nameFa": "چهار محله بازار کهن",
-		  "biome": "haunted_ruins",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_32",
-		  "level": 2,
-		  "globalIndex": 32,
-		  "nameFa": "دو بخش شهر و کانال",
-		  "biome": "haunted_ruins",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_33",
-		  "level": 3,
-		  "globalIndex": 33,
-		  "nameFa": "پلکان محلات سنگی",
-		  "biome": "haunted_ruins",
-		  "layout": "forest_clearings_4",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_34",
-		  "level": 4,
-		  "globalIndex": 34,
-		  "nameFa": "میدان اصلی شهر قدیمی",
-		  "biome": "haunted_ruins",
-		  "layout": "six_stepping_stones",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_35",
-		  "level": 5,
-		  "globalIndex": 35,
-		  "nameFa": "بندرگاه پنج جزیره",
-		  "biome": "haunted_ruins",
-		  "layout": "split_trident",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_36",
-		  "level": 6,
-		  "globalIndex": 36,
-		  "nameFa": "تنگه خندق شمالی-جنوبی",
-		  "biome": "haunted_ruins",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_37",
-		  "level": 7,
-		  "globalIndex": 37,
-		  "nameFa": "محله هلالی ساعت",
-		  "biome": "haunted_ruins",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_38",
-		  "level": 8,
-		  "globalIndex": 38,
-		  "nameFa": "چهار دروازه شهر",
-		  "biome": "haunted_ruins",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_39",
-		  "level": 9,
-		  "globalIndex": 39,
-		  "nameFa": "محوطه‌های حیاط کاخ",
-		  "biome": "haunted_ruins",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_40",
-		  "level": 10,
-		  "globalIndex": 40,
-		  "nameFa": "شش بلوک سنگفرش",
-		  "biome": "haunted_ruins",
-		  "layout": "four_quad_cross",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_41",
-		  "level": 11,
-		  "globalIndex": 41,
-		  "nameFa": "سه‌راه محله صنعتگران",
-		  "biome": "haunted_ruins",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_42",
-		  "level": 12,
-		  "globalIndex": 42,
-		  "nameFa": "دو دژ و پل میان‌شهر",
-		  "biome": "haunted_ruins",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_43",
-		  "level": 13,
-		  "globalIndex": 43,
-		  "nameFa": "هفت اسکله شهر آبی",
-		  "biome": "haunted_ruins",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_44",
-		  "level": 14,
-		  "globalIndex": 44,
-		  "nameFa": "کانال مارپیچ شهر",
-		  "biome": "haunted_ruins",
-		  "layout": "five_archipelago",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_45",
-		  "level": 15,
-		  "globalIndex": 45,
-		  "nameFa": "میدان بزرگ شهرداری",
-		  "biome": "haunted_ruins",
-		  "layout": "hourglass_strait",
-		  "divider": "wide_river",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 4,
-	  "id": "stage_4",
-	  "titleFa": "استیج ۴: مجمع‌الجزایر دریای آبی",
-	  "shortTitleFa": "استیج ۴ · دریایی",
-	  "biome": "sky_floating",
-	  "color": "#0EA5E9",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
-	  "pathPoint": {
-		"x": 220,
-		"y": 454
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_46",
-		  "level": 1,
-		  "globalIndex": 46,
-		  "nameFa": "چهار جزیره مرجانی",
-		  "biome": "sky_floating",
-		  "layout": "six_stepping_stones",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_47",
-		  "level": 2,
-		  "globalIndex": 47,
-		  "nameFa": "دو قاره اقیانوس آبی",
-		  "biome": "sky_floating",
-		  "layout": "split_trident",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_48",
-		  "level": 3,
-		  "globalIndex": 48,
-		  "nameFa": "زنجیره جزایر ساحلی",
-		  "biome": "sky_floating",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_49",
-		  "level": 4,
-		  "globalIndex": 49,
-		  "nameFa": "جزیره فانوس دریایی",
-		  "biome": "sky_floating",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_50",
-		  "level": 5,
-		  "globalIndex": 50,
-		  "nameFa": "مجمع‌الجزایر پنج ستاره",
-		  "biome": "sky_floating",
-		  "layout": "serpent_bank_islands",
-		  "divider": "sea",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_51",
-		  "level": 6,
-		  "globalIndex": 51,
-		  "nameFa": "تنگه موج و صخره",
-		  "biome": "sky_floating",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_52",
-		  "level": 7,
-		  "globalIndex": 52,
-		  "nameFa": "آتول هلالی فیروزه",
-		  "biome": "sky_floating",
-		  "layout": "four_quad_cross",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_53",
-		  "level": 8,
-		  "globalIndex": 53,
-		  "nameFa": "چهار جهت دریانوردان",
-		  "biome": "sky_floating",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_54",
-		  "level": 9,
-		  "globalIndex": 54,
-		  "nameFa": "جزایر پنهان صخره‌ای",
-		  "biome": "sky_floating",
-		  "layout": "three_step_chain",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_55",
-		  "level": 10,
-		  "globalIndex": 55,
-		  "nameFa": "شش جزیره مروارید",
-		  "biome": "sky_floating",
-		  "layout": "central_citadel_ring",
-		  "divider": "sea",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_56",
-		  "level": 11,
-		  "globalIndex": 56,
-		  "nameFa": "سه‌شاخه خلیج آرام",
-		  "biome": "sky_floating",
-		  "layout": "five_archipelago",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_57",
-		  "level": 12,
-		  "globalIndex": 57,
-		  "nameFa": "دو بندر و جزیره میانی",
-		  "biome": "sky_floating",
-		  "layout": "hourglass_strait",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_58",
-		  "level": 13,
-		  "globalIndex": 58,
-		  "nameFa": "هفت جزیره دزدان دریا",
-		  "biome": "sky_floating",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_59",
-		  "level": 14,
-		  "globalIndex": 59,
-		  "nameFa": "دلتای مارپیچ دریایی",
-		  "biome": "sky_floating",
-		  "layout": "diamond_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_60",
-		  "level": 15,
-		  "globalIndex": 60,
-		  "nameFa": "امپراطوری اقیانوس",
-		  "biome": "sky_floating",
-		  "layout": "forest_clearings_4",
-		  "divider": "sea",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 5,
-	  "id": "stage_5",
-	  "titleFa": "استیج ۵: دره‌های عمیق و کوهستان",
-	  "shortTitleFa": "استیج ۵ · دره و کوه",
-	  "biome": "haunted_ruins",
-	  "color": "#94A3B8",
-	  "isBoss": true,
-	  "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
-	  "pathPoint": {
-		"x": 94,
-		"y": 572
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_61",
-		  "level": 1,
-		  "globalIndex": 61,
-		  "nameFa": "چهار قله دره ژرف",
-		  "biome": "haunted_ruins",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_62",
-		  "level": 2,
-		  "globalIndex": 62,
-		  "nameFa": "دو صخره شکاف بزرگ",
-		  "biome": "haunted_ruins",
-		  "layout": "serpent_bank_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_63",
-		  "level": 3,
-		  "globalIndex": 63,
-		  "nameFa": "قله‌های پلکانی کوه",
-		  "biome": "haunted_ruins",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_64",
-		  "level": 4,
-		  "globalIndex": 64,
-		  "nameFa": "فلات مرکزی عقاب",
-		  "biome": "haunted_ruins",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_65",
-		  "level": 5,
-		  "globalIndex": 65,
-		  "nameFa": "پنج قله مهتابی",
-		  "biome": "haunted_ruins",
-		  "layout": "twin_halves",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_66",
-		  "level": 6,
-		  "globalIndex": 66,
-		  "nameFa": "تنگه عمیق دو کوه",
-		  "biome": "haunted_ruins",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_67",
-		  "level": 7,
-		  "globalIndex": 67,
-		  "nameFa": "فلات هلالی سنگ",
-		  "biome": "haunted_ruins",
-		  "layout": "central_citadel_ring",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_68",
-		  "level": 8,
-		  "globalIndex": 68,
-		  "nameFa": "چهار برج دره باد",
-		  "biome": "haunted_ruins",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_69",
-		  "level": 9,
-		  "globalIndex": 69,
-		  "nameFa": "چهار پرتگاه خاموش",
-		  "biome": "haunted_ruins",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_70",
-		  "level": 10,
-		  "globalIndex": 70,
-		  "nameFa": "شش ستون سنگی دره",
-		  "biome": "haunted_ruins",
-		  "layout": "crescent_atoll",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_71",
-		  "level": 11,
-		  "globalIndex": 71,
-		  "nameFa": "سه‌قله گذرگاه کوه",
-		  "biome": "haunted_ruins",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_72",
-		  "level": 12,
-		  "globalIndex": 72,
-		  "nameFa": "دو قلعه و پل معلق",
-		  "biome": "haunted_ruins",
-		  "layout": "forest_clearings_4",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_73",
-		  "level": 13,
-		  "globalIndex": 73,
-		  "nameFa": "هفت صخره آسمان‌خراش",
-		  "biome": "haunted_ruins",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_74",
-		  "level": 14,
-		  "globalIndex": 74,
-		  "nameFa": "دره مارپیچ سنگی",
-		  "biome": "haunted_ruins",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_75",
-		  "level": 15,
-		  "globalIndex": 75,
-		  "nameFa": "تخت‌گاه صخره اعظم",
-		  "biome": "haunted_ruins",
-		  "layout": "dual_bastions_center",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 6,
-	  "id": "stage_6",
-	  "titleFa": "استیج ۶: باغ‌های شکوفه ساکورا",
-	  "shortTitleFa": "استیج ۶ · ساکورا",
-	  "biome": "sakura_sanctuary",
-	  "color": "#F472B6",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/sakura_shrine.webp",
-	  "pathPoint": {
-		"x": 40,
-		"y": 690
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_76",
-		  "level": 1,
-		  "globalIndex": 76,
-		  "nameFa": "چهار باغ ساکورا",
-		  "biome": "sakura_sanctuary",
-		  "layout": "four_quad_cross",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_77",
-		  "level": 2,
-		  "globalIndex": 77,
-		  "nameFa": "دو سوی برکه نیلوفر",
-		  "biome": "sakura_sanctuary",
-		  "layout": "twin_halves",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_78",
-		  "level": 3,
-		  "globalIndex": 78,
-		  "nameFa": "جزایر پلکانی شکوفه",
-		  "biome": "sakura_sanctuary",
-		  "layout": "three_step_chain",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_79",
-		  "level": 4,
-		  "globalIndex": 79,
-		  "nameFa": "معبد میانی گلبرگ",
-		  "biome": "sakura_sanctuary",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_80",
-		  "level": 5,
-		  "globalIndex": 80,
-		  "nameFa": "پنج جزیره ابریشم",
-		  "biome": "sakura_sanctuary",
-		  "layout": "five_archipelago",
-		  "divider": "sea",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_81",
-		  "level": 6,
-		  "globalIndex": 81,
-		  "nameFa": "تنگه رودخانه صورتی",
-		  "biome": "sakura_sanctuary",
-		  "layout": "hourglass_strait",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_82",
-		  "level": 7,
-		  "globalIndex": 82,
-		  "nameFa": "باغ هلالی بامبو",
-		  "biome": "sakura_sanctuary",
-		  "layout": "crescent_atoll",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_83",
-		  "level": 8,
-		  "globalIndex": 83,
-		  "nameFa": "چهار دروازه بهار",
-		  "biome": "sakura_sanctuary",
-		  "layout": "diamond_islands",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_84",
-		  "level": 9,
-		  "globalIndex": 84,
-		  "nameFa": "چهار بیشه شکوفه‌باران",
-		  "biome": "sakura_sanctuary",
-		  "layout": "forest_clearings_4",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_85",
-		  "level": 10,
-		  "globalIndex": 85,
-		  "nameFa": "شش جزیره فانوس",
-		  "biome": "sakura_sanctuary",
-		  "layout": "six_stepping_stones",
-		  "divider": "sea",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_86",
-		  "level": 11,
-		  "globalIndex": 86,
-		  "nameFa": "سه‌باغ جویبار کوی",
-		  "biome": "sakura_sanctuary",
-		  "layout": "split_trident",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_87",
-		  "level": 12,
-		  "globalIndex": 87,
-		  "nameFa": "دو عمارت و پل سرخ",
-		  "biome": "sakura_sanctuary",
-		  "layout": "dual_bastions_center",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_88",
-		  "level": 13,
-		  "globalIndex": 88,
-		  "nameFa": "هفت جزیره شکوفه ماه",
-		  "biome": "sakura_sanctuary",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_89",
-		  "level": 14,
-		  "globalIndex": 89,
-		  "nameFa": "نهر مارپیچ ساکورا",
-		  "biome": "sakura_sanctuary",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_90",
-		  "level": 15,
-		  "globalIndex": 90,
-		  "nameFa": "زیارتگاه بزرگ بهار",
-		  "biome": "sakura_sanctuary",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "sea",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 7,
-	  "id": "stage_7",
-	  "titleFa": "استیج ۷: یخبندان و جزایر برفی",
-	  "shortTitleFa": "استیج ۷ · یخبندان",
-	  "biome": "frost_glacier",
-	  "color": "#38BDF8",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/frost_palace.webp",
-	  "pathPoint": {
-		"x": 103,
-		"y": 808
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_91",
-		  "level": 1,
-		  "globalIndex": 91,
-		  "nameFa": "چهار جزیره برفی قطب",
-		  "biome": "frost_glacier",
-		  "layout": "central_citadel_ring",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_92",
-		  "level": 2,
-		  "globalIndex": 92,
-		  "nameFa": "دو فلات یخچال بزرگ",
-		  "biome": "frost_glacier",
-		  "layout": "five_archipelago",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_93",
-		  "level": 3,
-		  "globalIndex": 93,
-		  "nameFa": "پله‌های یخی شمال",
-		  "biome": "frost_glacier",
-		  "layout": "hourglass_strait",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_94",
-		  "level": 4,
-		  "globalIndex": 94,
-		  "nameFa": "دژ بلورین مرکزی",
-		  "biome": "frost_glacier",
-		  "layout": "crescent_atoll",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_95",
-		  "level": 5,
-		  "globalIndex": 95,
-		  "nameFa": "پنج جزیره یخ‌توده",
-		  "biome": "frost_glacier",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_96",
-		  "level": 6,
-		  "globalIndex": 96,
-		  "nameFa": "تنگه یخ‌بسته شفق",
-		  "biome": "frost_glacier",
-		  "layout": "forest_clearings_4",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_97",
-		  "level": 7,
-		  "globalIndex": 97,
-		  "nameFa": "هلالی برف و کاج",
-		  "biome": "frost_glacier",
-		  "layout": "six_stepping_stones",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_98",
-		  "level": 8,
-		  "globalIndex": 98,
-		  "nameFa": "چهار برج سرمای ابدی",
-		  "biome": "frost_glacier",
-		  "layout": "split_trident",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_99",
-		  "level": 9,
-		  "globalIndex": 99,
-		  "nameFa": "محوطه‌های بیشه سپید",
-		  "biome": "frost_glacier",
-		  "layout": "dual_bastions_center",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_100",
-		  "level": 10,
-		  "globalIndex": 100,
-		  "nameFa": "شش صخره یخی",
-		  "biome": "frost_glacier",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_101",
-		  "level": 11,
-		  "globalIndex": 101,
-		  "nameFa": "سه‌شاخه دریای منجمد",
-		  "biome": "frost_glacier",
-		  "layout": "serpent_bank_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_102",
-		  "level": 12,
-		  "globalIndex": 102,
-		  "nameFa": "دو قلعه و پل یخی",
-		  "biome": "frost_glacier",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_103",
-		  "level": 13,
-		  "globalIndex": 103,
-		  "nameFa": "هفت جزیره کریستال",
-		  "biome": "frost_glacier",
-		  "layout": "four_quad_cross",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_104",
-		  "level": 14,
-		  "globalIndex": 104,
-		  "nameFa": "رودخانه یخی مارپیچ",
-		  "biome": "frost_glacier",
-		  "layout": "twin_halves",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_105",
-		  "level": 15,
-		  "globalIndex": 105,
-		  "nameFa": "تخت‌گاه امپراطوری یخ",
-		  "biome": "frost_glacier",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 8,
-	  "id": "stage_8",
-	  "titleFa": "استیج ۸: آتشفشان و جزایر گدازه",
-	  "shortTitleFa": "استیج ۸ · آتشفشانی",
-	  "biome": "volcanic_ember",
-	  "color": "#FF6B35",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/volcano_citadel.webp",
-	  "pathPoint": {
-		"x": 230,
-		"y": 926
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_106",
-		  "level": 1,
-		  "globalIndex": 106,
-		  "nameFa": "چهار جزیره بازالتی",
-		  "biome": "volcanic_ember",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_107",
-		  "level": 2,
-		  "globalIndex": 107,
-		  "nameFa": "دو ساحل دریای گدازه",
-		  "biome": "volcanic_ember",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_108",
-		  "level": 3,
-		  "globalIndex": 108,
-		  "nameFa": "پلکان سنگی ماگما",
-		  "biome": "volcanic_ember",
-		  "layout": "forest_clearings_4",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_109",
-		  "level": 4,
-		  "globalIndex": 109,
-		  "nameFa": "قلعه میانی آتش",
-		  "biome": "volcanic_ember",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_110",
-		  "level": 5,
-		  "globalIndex": 110,
-		  "nameFa": "پنج جزیره خاکستر",
-		  "biome": "volcanic_ember",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_111",
-		  "level": 6,
-		  "globalIndex": 111,
-		  "nameFa": "تنگه رودخانه مذاب",
-		  "biome": "volcanic_ember",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_112",
-		  "level": 7,
-		  "globalIndex": 112,
-		  "nameFa": "هلالی آتشفشان",
-		  "biome": "volcanic_ember",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_113",
-		  "level": 8,
-		  "globalIndex": 113,
-		  "nameFa": "چهار محراب اخگر",
-		  "biome": "volcanic_ember",
-		  "layout": "serpent_bank_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_114",
-		  "level": 9,
-		  "globalIndex": 114,
-		  "nameFa": "چهار دهانه دودآلود",
-		  "biome": "volcanic_ember",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_115",
-		  "level": 10,
-		  "globalIndex": 115,
-		  "nameFa": "شش صخره ابسیدین",
-		  "biome": "volcanic_ember",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_116",
-		  "level": 11,
-		  "globalIndex": 116,
-		  "nameFa": "سه‌راه شکاف گدازه",
-		  "biome": "volcanic_ember",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_117",
-		  "level": 12,
-		  "globalIndex": 117,
-		  "nameFa": "دو سنگر روی مذاب",
-		  "biome": "volcanic_ember",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_118",
-		  "level": 13,
-		  "globalIndex": 118,
-		  "nameFa": "هفت جزیره شعله‌ور",
-		  "biome": "volcanic_ember",
-		  "layout": "central_citadel_ring",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_119",
-		  "level": 14,
-		  "globalIndex": 119,
-		  "nameFa": "نهر ماگمای خروشان",
-		  "biome": "volcanic_ember",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_120",
-		  "level": 15,
-		  "globalIndex": 120,
-		  "nameFa": "معبد قلب آتشفشان",
-		  "biome": "volcanic_ember",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 9,
-	  "id": "stage_9",
-	  "titleFa": "استیج ۹: مرداب قارچ‌های نورانی",
-	  "shortTitleFa": "استیج ۹ · مردابی",
-	  "biome": "mushroom_swamp",
-	  "color": "#84CC16",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
-	  "pathPoint": {
-		"x": 316,
-		"y": 1044
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_121",
-		  "level": 1,
-		  "globalIndex": 121,
-		  "nameFa": "چهار جزیره قارچ آبی",
-		  "biome": "mushroom_swamp",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_122",
-		  "level": 2,
-		  "globalIndex": 122,
-		  "nameFa": "دو سوی باتلاق زمرد",
-		  "biome": "mushroom_swamp",
-		  "layout": "split_trident",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_123",
-		  "level": 3,
-		  "globalIndex": 123,
-		  "nameFa": "پله‌های تالاب شب‌تاب",
-		  "biome": "mushroom_swamp",
-		  "layout": "dual_bastions_center",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_124",
-		  "level": 4,
-		  "globalIndex": 124,
-		  "nameFa": "جزیره مادر قارچ‌ها",
-		  "biome": "mushroom_swamp",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_125",
-		  "level": 5,
-		  "globalIndex": 125,
-		  "nameFa": "پنج جزیره مه سبز",
-		  "biome": "mushroom_swamp",
-		  "layout": "serpent_bank_islands",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_126",
-		  "level": 6,
-		  "globalIndex": 126,
-		  "nameFa": "تنگه مرداب ژرف",
-		  "biome": "mushroom_swamp",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_127",
-		  "level": 7,
-		  "globalIndex": 127,
-		  "nameFa": "هلالی خزه و ریشه",
-		  "biome": "mushroom_swamp",
-		  "layout": "four_quad_cross",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_128",
-		  "level": 8,
-		  "globalIndex": 128,
-		  "nameFa": "چهار محراب هاگ",
-		  "biome": "mushroom_swamp",
-		  "layout": "twin_halves",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_129",
-		  "level": 9,
-		  "globalIndex": 129,
-		  "nameFa": "چهار خلوت‌گاه بیشه خزه",
-		  "biome": "mushroom_swamp",
-		  "layout": "three_step_chain",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_130",
-		  "level": 10,
-		  "globalIndex": 130,
-		  "nameFa": "شش جزیره تالابی",
-		  "biome": "mushroom_swamp",
-		  "layout": "central_citadel_ring",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_131",
-		  "level": 11,
-		  "globalIndex": 131,
-		  "nameFa": "سه‌شاخه باتلاق نور",
-		  "biome": "mushroom_swamp",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_132",
-		  "level": 12,
-		  "globalIndex": 132,
-		  "nameFa": "دو کلبه و پل چوبی",
-		  "biome": "mushroom_swamp",
-		  "layout": "hourglass_strait",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_133",
-		  "level": 13,
-		  "globalIndex": 133,
-		  "nameFa": "هفت جزیره فسفری",
-		  "biome": "mushroom_swamp",
-		  "layout": "crescent_atoll",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_134",
-		  "level": 14,
-		  "globalIndex": 134,
-		  "nameFa": "جویبار مارپیچ مرداب",
-		  "biome": "mushroom_swamp",
-		  "layout": "diamond_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_135",
-		  "level": 15,
-		  "globalIndex": 135,
-		  "nameFa": "معبد باتلاق کهن",
-		  "biome": "mushroom_swamp",
-		  "layout": "forest_clearings_4",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 10,
-	  "id": "stage_10",
-	  "titleFa": "استیج ۱۰: ویرانه‌های مه‌آلود",
-	  "shortTitleFa": "استیج ۱۰ · ویرانه‌ها",
-	  "biome": "haunted_ruins",
-	  "color": "#6B7280",
-	  "isBoss": true,
-	  "artTexture": "res://assets/ui/stages/stage_art/frost_palace.webp",
-	  "pathPoint": {
-		"x": 287,
-		"y": 1162
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_136",
-		  "level": 1,
-		  "globalIndex": 136,
-		  "nameFa": "چهار قلعه متروکه",
-		  "biome": "haunted_ruins",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_137",
-		  "level": 2,
-		  "globalIndex": 137,
-		  "nameFa": "دو سوی دره ارواح",
-		  "biome": "haunted_ruins",
-		  "layout": "serpent_bank_islands",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_138",
-		  "level": 3,
-		  "globalIndex": 138,
-		  "nameFa": "ویرانه‌های پلکانی",
-		  "biome": "haunted_ruins",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_139",
-		  "level": 4,
-		  "globalIndex": 139,
-		  "nameFa": "گورستان سنگی مرکزی",
-		  "biome": "haunted_ruins",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_140",
-		  "level": 5,
-		  "globalIndex": 140,
-		  "nameFa": "پنج جزیره مه خاکستری",
-		  "biome": "haunted_ruins",
-		  "layout": "twin_halves",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_141",
-		  "level": 6,
-		  "globalIndex": 141,
-		  "nameFa": "تنگه برج‌های شکسته",
-		  "biome": "haunted_ruins",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_142",
-		  "level": 7,
-		  "globalIndex": 142,
-		  "nameFa": "هلالی بیشه خاموش",
-		  "biome": "haunted_ruins",
-		  "layout": "central_citadel_ring",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_143",
-		  "level": 8,
-		  "globalIndex": 143,
-		  "nameFa": "چهار محراب سایه",
-		  "biome": "haunted_ruins",
-		  "layout": "five_archipelago",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_144",
-		  "level": 9,
-		  "globalIndex": 144,
-		  "nameFa": "چهار خلوت‌گاه جنگل خشک",
-		  "biome": "haunted_ruins",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_145",
-		  "level": 10,
-		  "globalIndex": 145,
-		  "nameFa": "شش سنگ‌چین کهن",
-		  "biome": "haunted_ruins",
-		  "layout": "crescent_atoll",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_146",
-		  "level": 11,
-		  "globalIndex": 146,
-		  "nameFa": "سه‌راه خرابه‌های شب",
-		  "biome": "haunted_ruins",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_147",
-		  "level": 12,
-		  "globalIndex": 147,
-		  "nameFa": "دو برج و پل پوسیده",
-		  "biome": "haunted_ruins",
-		  "layout": "forest_clearings_4",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_148",
-		  "level": 13,
-		  "globalIndex": 148,
-		  "nameFa": "هفت جزیره فراموشی",
-		  "biome": "haunted_ruins",
-		  "layout": "six_stepping_stones",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_149",
-		  "level": 14,
-		  "globalIndex": 149,
-		  "nameFa": "دره مارپیچ مه",
-		  "biome": "haunted_ruins",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_150",
-		  "level": 15,
-		  "globalIndex": 150,
-		  "nameFa": "معبد سایه‌های باستان",
-		  "biome": "haunted_ruins",
-		  "layout": "dual_bastions_center",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 11,
-	  "id": "stage_11",
-	  "titleFa": "استیج ۱۱: جزایر معلق آسمان",
-	  "shortTitleFa": "استیج ۱۱ · آسمانی",
-	  "biome": "sky_floating",
-	  "color": "#38BDF8",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
-	  "pathPoint": {
-		"x": 169,
-		"y": 1280
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_151",
-		  "level": 1,
-		  "globalIndex": 151,
-		  "nameFa": "چهار جزیره ابر سفید",
-		  "biome": "sky_floating",
-		  "layout": "four_quad_cross",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_152",
-		  "level": 2,
-		  "globalIndex": 152,
-		  "nameFa": "دو سکوی بادهای بلند",
-		  "biome": "sky_floating",
-		  "layout": "twin_halves",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_153",
-		  "level": 3,
-		  "globalIndex": 153,
-		  "nameFa": "پله‌های آسمانی",
-		  "biome": "sky_floating",
-		  "layout": "three_step_chain",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_154",
-		  "level": 4,
-		  "globalIndex": 154,
-		  "nameFa": "مرکز رصدخانه باد",
-		  "biome": "sky_floating",
-		  "layout": "central_citadel_ring",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_155",
-		  "level": 5,
-		  "globalIndex": 155,
-		  "nameFa": "پنج جزیره نور خورشید",
-		  "biome": "sky_floating",
-		  "layout": "five_archipelago",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_156",
-		  "level": 6,
-		  "globalIndex": 156,
-		  "nameFa": "تنگه آسمان نیلگون",
-		  "biome": "sky_floating",
-		  "layout": "hourglass_strait",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_157",
-		  "level": 7,
-		  "globalIndex": 157,
-		  "nameFa": "جزیره هلالی عقاب",
-		  "biome": "sky_floating",
-		  "layout": "crescent_atoll",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_158",
-		  "level": 8,
-		  "globalIndex": 158,
-		  "nameFa": "چهار جهت ابرها",
-		  "biome": "sky_floating",
-		  "layout": "diamond_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_159",
-		  "level": 9,
-		  "globalIndex": 159,
-		  "nameFa": "چهار باغچه معلق",
-		  "biome": "sky_floating",
-		  "layout": "forest_clearings_4",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_160",
-		  "level": 10,
-		  "globalIndex": 160,
-		  "nameFa": "شش صخره پروازی",
-		  "biome": "sky_floating",
-		  "layout": "six_stepping_stones",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_161",
-		  "level": 11,
-		  "globalIndex": 161,
-		  "nameFa": "سه‌جزیره نسیم سحر",
-		  "biome": "sky_floating",
-		  "layout": "split_trident",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_162",
-		  "level": 12,
-		  "globalIndex": 162,
-		  "nameFa": "دو برج و پل ابری",
-		  "biome": "sky_floating",
-		  "layout": "dual_bastions_center",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_163",
-		  "level": 13,
-		  "globalIndex": 163,
-		  "nameFa": "هفت جزیره رنگین‌کمان",
-		  "biome": "sky_floating",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_164",
-		  "level": 14,
-		  "globalIndex": 164,
-		  "nameFa": "گذرگاه مارپیچ آسمان",
-		  "biome": "sky_floating",
-		  "layout": "serpent_bank_islands",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_165",
-		  "level": 15,
-		  "globalIndex": 165,
-		  "nameFa": "معبد ابرهای طلایی",
-		  "biome": "sky_floating",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 12,
-	  "id": "stage_12",
-	  "titleFa": "استیج ۱۲: کلان‌شهر سایبری",
-	  "shortTitleFa": "استیج ۱۲ · سایبری",
-	  "biome": "cyber_citadel",
-	  "color": "#6366F1",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/cyber_nexus.webp",
-	  "pathPoint": {
-		"x": 60,
-		"y": 1398
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_166",
-		  "level": 1,
-		  "globalIndex": 166,
-		  "nameFa": "چهار بخش نئون‌سیتی",
-		  "biome": "cyber_citadel",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_167",
-		  "level": 2,
-		  "globalIndex": 167,
-		  "nameFa": "دو منطقه رآکتور پلاسما",
-		  "biome": "cyber_citadel",
-		  "layout": "five_archipelago",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_168",
-		  "level": 3,
-		  "globalIndex": 168,
-		  "nameFa": "سکوهای پلکانی سایبر",
-		  "biome": "cyber_citadel",
-		  "layout": "hourglass_strait",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_169",
-		  "level": 4,
-		  "globalIndex": 169,
-		  "nameFa": "مرکز فرماندهی کلان‌شهر",
-		  "biome": "cyber_citadel",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_170",
-		  "level": 5,
-		  "globalIndex": 170,
-		  "nameFa": "پنج بلوک فناوری",
-		  "biome": "cyber_citadel",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_171",
-		  "level": 6,
-		  "globalIndex": 171,
-		  "nameFa": "کانال پلاسمای آبی",
-		  "biome": "cyber_citadel",
-		  "layout": "forest_clearings_4",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_172",
-		  "level": 7,
-		  "globalIndex": 172,
-		  "nameFa": "جزیره هلالی لیزر",
-		  "biome": "cyber_citadel",
-		  "layout": "six_stepping_stones",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_173",
-		  "level": 8,
-		  "globalIndex": 173,
-		  "nameFa": "چهار ایستگاه نوری",
-		  "biome": "cyber_citadel",
-		  "layout": "split_trident",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_174",
-		  "level": 9,
-		  "globalIndex": 174,
-		  "nameFa": "چهار بخش سرورهای مرکزی",
-		  "biome": "cyber_citadel",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_175",
-		  "level": 10,
-		  "globalIndex": 175,
-		  "nameFa": "شش سکوی مدار",
-		  "biome": "cyber_citadel",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_176",
-		  "level": 11,
-		  "globalIndex": 176,
-		  "nameFa": "سه‌راه برج‌های نئون",
-		  "biome": "cyber_citadel",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_177",
-		  "level": 12,
-		  "globalIndex": 177,
-		  "nameFa": "دو دژ و پل پلاسما",
-		  "biome": "cyber_citadel",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_178",
-		  "level": 13,
-		  "globalIndex": 178,
-		  "nameFa": "هفت ناحیه متروپلیس",
-		  "biome": "cyber_citadel",
-		  "layout": "four_quad_cross",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_179",
-		  "level": 14,
-		  "globalIndex": 179,
-		  "nameFa": "کانال مارپیچ انرژی",
-		  "biome": "cyber_citadel",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_180",
-		  "level": 15,
-		  "globalIndex": 180,
-		  "nameFa": "برج اعظم سایبری",
-		  "biome": "cyber_citadel",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 13,
-	  "id": "stage_13",
-	  "titleFa": "استیج ۱۳: دشت کیهانی و بلورین",
-	  "shortTitleFa": "استیج ۱۳ · کیهانی",
-	  "biome": "cosmic_crystal",
-	  "color": "#C084FC",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/cyber_nexus.webp",
-	  "pathPoint": {
-		"x": 51,
-		"y": 1516
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_181",
-		  "level": 1,
-		  "globalIndex": 181,
-		  "nameFa": "چهار سیارک منشوری",
-		  "biome": "cosmic_crystal",
-		  "layout": "crescent_atoll",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_182",
-		  "level": 2,
-		  "globalIndex": 182,
-		  "nameFa": "دو قاره کهکشانی",
-		  "biome": "cosmic_crystal",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_183",
-		  "level": 3,
-		  "globalIndex": 183,
-		  "nameFa": "سیارک‌های پلکانی ستاره",
-		  "biome": "cosmic_crystal",
-		  "layout": "forest_clearings_4",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_184",
-		  "level": 4,
-		  "globalIndex": 184,
-		  "nameFa": "رصدخانه مرکزی نور",
-		  "biome": "cosmic_crystal",
-		  "layout": "six_stepping_stones",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_185",
-		  "level": 5,
-		  "globalIndex": 185,
-		  "nameFa": "پنج جزیره سحابی",
-		  "biome": "cosmic_crystal",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_186",
-		  "level": 6,
-		  "globalIndex": 186,
-		  "nameFa": "شکاف کیهانی عمیق",
-		  "biome": "cosmic_crystal",
-		  "layout": "dual_bastions_center",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_187",
-		  "level": 7,
-		  "globalIndex": 187,
-		  "nameFa": "سیارک هلالی ماه",
-		  "biome": "cosmic_crystal",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_188",
-		  "level": 8,
-		  "globalIndex": 188,
-		  "nameFa": "چهار قطب ستارگان",
-		  "biome": "cosmic_crystal",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_189",
-		  "level": 9,
-		  "globalIndex": 189,
-		  "nameFa": "چهار باغ بلور کیهان",
-		  "biome": "cosmic_crystal",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_190",
-		  "level": 10,
-		  "globalIndex": 190,
-		  "nameFa": "شش سنگ آسمانی",
-		  "biome": "cosmic_crystal",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_191",
-		  "level": 11,
-		  "globalIndex": 191,
-		  "nameFa": "سه‌شاخه رود کهکشان",
-		  "biome": "cosmic_crystal",
-		  "layout": "twin_halves",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_192",
-		  "level": 12,
-		  "globalIndex": 192,
-		  "nameFa": "دو معبد و پل ستاره‌ای",
-		  "biome": "cosmic_crystal",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_193",
-		  "level": 13,
-		  "globalIndex": 193,
-		  "nameFa": "هفت جزیره آذرخش",
-		  "biome": "cosmic_crystal",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_194",
-		  "level": 14,
-		  "globalIndex": 194,
-		  "nameFa": "جریان مارپیچ کیهان",
-		  "biome": "cosmic_crystal",
-		  "layout": "five_archipelago",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_195",
-		  "level": 15,
-		  "globalIndex": 195,
-		  "nameFa": "قلب کهکشان بلورین",
-		  "biome": "cosmic_crystal",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 14,
-	  "id": "stage_14",
-	  "titleFa": "استیج ۱۴: تنگه‌های پاییزی و طلایی",
-	  "shortTitleFa": "استیج ۱۴ · پاییزی",
-	  "biome": "enchanted_forest",
-	  "color": "#EA580C",
-	  "isBoss": false,
-	  "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
-	  "pathPoint": {
-		"x": 150,
-		"y": 1634
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_196",
-		  "level": 1,
-		  "globalIndex": 196,
-		  "nameFa": "چهار بیشه طلایی پاییز",
-		  "biome": "enchanted_forest",
-		  "layout": "six_stepping_stones",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_197",
-		  "level": 2,
-		  "globalIndex": 197,
-		  "nameFa": "دو سوی رود افرا",
-		  "biome": "enchanted_forest",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_198",
-		  "level": 3,
-		  "globalIndex": 198,
-		  "nameFa": "جزایر پلکانی برگ‌ریزان",
-		  "biome": "enchanted_forest",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_199",
-		  "level": 4,
-		  "globalIndex": 199,
-		  "nameFa": "دژ پاییزی مرکزی",
-		  "biome": "enchanted_forest",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_200",
-		  "level": 5,
-		  "globalIndex": 200,
-		  "nameFa": "پنج جزیره کهربایی",
-		  "biome": "enchanted_forest",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_201",
-		  "level": 6,
-		  "globalIndex": 201,
-		  "nameFa": "تنگه درختان نارنجی",
-		  "biome": "enchanted_forest",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_202",
-		  "level": 7,
-		  "globalIndex": 202,
-		  "nameFa": "هلالی بلوط سرخ",
-		  "biome": "enchanted_forest",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_203",
-		  "level": 8,
-		  "globalIndex": 203,
-		  "nameFa": "چهار باغ پاییز",
-		  "biome": "enchanted_forest",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_204",
-		  "level": 9,
-		  "globalIndex": 204,
-		  "nameFa": "چهار خلوت‌گاه جنگل سرخ",
-		  "biome": "enchanted_forest",
-		  "layout": "three_step_chain",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_205",
-		  "level": 10,
-		  "globalIndex": 205,
-		  "nameFa": "شش تپه طلایی",
-		  "biome": "enchanted_forest",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_206",
-		  "level": 11,
-		  "globalIndex": 206,
-		  "nameFa": "سه‌شاخه نهر پاییز",
-		  "biome": "enchanted_forest",
-		  "layout": "five_archipelago",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_207",
-		  "level": 12,
-		  "globalIndex": 207,
-		  "nameFa": "دو آسیاب و پل چوبی",
-		  "biome": "enchanted_forest",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_208",
-		  "level": 13,
-		  "globalIndex": 208,
-		  "nameFa": "هفت جزیره افرا",
-		  "biome": "enchanted_forest",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_209",
-		  "level": 14,
-		  "globalIndex": 209,
-		  "nameFa": "رودخانه مارپیچ برگ",
-		  "biome": "enchanted_forest",
-		  "layout": "diamond_islands",
-		  "divider": "dense_forest",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_210",
-		  "level": 15,
-		  "globalIndex": 210,
-		  "nameFa": "معبد فصل زرین",
-		  "biome": "enchanted_forest",
-		  "layout": "forest_clearings_4",
-		  "divider": "dense_forest",
-		  "isBoss": true
-		}
-	  ]
-	},
-	{
-	  "stage": 15,
-	  "id": "stage_15",
-	  "titleFa": "استیج ۱۵: دژ اژدهایان و معبد نهایی",
-	  "shortTitleFa": "استیج ۱۵ · دژ اژدها",
-	  "biome": "cosmic_crystal",
-	  "color": "#DC2626",
-	  "isBoss": true,
-	  "artTexture": "res://assets/ui/stages/stage_art/volcano_citadel.webp",
-	  "pathPoint": {
-		"x": 274,
-		"y": 1752
-	  },
-	  "levels": [
-		{
-		  "id": "arena_map_211",
-		  "level": 1,
-		  "globalIndex": 211,
-		  "nameFa": "چهار سنگر اژدها",
-		  "biome": "cosmic_crystal",
-		  "layout": "seven_lagoon_isles",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_212",
-		  "level": 2,
-		  "globalIndex": 212,
-		  "nameFa": "دو دژ تاج طلایی",
-		  "biome": "cosmic_crystal",
-		  "layout": "serpent_bank_islands",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_213",
-		  "level": 3,
-		  "globalIndex": 213,
-		  "nameFa": "جزایر پلکانی تاج‌گذاری",
-		  "biome": "cosmic_crystal",
-		  "layout": "grand_sanctum_crossroads",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_214",
-		  "level": 4,
-		  "globalIndex": 214,
-		  "nameFa": "حیاط اعظم اژدهایان",
-		  "biome": "cosmic_crystal",
-		  "layout": "four_quad_cross",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_215",
-		  "level": 5,
-		  "globalIndex": 215,
-		  "nameFa": "پنج جزیره امپراطوری",
-		  "biome": "cosmic_crystal",
-		  "layout": "twin_halves",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_216",
-		  "level": 6,
-		  "globalIndex": 216,
-		  "nameFa": "تنگه آتش و بلور",
-		  "biome": "cosmic_crystal",
-		  "layout": "three_step_chain",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_217",
-		  "level": 7,
-		  "globalIndex": 217,
-		  "nameFa": "قلعه هلالی شاهین",
-		  "biome": "cosmic_crystal",
-		  "layout": "central_citadel_ring",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_218",
-		  "level": 8,
-		  "globalIndex": 218,
-		  "nameFa": "چهار دروازه نبرد نهایی",
-		  "biome": "cosmic_crystal",
-		  "layout": "five_archipelago",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_219",
-		  "level": 9,
-		  "globalIndex": 219,
-		  "nameFa": "چهار تالار نگهبانان",
-		  "biome": "cosmic_crystal",
-		  "layout": "hourglass_strait",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_220",
-		  "level": 10,
-		  "globalIndex": 220,
-		  "nameFa": "شش دژ سلحشوران",
-		  "biome": "cosmic_crystal",
-		  "layout": "crescent_atoll",
-		  "divider": "wide_river",
-		  "isBoss": true
-		},
-		{
-		  "id": "arena_map_221",
-		  "level": 11,
-		  "globalIndex": 221,
-		  "nameFa": "سه‌شاخه خندق سلطنتی",
-		  "biome": "cosmic_crystal",
-		  "layout": "diamond_islands",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_222",
-		  "level": 12,
-		  "globalIndex": 222,
-		  "nameFa": "دو ارگ و پل امپراطور",
-		  "biome": "cosmic_crystal",
-		  "layout": "forest_clearings_4",
-		  "divider": "wide_river",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_223",
-		  "level": 13,
-		  "globalIndex": 223,
-		  "nameFa": "هفت جزیره افسانه‌ای",
-		  "biome": "cosmic_crystal",
-		  "layout": "six_stepping_stones",
-		  "divider": "sea",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_224",
-		  "level": 14,
-		  "globalIndex": 224,
-		  "nameFa": "رودخانه مارپیچ سرنوشت",
-		  "biome": "cosmic_crystal",
-		  "layout": "split_trident",
-		  "divider": "deep_canyon",
-		  "isBoss": false
-		},
-		{
-		  "id": "arena_map_225",
-		  "level": 15,
-		  "globalIndex": 225,
-		  "nameFa": "محراب نهایی اژدهای اعظم",
-		  "biome": "cosmic_crystal",
-		  "layout": "dual_bastions_center",
-		  "divider": "wide_river",
-		  "isBoss": true
-		}
-	  ]
-	}
+    {
+      "stage": 1,
+      "id": "stage_1",
+      "titleFa": "استیج ۱: جنگل‌های سرسبز",
+      "shortTitleFa": "استیج ۱ · جنگلی",
+      "biome": "enchanted_forest",
+      "color": "#2ECC71",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
+      "levels": [
+        {
+          "id": "arena_map_1",
+          "level": 1,
+          "nameFa": "چهارراه بیشه زمرد",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_2",
+          "level": 2,
+          "nameFa": "دو قاره جنگل کهن",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_3",
+          "level": 3,
+          "nameFa": "جزایر پلکانی بلوط",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_4",
+          "level": 4,
+          "nameFa": "دژ سبز مرکزی",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_5",
+          "level": 5,
+          "nameFa": "مجمع‌الجزایر تالاب سبز",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_6",
+          "level": 6,
+          "nameFa": "تنگه چنار و نهر",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_7",
+          "level": 7,
+          "nameFa": "هلالی سرخس و خزه",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_8",
+          "level": 8,
+          "nameFa": "چهار اقلیم جنگل‌بانان",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_9",
+          "level": 9,
+          "nameFa": "محوطه‌های پنهان انبوه",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_10",
+          "level": 10,
+          "nameFa": "گذرگاه شش جزیره",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_11",
+          "level": 11,
+          "nameFa": "سه‌شاخه بیشه شبنم",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_12",
+          "level": 12,
+          "nameFa": "دو سنگر ریشه طلایی",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_13",
+          "level": 13,
+          "nameFa": "هفت جزیره پری‌ها",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_14",
+          "level": 14,
+          "nameFa": "سواحل مارپیچ رود سبز",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_15",
+          "level": 15,
+          "nameFa": "معبد چهارراه جنگل",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "id": "stage_2",
+      "titleFa": "استیج ۲: بیابان و واحه‌ها",
+      "shortTitleFa": "استیج ۲ · بیابانی",
+      "biome": "desert_oasis",
+      "color": "#F59E0B",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
+      "levels": [
+        {
+          "id": "arena_map_16",
+          "level": 1,
+          "nameFa": "چهار فلات شن طلایی",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_17",
+          "level": 2,
+          "nameFa": "دو سوی دره کویر",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_18",
+          "level": 3,
+          "nameFa": "واحه‌های پلکانی نخل",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_19",
+          "level": 4,
+          "nameFa": "دژ وسط ریگزار",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_20",
+          "level": 5,
+          "nameFa": "جزایر سراب فیروزه",
+          "biome": "desert_oasis",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_21",
+          "level": 6,
+          "nameFa": "تنگه آفتاب و صخره",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_22",
+          "level": 7,
+          "nameFa": "هلالی کاروان‌سرا",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_23",
+          "level": 8,
+          "nameFa": "چهار قطب ماسه‌ای",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_24",
+          "level": 9,
+          "nameFa": "چهار محوطه تپه‌های سرخ",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_25",
+          "level": 10,
+          "nameFa": "گذرگاه شش صخره شنی",
+          "biome": "desert_oasis",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_26",
+          "level": 11,
+          "nameFa": "سه‌راه نخلستان کهن",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_27",
+          "level": 12,
+          "nameFa": "دو سنگر دره عمیق",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_28",
+          "level": 13,
+          "nameFa": "هفت واحه آبگیر بیابان",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_29",
+          "level": 14,
+          "nameFa": "رودخانه مارپیچ نخل",
+          "biome": "desert_oasis",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_30",
+          "level": 15,
+          "nameFa": "میدان امپراطور شن",
+          "biome": "desert_oasis",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "id": "stage_3",
+      "titleFa": "استیج ۳: کلان‌شهر و دژهای کهن",
+      "shortTitleFa": "استیج ۳ · شهری",
+      "biome": "haunted_ruins",
+      "color": "#64748B",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
+      "levels": [
+        {
+          "id": "arena_map_31",
+          "level": 1,
+          "nameFa": "چهار محله بازار کهن",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_32",
+          "level": 2,
+          "nameFa": "دو بخش شهر و کانال",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_33",
+          "level": 3,
+          "nameFa": "پلکان محلات سنگی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_34",
+          "level": 4,
+          "nameFa": "میدان اصلی شهر قدیمی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_35",
+          "level": 5,
+          "nameFa": "بندرگاه پنج جزیره",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_36",
+          "level": 6,
+          "nameFa": "تنگه خندق شمالی-جنوبی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_37",
+          "level": 7,
+          "nameFa": "محله هلالی ساعت",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_38",
+          "level": 8,
+          "nameFa": "چهار دروازه شهر",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_39",
+          "level": 9,
+          "nameFa": "محوطه‌های حیاط کاخ",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_40",
+          "level": 10,
+          "nameFa": "شش بلوک سنگفرش",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_41",
+          "level": 11,
+          "nameFa": "سه‌راه محله صنعتگران",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_42",
+          "level": 12,
+          "nameFa": "دو دژ و پل میان‌شهر",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_43",
+          "level": 13,
+          "nameFa": "هفت اسکله شهر آبی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_44",
+          "level": 14,
+          "nameFa": "کانال مارپیچ شهر",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_45",
+          "level": 15,
+          "nameFa": "میدان بزرگ شهرداری",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "id": "stage_4",
+      "titleFa": "استیج ۴: مجمع‌الجزایر دریای آبی",
+      "shortTitleFa": "استیج ۴ · دریایی",
+      "biome": "sky_floating",
+      "color": "#0EA5E9",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
+      "levels": [
+        {
+          "id": "arena_map_46",
+          "level": 1,
+          "nameFa": "چهار جزیره مرجانی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_47",
+          "level": 2,
+          "nameFa": "دو قاره اقیانوس آبی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_48",
+          "level": 3,
+          "nameFa": "زنجیره جزایر ساحلی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_49",
+          "level": 4,
+          "nameFa": "جزیره فانوس دریایی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_50",
+          "level": 5,
+          "nameFa": "مجمع‌الجزایر پنج ستاره",
+          "biome": "sky_floating",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_51",
+          "level": 6,
+          "nameFa": "تنگه موج و صخره",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_52",
+          "level": 7,
+          "nameFa": "آتول هلالی فیروزه",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_53",
+          "level": 8,
+          "nameFa": "چهار جهت دریانوردان",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_54",
+          "level": 9,
+          "nameFa": "جزایر پنهان صخره‌ای",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_55",
+          "level": 10,
+          "nameFa": "شش جزیره مروارید",
+          "biome": "sky_floating",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_56",
+          "level": 11,
+          "nameFa": "سه‌شاخه خلیج آرام",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_57",
+          "level": 12,
+          "nameFa": "دو بندر و جزیره میانی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_58",
+          "level": 13,
+          "nameFa": "هفت جزیره دزدان دریا",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_59",
+          "level": 14,
+          "nameFa": "دلتای مارپیچ دریایی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_60",
+          "level": 15,
+          "nameFa": "امپراطوری اقیانوس",
+          "biome": "sky_floating",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "id": "stage_5",
+      "titleFa": "استیج ۵: دره‌های عمیق و کوهستان",
+      "shortTitleFa": "استیج ۵ · دره و کوه",
+      "biome": "haunted_ruins",
+      "color": "#94A3B8",
+      "isBoss": true,
+      "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
+      "levels": [
+        {
+          "id": "arena_map_61",
+          "level": 1,
+          "nameFa": "چهار قله دره ژرف",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_62",
+          "level": 2,
+          "nameFa": "دو صخره شکاف بزرگ",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_63",
+          "level": 3,
+          "nameFa": "قله‌های پلکانی کوه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_64",
+          "level": 4,
+          "nameFa": "فلات مرکزی عقاب",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_65",
+          "level": 5,
+          "nameFa": "پنج قله مهتابی",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_66",
+          "level": 6,
+          "nameFa": "تنگه عمیق دو کوه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_67",
+          "level": 7,
+          "nameFa": "فلات هلالی سنگ",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_68",
+          "level": 8,
+          "nameFa": "چهار برج دره باد",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_69",
+          "level": 9,
+          "nameFa": "چهار پرتگاه خاموش",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_70",
+          "level": 10,
+          "nameFa": "شش ستون سنگی دره",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_71",
+          "level": 11,
+          "nameFa": "سه‌قله گذرگاه کوه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_72",
+          "level": 12,
+          "nameFa": "دو قلعه و پل معلق",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_73",
+          "level": 13,
+          "nameFa": "هفت صخره آسمان‌خراش",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_74",
+          "level": 14,
+          "nameFa": "دره مارپیچ سنگی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_75",
+          "level": 15,
+          "nameFa": "تخت‌گاه صخره اعظم",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "id": "stage_6",
+      "titleFa": "استیج ۶: باغ‌های شکوفه ساکورا",
+      "shortTitleFa": "استیج ۶ · ساکورا",
+      "biome": "sakura_sanctuary",
+      "color": "#F472B6",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/sakura_shrine.webp",
+      "levels": [
+        {
+          "id": "arena_map_76",
+          "level": 1,
+          "nameFa": "چهار باغ ساکورا",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_77",
+          "level": 2,
+          "nameFa": "دو سوی برکه نیلوفر",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_78",
+          "level": 3,
+          "nameFa": "جزایر پلکانی شکوفه",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_79",
+          "level": 4,
+          "nameFa": "معبد میانی گلبرگ",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_80",
+          "level": 5,
+          "nameFa": "پنج جزیره ابریشم",
+          "biome": "sakura_sanctuary",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_81",
+          "level": 6,
+          "nameFa": "تنگه رودخانه صورتی",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_82",
+          "level": 7,
+          "nameFa": "باغ هلالی بامبو",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_83",
+          "level": 8,
+          "nameFa": "چهار دروازه بهار",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_84",
+          "level": 9,
+          "nameFa": "چهار بیشه شکوفه‌باران",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_85",
+          "level": 10,
+          "nameFa": "شش جزیره فانوس",
+          "biome": "sakura_sanctuary",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_86",
+          "level": 11,
+          "nameFa": "سه‌باغ جویبار کوی",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_87",
+          "level": 12,
+          "nameFa": "دو عمارت و پل سرخ",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_88",
+          "level": 13,
+          "nameFa": "هفت جزیره شکوفه ماه",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_89",
+          "level": 14,
+          "nameFa": "نهر مارپیچ ساکورا",
+          "biome": "sakura_sanctuary",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_90",
+          "level": 15,
+          "nameFa": "زیارتگاه بزرگ بهار",
+          "biome": "sakura_sanctuary",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "id": "stage_7",
+      "titleFa": "استیج ۷: یخبندان و جزایر برفی",
+      "shortTitleFa": "استیج ۷ · یخبندان",
+      "biome": "frost_glacier",
+      "color": "#38BDF8",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/frost_palace.webp",
+      "levels": [
+        {
+          "id": "arena_map_91",
+          "level": 1,
+          "nameFa": "چهار جزیره برفی قطب",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_92",
+          "level": 2,
+          "nameFa": "دو فلات یخچال بزرگ",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_93",
+          "level": 3,
+          "nameFa": "پله‌های یخی شمال",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_94",
+          "level": 4,
+          "nameFa": "دژ بلورین مرکزی",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_95",
+          "level": 5,
+          "nameFa": "پنج جزیره یخ‌توده",
+          "biome": "frost_glacier",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_96",
+          "level": 6,
+          "nameFa": "تنگه یخ‌بسته شفق",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_97",
+          "level": 7,
+          "nameFa": "هلالی برف و کاج",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_98",
+          "level": 8,
+          "nameFa": "چهار برج سرمای ابدی",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_99",
+          "level": 9,
+          "nameFa": "محوطه‌های بیشه سپید",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_100",
+          "level": 10,
+          "nameFa": "شش صخره یخی",
+          "biome": "frost_glacier",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_101",
+          "level": 11,
+          "nameFa": "سه‌شاخه دریای منجمد",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_102",
+          "level": 12,
+          "nameFa": "دو قلعه و پل یخی",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_103",
+          "level": 13,
+          "nameFa": "هفت جزیره کریستال",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_104",
+          "level": 14,
+          "nameFa": "رودخانه یخی مارپیچ",
+          "biome": "frost_glacier",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_105",
+          "level": 15,
+          "nameFa": "تخت‌گاه امپراطوری یخ",
+          "biome": "frost_glacier",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "id": "stage_8",
+      "titleFa": "استیج ۸: آتشفشان و جزایر گدازه",
+      "shortTitleFa": "استیج ۸ · آتشفشانی",
+      "biome": "volcanic_ember",
+      "color": "#FF6B35",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/volcano_citadel.webp",
+      "levels": [
+        {
+          "id": "arena_map_106",
+          "level": 1,
+          "nameFa": "چهار جزیره بازالتی",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_107",
+          "level": 2,
+          "nameFa": "دو ساحل دریای گدازه",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_108",
+          "level": 3,
+          "nameFa": "پلکان سنگی ماگما",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_109",
+          "level": 4,
+          "nameFa": "قلعه میانی آتش",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_110",
+          "level": 5,
+          "nameFa": "پنج جزیره خاکستر",
+          "biome": "volcanic_ember",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_111",
+          "level": 6,
+          "nameFa": "تنگه رودخانه مذاب",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_112",
+          "level": 7,
+          "nameFa": "هلالی آتشفشان",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_113",
+          "level": 8,
+          "nameFa": "چهار محراب اخگر",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_114",
+          "level": 9,
+          "nameFa": "چهار دهانه دودآلود",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_115",
+          "level": 10,
+          "nameFa": "شش صخره ابسیدین",
+          "biome": "volcanic_ember",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_116",
+          "level": 11,
+          "nameFa": "سه‌راه شکاف گدازه",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_117",
+          "level": 12,
+          "nameFa": "دو سنگر روی مذاب",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_118",
+          "level": 13,
+          "nameFa": "هفت جزیره شعله‌ور",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_119",
+          "level": 14,
+          "nameFa": "نهر ماگمای خروشان",
+          "biome": "volcanic_ember",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_120",
+          "level": 15,
+          "nameFa": "معبد قلب آتشفشان",
+          "biome": "volcanic_ember",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "id": "stage_9",
+      "titleFa": "استیج ۹: مرداب قارچ‌های نورانی",
+      "shortTitleFa": "استیج ۹ · مردابی",
+      "biome": "mushroom_swamp",
+      "color": "#84CC16",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
+      "levels": [
+        {
+          "id": "arena_map_121",
+          "level": 1,
+          "nameFa": "چهار جزیره قارچ آبی",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_122",
+          "level": 2,
+          "nameFa": "دو سوی باتلاق زمرد",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_123",
+          "level": 3,
+          "nameFa": "پله‌های تالاب شب‌تاب",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_124",
+          "level": 4,
+          "nameFa": "جزیره مادر قارچ‌ها",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_125",
+          "level": 5,
+          "nameFa": "پنج جزیره مه سبز",
+          "biome": "mushroom_swamp",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_126",
+          "level": 6,
+          "nameFa": "تنگه مرداب ژرف",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_127",
+          "level": 7,
+          "nameFa": "هلالی خزه و ریشه",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_128",
+          "level": 8,
+          "nameFa": "چهار محراب هاگ",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_129",
+          "level": 9,
+          "nameFa": "چهار خلوت‌گاه بیشه خزه",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_130",
+          "level": 10,
+          "nameFa": "شش جزیره تالابی",
+          "biome": "mushroom_swamp",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_131",
+          "level": 11,
+          "nameFa": "سه‌شاخه باتلاق نور",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_132",
+          "level": 12,
+          "nameFa": "دو کلبه و پل چوبی",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_133",
+          "level": 13,
+          "nameFa": "هفت جزیره فسفری",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_134",
+          "level": 14,
+          "nameFa": "جویبار مارپیچ مرداب",
+          "biome": "mushroom_swamp",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_135",
+          "level": 15,
+          "nameFa": "معبد باتلاق کهن",
+          "biome": "mushroom_swamp",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "id": "stage_10",
+      "titleFa": "استیج ۱۰: ویرانه‌های مه‌آلود",
+      "shortTitleFa": "استیج ۱۰ · ویرانه‌ها",
+      "biome": "haunted_ruins",
+      "color": "#6B7280",
+      "isBoss": true,
+      "artTexture": "res://assets/ui/stages/stage_art/frost_palace.webp",
+      "levels": [
+        {
+          "id": "arena_map_136",
+          "level": 1,
+          "nameFa": "چهار قلعه متروکه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_137",
+          "level": 2,
+          "nameFa": "دو سوی دره ارواح",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_138",
+          "level": 3,
+          "nameFa": "ویرانه‌های پلکانی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_139",
+          "level": 4,
+          "nameFa": "گورستان سنگی مرکزی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_140",
+          "level": 5,
+          "nameFa": "پنج جزیره مه خاکستری",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_141",
+          "level": 6,
+          "nameFa": "تنگه برج‌های شکسته",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_142",
+          "level": 7,
+          "nameFa": "هلالی بیشه خاموش",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_143",
+          "level": 8,
+          "nameFa": "چهار محراب سایه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_144",
+          "level": 9,
+          "nameFa": "چهار خلوت‌گاه جنگل خشک",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_145",
+          "level": 10,
+          "nameFa": "شش سنگ‌چین کهن",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_146",
+          "level": 11,
+          "nameFa": "سه‌راه خرابه‌های شب",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_147",
+          "level": 12,
+          "nameFa": "دو برج و پل پوسیده",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_148",
+          "level": 13,
+          "nameFa": "هفت جزیره فراموشی",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_149",
+          "level": 14,
+          "nameFa": "دره مارپیچ مه",
+          "biome": "haunted_ruins",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_150",
+          "level": 15,
+          "nameFa": "معبد سایه‌های باستان",
+          "biome": "haunted_ruins",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "id": "stage_11",
+      "titleFa": "استیج ۱۱: جزایر معلق آسمان",
+      "shortTitleFa": "استیج ۱۱ · آسمانی",
+      "biome": "sky_floating",
+      "color": "#38BDF8",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/forest_island.webp",
+      "levels": [
+        {
+          "id": "arena_map_151",
+          "level": 1,
+          "nameFa": "چهار جزیره ابر سفید",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_152",
+          "level": 2,
+          "nameFa": "دو سکوی بادهای بلند",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_153",
+          "level": 3,
+          "nameFa": "پله‌های آسمانی",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_154",
+          "level": 4,
+          "nameFa": "مرکز رصدخانه باد",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_155",
+          "level": 5,
+          "nameFa": "پنج جزیره نور خورشید",
+          "biome": "sky_floating",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_156",
+          "level": 6,
+          "nameFa": "تنگه آسمان نیلگون",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_157",
+          "level": 7,
+          "nameFa": "جزیره هلالی عقاب",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_158",
+          "level": 8,
+          "nameFa": "چهار جهت ابرها",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_159",
+          "level": 9,
+          "nameFa": "چهار باغچه معلق",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_160",
+          "level": 10,
+          "nameFa": "شش صخره پروازی",
+          "biome": "sky_floating",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_161",
+          "level": 11,
+          "nameFa": "سه‌جزیره نسیم سحر",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_162",
+          "level": 12,
+          "nameFa": "دو برج و پل ابری",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_163",
+          "level": 13,
+          "nameFa": "هفت جزیره رنگین‌کمان",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_164",
+          "level": 14,
+          "nameFa": "گذرگاه مارپیچ آسمان",
+          "biome": "sky_floating",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_165",
+          "level": 15,
+          "nameFa": "معبد ابرهای طلایی",
+          "biome": "sky_floating",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "id": "stage_12",
+      "titleFa": "استیج ۱۲: کلان‌شهر سایبری",
+      "shortTitleFa": "استیج ۱۲ · سایبری",
+      "biome": "cyber_citadel",
+      "color": "#6366F1",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/cyber_nexus.webp",
+      "levels": [
+        {
+          "id": "arena_map_166",
+          "level": 1,
+          "nameFa": "چهار بخش نئون‌سیتی",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_167",
+          "level": 2,
+          "nameFa": "دو منطقه رآکتور پلاسما",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_168",
+          "level": 3,
+          "nameFa": "سکوهای پلکانی سایبر",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_169",
+          "level": 4,
+          "nameFa": "مرکز فرماندهی کلان‌شهر",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_170",
+          "level": 5,
+          "nameFa": "پنج بلوک فناوری",
+          "biome": "cyber_citadel",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_171",
+          "level": 6,
+          "nameFa": "کانال پلاسمای آبی",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_172",
+          "level": 7,
+          "nameFa": "جزیره هلالی لیزر",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_173",
+          "level": 8,
+          "nameFa": "چهار ایستگاه نوری",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_174",
+          "level": 9,
+          "nameFa": "چهار بخش سرورهای مرکزی",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_175",
+          "level": 10,
+          "nameFa": "شش سکوی مدار",
+          "biome": "cyber_citadel",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_176",
+          "level": 11,
+          "nameFa": "سه‌راه برج‌های نئون",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_177",
+          "level": 12,
+          "nameFa": "دو دژ و پل پلاسما",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_178",
+          "level": 13,
+          "nameFa": "هفت ناحیه متروپلیس",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_179",
+          "level": 14,
+          "nameFa": "کانال مارپیچ انرژی",
+          "biome": "cyber_citadel",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_180",
+          "level": 15,
+          "nameFa": "برج اعظم سایبری",
+          "biome": "cyber_citadel",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "id": "stage_13",
+      "titleFa": "استیج ۱۳: دشت کیهانی و بلورین",
+      "shortTitleFa": "استیج ۱۳ · کیهانی",
+      "biome": "cosmic_crystal",
+      "color": "#C084FC",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/cyber_nexus.webp",
+      "levels": [
+        {
+          "id": "arena_map_181",
+          "level": 1,
+          "nameFa": "چهار سیارک منشوری",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_182",
+          "level": 2,
+          "nameFa": "دو قاره کهکشانی",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_183",
+          "level": 3,
+          "nameFa": "سیارک‌های پلکانی ستاره",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_184",
+          "level": 4,
+          "nameFa": "رصدخانه مرکزی نور",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_185",
+          "level": 5,
+          "nameFa": "پنج جزیره سحابی",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_186",
+          "level": 6,
+          "nameFa": "شکاف کیهانی عمیق",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_187",
+          "level": 7,
+          "nameFa": "سیارک هلالی ماه",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_188",
+          "level": 8,
+          "nameFa": "چهار قطب ستارگان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_189",
+          "level": 9,
+          "nameFa": "چهار باغ بلور کیهان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_190",
+          "level": 10,
+          "nameFa": "شش سنگ آسمانی",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_191",
+          "level": 11,
+          "nameFa": "سه‌شاخه رود کهکشان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_192",
+          "level": 12,
+          "nameFa": "دو معبد و پل ستاره‌ای",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_193",
+          "level": 13,
+          "nameFa": "هفت جزیره آذرخش",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_194",
+          "level": 14,
+          "nameFa": "جریان مارپیچ کیهان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_195",
+          "level": 15,
+          "nameFa": "قلب کهکشان بلورین",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "id": "stage_14",
+      "titleFa": "استیج ۱۴: تنگه‌های پاییزی و طلایی",
+      "shortTitleFa": "استیج ۱۴ · پاییزی",
+      "biome": "enchanted_forest",
+      "color": "#EA580C",
+      "isBoss": false,
+      "artTexture": "res://assets/ui/stages/stage_art/desert_oasis.webp",
+      "levels": [
+        {
+          "id": "arena_map_196",
+          "level": 1,
+          "nameFa": "چهار بیشه طلایی پاییز",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_197",
+          "level": 2,
+          "nameFa": "دو سوی رود افرا",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_198",
+          "level": 3,
+          "nameFa": "جزایر پلکانی برگ‌ریزان",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_199",
+          "level": 4,
+          "nameFa": "دژ پاییزی مرکزی",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_200",
+          "level": 5,
+          "nameFa": "پنج جزیره کهربایی",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_201",
+          "level": 6,
+          "nameFa": "تنگه درختان نارنجی",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_202",
+          "level": 7,
+          "nameFa": "هلالی بلوط سرخ",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_203",
+          "level": 8,
+          "nameFa": "چهار باغ پاییز",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_204",
+          "level": 9,
+          "nameFa": "چهار خلوت‌گاه جنگل سرخ",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_205",
+          "level": 10,
+          "nameFa": "شش تپه طلایی",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_206",
+          "level": 11,
+          "nameFa": "سه‌شاخه نهر پاییز",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_207",
+          "level": 12,
+          "nameFa": "دو آسیاب و پل چوبی",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_208",
+          "level": 13,
+          "nameFa": "هفت جزیره افرا",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_209",
+          "level": 14,
+          "nameFa": "رودخانه مارپیچ برگ",
+          "biome": "enchanted_forest",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_210",
+          "level": 15,
+          "nameFa": "معبد فصل زرین",
+          "biome": "enchanted_forest",
+          "isBoss": true
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "id": "stage_15",
+      "titleFa": "استیج ۱۵: دژ اژدهایان و معبد نهایی",
+      "shortTitleFa": "استیج ۱۵ · دژ اژدها",
+      "biome": "cosmic_crystal",
+      "color": "#DC2626",
+      "isBoss": true,
+      "artTexture": "res://assets/ui/stages/stage_art/volcano_citadel.webp",
+      "levels": [
+        {
+          "id": "arena_map_211",
+          "level": 1,
+          "nameFa": "چهار سنگر اژدها",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_212",
+          "level": 2,
+          "nameFa": "دو دژ تاج طلایی",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_213",
+          "level": 3,
+          "nameFa": "جزایر پلکانی تاج‌گذاری",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_214",
+          "level": 4,
+          "nameFa": "حیاط اعظم اژدهایان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_215",
+          "level": 5,
+          "nameFa": "پنج جزیره امپراطوری",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_216",
+          "level": 6,
+          "nameFa": "تنگه آتش و بلور",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_217",
+          "level": 7,
+          "nameFa": "قلعه هلالی شاهین",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_218",
+          "level": 8,
+          "nameFa": "چهار دروازه نبرد نهایی",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_219",
+          "level": 9,
+          "nameFa": "چهار تالار نگهبانان",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_220",
+          "level": 10,
+          "nameFa": "شش دژ سلحشوران",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        },
+        {
+          "id": "arena_map_221",
+          "level": 11,
+          "nameFa": "سه‌شاخه خندق سلطنتی",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_222",
+          "level": 12,
+          "nameFa": "دو ارگ و پل امپراطور",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_223",
+          "level": 13,
+          "nameFa": "هفت جزیره افسانه‌ای",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_224",
+          "level": 14,
+          "nameFa": "رودخانه مارپیچ سرنوشت",
+          "biome": "cosmic_crystal",
+          "isBoss": false
+        },
+        {
+          "id": "arena_map_225",
+          "level": 15,
+          "nameFa": "محراب نهایی اژدهای اعظم",
+          "biome": "cosmic_crystal",
+          "isBoss": true
+        }
+      ]
+    }
   ],
   "assets": [
-	{
-	  "id": "stage_unlocked",
-	  "file": "textures/stage_unlocked.webp",
-	  "bytes": 81794
-	},
-	{
-	  "id": "stage_current",
-	  "file": "textures/stage_current.webp",
-	  "bytes": 83522
-	},
-	{
-	  "id": "stage_current_ring_anim",
-	  "file": "textures/stage_current_ring_anim.webp",
-	  "bytes": 50440
-	},
-	{
-	  "id": "stage_completed",
-	  "file": "textures/stage_completed.webp",
-	  "bytes": 88280
-	},
-	{
-	  "id": "stage_locked",
-	  "file": "textures/stage_locked.webp",
-	  "bytes": 27158
-	},
-	{
-	  "id": "stage_boss",
-	  "file": "textures/stage_boss.webp",
-	  "bytes": 95658
-	},
-	{
-	  "id": "star_filled",
-	  "file": "textures/star_filled.webp",
-	  "bytes": 80448
-	},
-	{
-	  "id": "star_empty",
-	  "file": "textures/star_empty.webp",
-	  "bytes": 13752
-	},
-	{
-	  "id": "lock_icon",
-	  "file": "textures/lock_icon.webp",
-	  "bytes": 5228
-	},
-	{
-	  "id": "path_dot_active",
-	  "file": "textures/path_dot_active.webp",
-	  "bytes": 55998
-	},
-	{
-	  "id": "path_dot_locked",
-	  "file": "textures/path_dot_locked.webp",
-	  "bytes": 7222
-	},
-	{
-	  "id": "stage_current_sheet",
-	  "file": "anim_sheets/stage_current_anim_8f.webp",
-	  "bytes": 280496
-	},
-	{
-	  "id": "art_forest_island",
-	  "file": "stage_art/forest_island.webp",
-	  "bytes": 75756
-	},
-	{
-	  "id": "art_desert_oasis",
-	  "file": "stage_art/desert_oasis.webp",
-	  "bytes": 93166
-	},
-	{
-	  "id": "art_sakura_shrine",
-	  "file": "stage_art/sakura_shrine.webp",
-	  "bytes": 101376
-	},
-	{
-	  "id": "art_frost_palace",
-	  "file": "stage_art/frost_palace.webp",
-	  "bytes": 95346
-	},
-	{
-	  "id": "art_volcano_citadel",
-	  "file": "stage_art/volcano_citadel.webp",
-	  "bytes": 85394
-	},
-	{
-	  "id": "art_cyber_nexus",
-	  "file": "stage_art/cyber_nexus.webp",
-	  "bytes": 97412
-	}
+    {
+      "id": "stage_unlocked",
+      "file": "textures/stage_unlocked.webp",
+      "bytes": 51124
+    },
+    {
+      "id": "stage_current",
+      "file": "textures/stage_current.webp",
+      "bytes": 59864
+    },
+    {
+      "id": "stage_current_ring_anim",
+      "file": "textures/stage_current_ring_anim.webp",
+      "bytes": 36896
+    },
+    {
+      "id": "stage_completed",
+      "file": "textures/stage_completed.webp",
+      "bytes": 51016
+    },
+    {
+      "id": "stage_locked",
+      "file": "textures/stage_locked.webp",
+      "bytes": 13766
+    },
+    {
+      "id": "stage_boss",
+      "file": "textures/stage_boss.webp",
+      "bytes": 65498
+    },
+    {
+      "id": "level_unlocked",
+      "file": "textures/level_unlocked.webp",
+      "bytes": 53052
+    },
+    {
+      "id": "level_current",
+      "file": "textures/level_current.webp",
+      "bytes": 49586
+    },
+    {
+      "id": "level_completed",
+      "file": "textures/level_completed.webp",
+      "bytes": 51702
+    },
+    {
+      "id": "level_locked",
+      "file": "textures/level_locked.webp",
+      "bytes": 21940
+    },
+    {
+      "id": "level_boss",
+      "file": "textures/level_boss.webp",
+      "bytes": 49546
+    },
+    {
+      "id": "star_filled",
+      "file": "textures/star_filled.webp",
+      "bytes": 77764
+    },
+    {
+      "id": "star_empty",
+      "file": "textures/star_empty.webp",
+      "bytes": 13752
+    },
+    {
+      "id": "lock_icon",
+      "file": "textures/lock_icon.webp",
+      "bytes": 5814
+    },
+    {
+      "id": "stage_current_sheet",
+      "file": "anim_sheets/stage_current_anim_8f.webp",
+      "bytes": 203386
+    },
+    {
+      "id": "art_forest_island",
+      "file": "stage_art/forest_island.webp",
+      "bytes": 75756
+    },
+    {
+      "id": "art_desert_oasis",
+      "file": "stage_art/desert_oasis.webp",
+      "bytes": 93166
+    },
+    {
+      "id": "art_sakura_shrine",
+      "file": "stage_art/sakura_shrine.webp",
+      "bytes": 101376
+    },
+    {
+      "id": "art_frost_palace",
+      "file": "stage_art/frost_palace.webp",
+      "bytes": 95346
+    },
+    {
+      "id": "art_volcano_citadel",
+      "file": "stage_art/volcano_citadel.webp",
+      "bytes": 85394
+    },
+    {
+      "id": "art_cyber_nexus",
+      "file": "stage_art/cyber_nexus.webp",
+      "bytes": 97412
+    }
   ]
 }
