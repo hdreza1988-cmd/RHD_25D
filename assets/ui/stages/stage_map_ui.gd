@@ -385,7 +385,7 @@ func _on_area_gui_input(event: InputEvent) -> void:
 			_drag_offset = 0.0
 		elif _dragging:
 			_dragging = false
-			var dx := event.position.x - _drag_start_x
+			var dx: float = event.position.x - _drag_start_x
 			_drag_offset = 0.0
 			if absf(dx) > 36.0:
 				step_slider(-1 if dx > 0.0 else 1)
