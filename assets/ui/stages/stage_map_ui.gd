@@ -674,3 +674,7 @@ func _on_area_gui_input(event: InputEvent) -> void:
 		var mm: InputEventMouseMotion = event
 		_drag_offset = clampf(mm.position.x - _drag_start_x, -slider_spacing, slider_spacing)
 		_layout_cards(false)
+
+
+func _on_back_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/Lobby.tscn")

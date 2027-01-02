@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlxpt6jmrojf2"]
 
-[ext_resource type="Script" uid="uid://p0xibbs0hllh" path="res://assets/ui/stages/stage_map_ui.gd" id="1_k456m"]
-[ext_resource type="Script" uid="uid://d0gqxf1q5knp4" path="res://assets/ui/stages/stage_levels_ui.gd" id="2_eeirb"]
+[ext_resource type="Script" uid="uid://ck1clkvpwv0jq" path="res://assets/ui/stages/stage_map_ui.gd" id="1_k456m"]
+[ext_resource type="Script" uid="uid://ysxh7tekwwc" path="res://assets/ui/stages/stage_levels_ui.gd" id="2_eeirb"]
 
 [node name="StageSelect" type="Control" unique_id=1128660080]
 layout_mode = 3
@@ -28,3 +28,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_eeirb")
+
+[node name="BackButton" type="Button" parent="." unique_id=1433875991]
+custom_minimum_size = Vector2(120, 45)
+layout_mode = 1
+offset_left = 25.0
+offset_top = 25.0
+offset_right = 93.0
+offset_bottom = 56.0
+text = "← BACK"
+
+[connection signal="pressed" from="BackButton" to="StageMapUI" method="_on_back_button_pressed"]
