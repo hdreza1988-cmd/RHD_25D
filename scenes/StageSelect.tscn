@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dlxpt6jmrojf2"]
 
+[ext_resource type="Script" uid="uid://cfp1gvrg8wx87" path="res://assets/ui/stages/stage_map_ui.gd" id="1_w5612"]
+
 [node name="StageSelect" type="Control" unique_id=1128660080]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,50 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=120262325]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=2078556995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="HBoxContainer" parent="MainLayout" unique_id=1378418382]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainLayout/Header" unique_id=45564579]
+layout_mode = 2
+text = "BACK"
+
+[node name="StageTitle" type="Label" parent="MainLayout/Header" unique_id=1003410334]
+layout_mode = 2
+text = "SELECT STAGE"
+
+[node name="StageScroll" type="ScrollContainer" parent="MainLayout" unique_id=225800267]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StageMap" type="Control" parent="MainLayout/StageScroll" unique_id=1344845946]
+custom_minimum_size = Vector2(1100, 1900)
+layout_mode = 2
+script = ExtResource("1_w5612")
+
+[node name="Footer" type="HBoxContainer" parent="MainLayout" unique_id=1891157289]
+layout_mode = 2
+
+[node name="SelectedStageLabel" type="Label" parent="MainLayout/Footer" unique_id=556466536]
+layout_mode = 2
+text = "SELECT AN ISLAND"
+
+[node name="ViewLevelsButton" type="Button" parent="MainLayout/Footer" unique_id=967935534]
+layout_mode = 2
+text = "VIEW LEVELS"
