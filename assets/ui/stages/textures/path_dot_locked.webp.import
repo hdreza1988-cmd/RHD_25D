@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dewrnn5tyguum"
-path="res://.godot/imported/star_empty.webp-edc10fd1177780b7e28e0b2ec2d509a2.ctex"
+uid="uid://c1jibdgld48j0"
+path="res://.godot/imported/path_dot_locked.webp-4ebe8b67a7c19d26b73a9302ffe3a3e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/textures/star_empty.webp"
-dest_files=["res://.godot/imported/star_empty.webp-edc10fd1177780b7e28e0b2ec2d509a2.ctex"]
+source_file="res://assets/ui/stages/textures/path_dot_locked.webp"
+dest_files=["res://.godot/imported/path_dot_locked.webp-4ebe8b67a7c19d26b73a9302ffe3a3e6.ctex"]
 
 [params]
 

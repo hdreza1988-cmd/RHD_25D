@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2flv8nj5oo2g"
-path="res://.godot/imported/frost_palace.webp-1b351810cabba288ac3ef58be8ebfa3c.ctex"
+uid="uid://bo13n6b0ern5p"
+path="res://.godot/imported/cyber_nexus.webp-670f2bb6ebfd1fbf78f2977ae9c52ce2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/stage_art/frost_palace.webp"
-dest_files=["res://.godot/imported/frost_palace.webp-1b351810cabba288ac3ef58be8ebfa3c.ctex"]
+source_file="res://assets/ui/stages/stage_art/cyber_nexus.webp"
+dest_files=["res://.godot/imported/cyber_nexus.webp-670f2bb6ebfd1fbf78f2977ae9c52ce2.ctex"]
 
 [params]
 

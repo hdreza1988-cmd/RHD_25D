@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nue2vaxuuhop"
-path="res://.godot/imported/stage_current_anim_8f.webp-949a0e8270332be23a21cf6eb41e00e7.ctex"
+uid="uid://bv07a1r4rap4o"
+path="res://.godot/imported/stage_unlocked.webp-ae6530c634aec5cdcfd4e03d4c4573de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/anim_sheets/stage_current_anim_8f.webp"
-dest_files=["res://.godot/imported/stage_current_anim_8f.webp-949a0e8270332be23a21cf6eb41e00e7.ctex"]
+source_file="res://assets/ui/stages/textures/stage_unlocked.webp"
+dest_files=["res://.godot/imported/stage_unlocked.webp-ae6530c634aec5cdcfd4e03d4c4573de.ctex"]
 
 [params]
 

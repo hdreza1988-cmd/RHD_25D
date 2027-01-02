@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csfe65ho4v36"
-path="res://.godot/imported/stage_current.webp-55323a0f776b9a795b638193e86b8f28.ctex"
+path="res://.godot/imported/stage_current.webp-7009f0ac6778506c99de68be5787d0ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/textures/stage_current.webp"
-dest_files=["res://.godot/imported/stage_current.webp-55323a0f776b9a795b638193e86b8f28.ctex"]
+source_file="res://assets/ui/stages/textures/stage_current.webp"
+dest_files=["res://.godot/imported/stage_current.webp-7009f0ac6778506c99de68be5787d0ba.ctex"]
 
 [params]
 

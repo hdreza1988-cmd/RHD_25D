@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv07a1r4rap4o"
-path="res://.godot/imported/stage_unlocked.webp-204e83e26d23ec2211cc501f5b175beb.ctex"
+uid="uid://bb5wcfktegmrr"
+path="res://.godot/imported/forest_island.webp-1c7358edf8627fb9fad30098bdc54e3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/textures/stage_unlocked.webp"
-dest_files=["res://.godot/imported/stage_unlocked.webp-204e83e26d23ec2211cc501f5b175beb.ctex"]
+source_file="res://assets/ui/stages/stage_art/forest_island.webp"
+dest_files=["res://.godot/imported/forest_island.webp-1c7358edf8627fb9fad30098bdc54e3d.ctex"]
 
 [params]
 

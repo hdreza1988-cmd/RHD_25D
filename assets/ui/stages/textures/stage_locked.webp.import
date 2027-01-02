@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv2ncf3mu1a7p"
-path="res://.godot/imported/desert_oasis.webp-d2dff6254c5c072f1464c2aa5c1a098c.ctex"
+uid="uid://s4b331hqc7cu"
+path="res://.godot/imported/stage_locked.webp-a2bea697ed248320bd9df2d0493175ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/stage_art/desert_oasis.webp"
-dest_files=["res://.godot/imported/desert_oasis.webp-d2dff6254c5c072f1464c2aa5c1a098c.ctex"]
+source_file="res://assets/ui/stages/textures/stage_locked.webp"
+dest_files=["res://.godot/imported/stage_locked.webp-a2bea697ed248320bd9df2d0493175ea.ctex"]
 
 [params]
 

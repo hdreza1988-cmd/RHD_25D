@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdg752hnmjgme"
-path="res://.godot/imported/stage_boss.webp-034fb424938330ce83d1aa29573c9a40.ctex"
+uid="uid://bpwbbrrlhptjt"
+path="res://.godot/imported/stage_completed.webp-196cf9e081f22ef2d949a424b503a8eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/textures/stage_boss.webp"
-dest_files=["res://.godot/imported/stage_boss.webp-034fb424938330ce83d1aa29573c9a40.ctex"]
+source_file="res://assets/ui/stages/textures/stage_completed.webp"
+dest_files=["res://.godot/imported/stage_completed.webp-196cf9e081f22ef2d949a424b503a8eb.ctex"]
 
 [params]
 

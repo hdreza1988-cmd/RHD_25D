@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chf8jcg1hcskj"
-path="res://.godot/imported/star_filled.webp-acfb2ff76d44e39b18a66f79ded28139.ctex"
+uid="uid://dfkd4lvax7b0n"
+path="res://.godot/imported/sakura_shrine.webp-666c4fb51e1b40b62bf33509e29e2815.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/textures/star_filled.webp"
-dest_files=["res://.godot/imported/star_filled.webp-acfb2ff76d44e39b18a66f79ded28139.ctex"]
+source_file="res://assets/ui/stages/stage_art/sakura_shrine.webp"
+dest_files=["res://.godot/imported/sakura_shrine.webp-666c4fb51e1b40b62bf33509e29e2815.ctex"]
 
 [params]
 

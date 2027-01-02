@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo13n6b0ern5p"
-path="res://.godot/imported/cyber_nexus.webp-389c24df4e27246886b115588245bda2.ctex"
+uid="uid://dewrnn5tyguum"
+path="res://.godot/imported/star_empty.webp-8db48b077166d080c1088bf06876610d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/ui/stage_art/cyber_nexus.webp"
-dest_files=["res://.godot/imported/cyber_nexus.webp-389c24df4e27246886b115588245bda2.ctex"]
+source_file="res://assets/ui/stages/textures/star_empty.webp"
+dest_files=["res://.godot/imported/star_empty.webp-8db48b077166d080c1088bf06876610d.ctex"]
 
 [params]
 
